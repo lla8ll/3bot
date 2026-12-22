@@ -53,17 +53,29 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 </body>
 </html>`;
 }
+function versions(a) {
+  return `<div><span class="badge">الويب <bdi>${esc(a.version ?? 'غير معلن')}</bdi></span>
+    <span class="badge">أندرويد <bdi>${esc(a.android.version)}</bdi></span></div>`;
+}
+
+function download(a) {
+  return a.android.apk
+    ? `<a class="btn" href="${esc(a.android.apk)}" ${ext}>تنزيل APK</a>`
+    : `<a class="btn" href="${esc(a.releasesUrl)}" ${ext}>إصدارات GitHub</a>`;
+}
+
 function card(a) {
   return `<article class="card" style="--accent:${a.accentColor}">
   <img class="app-icon" src="${a.icon}" alt="أيقونة ${esc(a.nameAr)}" width="96" height="96" loading="lazy">
   <h3><a href="/apps/${a.slug}/">${esc(a.nameAr)}</a> <span class="en">${esc(a.nameEn)}</span></h3>
+  ${versions(a)}
   <p>${esc(a.description)}</p>
   <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <div class="actions">
     <a class="btn primary" href="${a.siteUrl}" ${ext}>افتح التطبيق</a>
     <a class="btn" href="/apps/${a.slug}/">التفاصيل</a>
     <a class="btn" href="${a.repoUrl}" ${ext}>GitHub</a>
-    <a class="btn" href="${a.releasesUrl}" ${ext}>أندرويد APK</a>
+    ${download(a)}
   </div>
 </article>`;
 }
@@ -113,7 +125,9 @@ apps.forEach((a, i) => {
   <img class="app-icon large" src="${a.icon}" alt="أيقونة ${esc(a.nameAr)}" width="160" height="160">
   <h1>${esc(a.nameAr)} <span class="en">${esc(a.nameEn)}</span></h1>
   <p class="lead">${esc(a.tagline)}</p>
-  <p class="badge">الإصدار الحالي ${esc(a.version)} · آخر تحديث ${esc(a.updatedAt)}</p>
+  ${versions(a)}
+  <p class="note">آخر تحديث للمستودع <bdi>${esc(a.updatedAt)}</bdi>
+    ${a.android.publishedAt ? ` · نشر ملفات أندرويد <bdi>${esc(a.android.publishedAt)}</bdi>` : ''}</p>
   <p>${esc(a.description)}</p>
   <h2>الميزات الرئيسية</h2>
   <ul class="features">${a.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
@@ -121,10 +135,12 @@ apps.forEach((a, i) => {
   <div class="actions">
     <a class="btn primary" href="${a.siteUrl}" ${ext}>افتح التطبيق</a>
     <a class="btn" href="${a.repoUrl}" ${ext}>المستودع على GitHub</a>
-    <a class="btn" href="${a.releasesUrl}" ${ext}>إصدارات أندرويد APK/AAB</a>
+    ${download(a)}
+    ${a.android.aab ? `<a class="btn" href="${esc(a.android.aab)}" ${ext}>حزمة AAB للمتجر</a>` : ''}
+    ${a.android.apk ? `<a class="btn" href="${esc(a.releasesUrl)}" ${ext}>إصدارات GitHub</a>` : ''}
     ${a.privacyUrl ? `<a class="btn" href="${a.privacyUrl}" ${ext}>سياسة خصوصية التطبيق</a>` : ''}
   </div>
-  <p class="note">زر أندرويد يفتح صفحة إصدارات المستودع لتحصل دائمًا على الأحدث وتقرأ ملاحظات الإصدار؛ التثبيت من خارج المتجر يتطلب سماح جهازك.</p>
+  <p class="note">${a.android.apk ? 'ملف APK للتثبيت المباشر من GitHub. راجع مصدر الملف قبل التثبيت.' : 'لا يوجد ملف APK مطابق في أحدث إصدار مستقر.'}</p>
   <nav class="pager">
     <a href="/apps/${prev.slug}/">→ السابق: ${esc(prev.nameAr)}</a>
     <a href="/#apps">كل التطبيقات</a>
