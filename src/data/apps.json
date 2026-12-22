@@ -1,1 +1,168 @@
-{"apps":[{"accentColor":"#b03050","description":"منظّم حياة يومي عربي يعمل دون اتصال، بمزامنة اختيارية ونسخ احتياطية مشفّرة.","features":["أجندة ومهام يومية بالعربية","أقسام للصحة والمطبخ والوثائق والمكتبة","يعمل دون اتصال أولًا","مزامنة اختيارية عبر حسابك","نسخ احتياطية مشفّرة","تطبيق ويب قابل للتثبيت PWA"],"icon":"/icons/rafeqi.webp","nameAr":"رفيقي","nameEn":"Rafeqi","privacyUrl":"https://rafeqi.vercel.app/privacy.html","releasesUrl":"https://github.com/lla8ll/rafeqi/releases","repoUrl":"https://github.com/lla8ll/rafeqi","siteUrl":"https://rafeqi.vercel.app","slug":"rafeqi","tagline":"منظّم حياة يومي عربي","tags":["PWA","أندرويد","يعمل دون اتصال","مفتوح المصدر"],"updatedAt":"2026-12-13","version":"v1.5.0"},{"accentColor":"#0a8a5f","description":"مدونة اجتماعية عربية: منشورات وصور وفيديو واستطلاعات ومجتمعات ورسائل خاصة، وصفحة خاصة لكل مستخدم.","features":["منشورات نصية وصور وفيديو واستطلاعات رأي","صفحة خاصة لكل مستخدم وصفحة مستقلة لكل منشور","مجتمعات وهاشتاقات وبحث وإشعارات","رسائل خاصة وحساب محمي","إعادة نشر واقتباس وإعجاب ومتابعة","نسخة أندرويد APK/AAB"],"icon":"/icons/3bot-blog.webp","nameAr":"مدونة 3bot","nameEn":"3bot Blog","privacyUrl":"https://3bot-blog.vercel.app/privacy.html","releasesUrl":"https://github.com/lla8ll/3bot-blog/releases","repoUrl":"https://github.com/lla8ll/3bot-blog","siteUrl":"https://3bot-blog.vercel.app","slug":"3bot-blog","tagline":"مدونة اجتماعية عربية","tags":["PWA","أندرويد","اجتماعي","مفتوح المصدر"],"updatedAt":"2026-12-21","version":"v1.0.0"},{"accentColor":"#8a5a2b","description":"دفتر ملاحظات بروح ملاحظات الآيفون الكلاسيكية قبل iOS 7، بجلد بني مخيّط وورق أصفر مسطّر، وبياناته على جهازك.","features":["محاكاة ملاحظات الآيفون الكلاسيكية","بحث فوري وتثبيت الملاحظات","محذوفات مؤخرًا واستعادة خلال 30 يومًا","بياناتك محلية على جهازك","يعمل دون اتصال وقابل للتثبيت","نسخة أندرويد APK/AAB"],"icon":"/icons/pocket-notes.webp","nameAr":"Pocket Notes","nameEn":"Pocket Notes","privacyUrl":"https://pkt-notes.vercel.app/privacy.html","releasesUrl":"https://github.com/lla8ll/pocket-notes/releases","repoUrl":"https://github.com/lla8ll/pocket-notes","siteUrl":"https://pkt-notes.vercel.app","slug":"pocket-notes","tagline":"دفتر ملاحظات بروح كلاسيكية","tags":["PWA","أندرويد","يعمل دون اتصال","مفتوح المصدر"],"updatedAt":"2026-09-10","version":"v1.0.0"},{"accentColor":"#7c4dff","description":"حفظ النصوص ونسخها وتعديلها محليًا على جهازك دون حساب أو خادم، مع بحث فوري ونسخ احتياطي.","features":["حفظ ونسخ وتعديل النصوص بضغطة","حفظ محلي على جهازك دون حساب أو خادم","بحث فوري في نصوصك","نسخ احتياطي واستيراد TXT وJSON","يعمل دون اتصال وقابل للتثبيت","نسخة أندرويد APK/AAB"],"icon":"/icons/hafizati.webp","nameAr":"حافظتي","nameEn":"hafizati","privacyUrl":null,"releasesUrl":"https://github.com/lla8ll/hafizati/releases","repoUrl":"https://github.com/lla8ll/hafizati","siteUrl":"https://hafizati.vercel.app","slug":"hafizati","tagline":"حافظة نصوصك المحلية","tags":["PWA","أندرويد","يعمل دون اتصال","مفتوح المصدر"],"updatedAt":"2026-12-21","version":"v1.0.1"}],"site":{"email":"a.8@mail.com","github":"https://github.com/lla8ll","instagram":"https://www.instagram.com/lla8ll","name":"3bot","repoUrl":"https://github.com/lla8ll/3bot","url":"https://3bot-ai.vercel.app"}}
+{
+  "apps": [
+    {
+      "accentColor": "#b03050",
+      "description": "منظّم حياة يومي عربي يعمل دون اتصال، بمزامنة اختيارية ونسخ احتياطية مشفّرة. يشمل حساباتي وعاداتي ومناسباتي.",
+      "features": [
+        "أجندتي",
+        "المطبخ",
+        "وثائقي",
+        "أماكني",
+        "قراءاتي",
+        "حساباتي",
+        "عاداتي",
+        "مناسباتي",
+        "مركباتي",
+        "روابطي",
+        "السفر",
+        "المواعيد"
+      ],
+      "icon": "/icons/rafeqi.webp",
+      "nameAr": "رفيقي",
+      "nameEn": "Rafeqi",
+      "privacyUrl": "https://rafeqi.vercel.app/privacy.html",
+      "releasesUrl": "https://github.com/lla8ll/rafeqi/releases",
+      "repoUrl": "https://github.com/lla8ll/rafeqi",
+      "siteUrl": "https://rafeqi.vercel.app",
+      "slug": "rafeqi",
+      "tagline": "منظّم حياة يومي عربي",
+      "tags": [
+        "PWA",
+        "أندرويد",
+        "يعمل دون اتصال",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-22",
+      "version": "v1.5.0",
+      "android": {
+        "version": "v1.5.0",
+        "publishedAt": null,
+        "apk": null,
+        "aab": null
+      }
+    },
+    {
+      "accentColor": "#0a8a5f",
+      "description": "مدونة اجتماعية عربية: منشورات وصور وفيديو واستطلاعات ومجتمعات ورسائل خاصة، وصفحة خاصة لكل مستخدم.",
+      "features": [
+        "وسائط متعددة",
+        "محرّر صور مدمج",
+        "ردود متفرعة",
+        "إشارات مرجعية بمجلدات",
+        "بحث موحد",
+        "رسائل خاصة",
+        "مجتمعات",
+        "حساب محمي",
+        "التحكم في من يرد",
+        "هاشتاقات ومنشنات"
+      ],
+      "icon": "/icons/3bot-blog.webp",
+      "nameAr": "مدونة 3bot",
+      "nameEn": "3bot Blog",
+      "privacyUrl": "https://3bot-blog.vercel.app/privacy.html",
+      "releasesUrl": "https://github.com/lla8ll/3bot-blog/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot-blog",
+      "siteUrl": "https://3bot-blog.vercel.app",
+      "slug": "3bot-blog",
+      "tagline": "مدونة اجتماعية عربية",
+      "tags": [
+        "PWA",
+        "أندرويد",
+        "اجتماعي",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-22",
+      "version": "v2.15.0",
+      "android": {
+        "version": "v1.0.0",
+        "publishedAt": "2026-12-21",
+        "apk": "https://github.com/lla8ll/3bot-blog/releases/download/v1.0.0/app-release-signed.apk",
+        "aab": "https://github.com/lla8ll/3bot-blog/releases/download/v1.0.0/app-release-bundle.aab"
+      }
+    },
+    {
+      "accentColor": "#8a5a2b",
+      "description": "دفتر ملاحظات بروح ملاحظات الآيفون الكلاسيكية قبل iOS 7، بجلد بني مخيّط وورق أصفر مسطّر، وبياناته على جهازك.",
+      "features": [
+        "حفظ تلقائي فوري",
+        "بحث فوري",
+        "تثبيت الملاحظات",
+        "استعادة الملاحظات المحذوفة",
+        "مشاركة الملاحظات",
+        "نقل الدفتر بين الأجهزة",
+        "معالجة تعارض التبويبات"
+      ],
+      "icon": "/icons/pocket-notes.webp",
+      "nameAr": "Pocket Notes",
+      "nameEn": "Pocket Notes",
+      "privacyUrl": "https://pkt-notes.vercel.app/privacy.html",
+      "releasesUrl": "https://github.com/lla8ll/pocket-notes/releases",
+      "repoUrl": "https://github.com/lla8ll/pocket-notes",
+      "siteUrl": "https://pkt-notes.vercel.app",
+      "slug": "pocket-notes",
+      "tagline": "دفتر ملاحظات بروح كلاسيكية",
+      "tags": [
+        "PWA",
+        "أندرويد",
+        "يعمل دون اتصال",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-21",
+      "version": "v1.0.0",
+      "android": {
+        "version": "v1.0.0",
+        "publishedAt": "2026-09-10",
+        "apk": "https://github.com/lla8ll/pocket-notes/releases/download/v1.0.0/app-release-signed.apk",
+        "aab": "https://github.com/lla8ll/pocket-notes/releases/download/v1.0.0/app-release-bundle.aab"
+      }
+    },
+    {
+      "accentColor": "#7c4dff",
+      "description": "حفظ النصوص ونسخها وتعديلها محليًا على جهازك دون حساب أو خادم، مع بحث فوري ونسخ احتياطي.",
+      "features": [
+        "إضافة سريعة",
+        "حفظ عبر المشاركة",
+        "تصنيف بصري",
+        "نسخ بضغطة واحدة",
+        "بحث فوري عربي",
+        "تثبيت النصوص المهمة",
+        "وضع داكن وفاتح",
+        "دون حساب ودون خادم",
+        "يعمل دون اتصال",
+        "نسخة احتياطية كاملة بصيغة JSON",
+        "استيراد ذكي"
+      ],
+      "icon": "/icons/hafizati.webp",
+      "nameAr": "حافظتي",
+      "nameEn": "hafizati",
+      "privacyUrl": null,
+      "releasesUrl": "https://github.com/lla8ll/hafizati/releases",
+      "repoUrl": "https://github.com/lla8ll/hafizati",
+      "siteUrl": "https://hafizati.vercel.app",
+      "slug": "hafizati",
+      "tagline": "حافظة نصوصك المحلية",
+      "tags": [
+        "PWA",
+        "أندرويد",
+        "يعمل دون اتصال",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-21",
+      "version": null,
+      "android": {
+        "version": "v1.0.1",
+        "publishedAt": "2026-12-21",
+        "apk": "https://github.com/lla8ll/hafizati/releases/download/v1.0.1/hafizati-1.0.1.apk",
+        "aab": "https://github.com/lla8ll/hafizati/releases/download/v1.0.1/hafizati-1.0.1.aab"
+      }
+    }
+  ],
+  "site": {
+    "email": "a.8@mail.com",
+    "github": "https://github.com/lla8ll",
+    "instagram": "https://www.instagram.com/lla8ll",
+    "name": "3bot",
+    "repoUrl": "https://github.com/lla8ll/3bot",
+    "url": "https://3bot-ai.vercel.app"
+  }
+}

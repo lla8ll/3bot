@@ -15,3 +15,23 @@ test('app, about, privacy, 404 pages generated', () => {
   for (const p of ['apps/rafeqi/index.html','apps/3bot-blog/index.html','apps/pocket-notes/index.html','apps/hafizati/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
     assert.ok(existsSync(join(root, 'dist', p)), p);
 });
+
+test('static RTL pages show platform versions and only verified downloads', () => {
+  const {apps} = JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  const home = readFileSync(join(root,'dist/index.html'),'utf8');
+  for (const app of apps) {
+    const html = readFileSync(join(root,'dist/apps',app.slug,'index.html'),'utf8');
+    for (const page of [home,html]) {
+      assert.ok(page.includes('dir="rtl"'));
+      assert.ok(page.includes('الويب <bdi>' + (app.version ?? 'غير معلن') + '</bdi>'));
+      assert.ok(page.includes('أندرويد <bdi>' + app.android.version + '</bdi>'));
+      assert.ok(!page.includes('api.github.com'));
+      assert.ok(page.includes(app.icon) && page.includes(app.accentColor));
+    }
+    assert.ok(html.includes(app.updatedAt));
+    assert.equal(html.includes('>تنزيل APK<'),Boolean(app.android.apk));
+    for (const link of [app.android.apk,app.android.aab].filter(Boolean))
+      assert.ok(html.includes('href="' + link + '"'));
+    for (const feature of app.features) assert.ok(html.includes(feature));
+  }
+});

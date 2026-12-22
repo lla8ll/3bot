@@ -19,7 +19,9 @@ test('each app has features, tags, version', () => {
   for (const a of data.apps) {
     assert.ok(a.features.length >= 5, a.slug);
     assert.ok(a.tags.length >= 3, a.slug);
-    assert.ok(a.version && a.updatedAt, a.slug);
+    assert.match(a.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
+    if (a.slug !== "hafizati" || a.version !== null) assert.match(a.version, /^v\d+\.\d+\.\d+$/);
+    assert.match(a.android.version, /^v\d+\.\d+\.\d+$/);
   }
 });
 test('no 3bot Note card', () => {

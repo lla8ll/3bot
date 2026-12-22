@@ -1,0 +1,36 @@
+name: Daily catalog sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run sync
+      - run: npm test
+      - run: npm run build
+      - name: Prepare changes for review
+        run: |
+          git diff -- src/data/apps.json > catalog.patch
+          if [ -s catalog.patch ]; then
+            echo "Catalog updates available in catalog.patch" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Catalog is up to date" >> "$GITHUB_STEP_SUMMARY"
+            rm catalog.patch
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-review
+          path: catalog.patch
+          if-no-files-found: ignore
+          retention-days: 14
