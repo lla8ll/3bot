@@ -1,0 +1,170 @@
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(readFileSync(join(root, 'src/data/apps.json'), 'utf8'));
+const { site, apps } = data;
+const dist = join(root, 'dist');
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(dist, { recursive: true });
+cpSync(join(root, 'public'), dist, { recursive: true });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext = 'rel="noopener" target="_blank"';
+function layout({ title, description, path, body, ogImage = '/og-image.jpg', jsonLd = null }) {
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${site.url}${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3bot">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${site.url}${path}">
+<meta property="og:image" content="${site.url}${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060733">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/icons/logo.webp" alt="شعار 3bot" width="44" height="44"><span>3bot</span></a>
+  <nav>
+    <a href="/#apps">التطبيقات</a>
+    <a href="/about/">عن 3bot</a>
+    <a href="${site.github}" ${ext}>GitHub</a>
+    <a href="mailto:${site.email}">تواصل</a>
+    <button id="themeToggle" type="button" aria-label="تبديل الوضع الفاتح والداكن">◐</button>
+  </nav>
+</header>
+<main>${body}</main>
+<footer>
+  <p>© 2026 عبدالله عياش – 3bot</p>
+  <nav>${apps.map(a => `<a href="/apps/${a.slug}/">${esc(a.nameAr)}</a>`).join('')}<a href="/privacy/">الخصوصية</a></nav>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>`;
+}
+function card(a) {
+  return `<article class="card" style="--accent:${a.accentColor}">
+  <img class="app-icon" src="${a.icon}" alt="أيقونة ${esc(a.nameAr)}" width="96" height="96" loading="lazy">
+  <h3><a href="/apps/${a.slug}/">${esc(a.nameAr)}</a> <span class="en">${esc(a.nameEn)}</span></h3>
+  <p>${esc(a.description)}</p>
+  <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="actions">
+    <a class="btn primary" href="${a.siteUrl}" ${ext}>افتح التطبيق</a>
+    <a class="btn" href="/apps/${a.slug}/">التفاصيل</a>
+    <a class="btn" href="${a.repoUrl}" ${ext}>GitHub</a>
+    <a class="btn" href="${a.releasesUrl}" ${ext}>أندرويد APK</a>
+  </div>
+</article>`;
+}
+const homeBody = `
+<section class="hero">
+  <img class="hero-logo" src="/icons/logo.webp" alt="شعار 3bot" width="180" height="180">
+  <h1>3bot</h1>
+  <p class="lead">تطبيقات عربية صغيرة، سريعة، وتحترم خصوصيتك — تعمل على جهازك أولًا</p>
+  <div class="actions center">
+    <a class="btn primary big" href="#apps">استكشف التطبيقات</a>
+    <a class="btn big" href="${site.github}" ${ext}>GitHub</a>
+  </div>
+</section>
+<section id="apps" class="section">
+  <h2>تطبيقات العائلة</h2>
+  <div class="grid">${apps.map(card).join('')}</div>
+  <p class="note">تنزيل APK من إصدارات GitHub؛ التثبيت من خارج المتجر يتطلب سماح جهازك بتثبيت التطبيقات من المتصفح.</p>
+</section>
+<section class="section">
+  <h2>لماذا 3bot؟</h2>
+  <div class="grid values">
+    <article class="card"><h3>عربي أولًا</h3><p>واجهات عربية كاملة باتجاه RTL، مصممة للعربية لا مترجمة إليها.</p></article>
+    <article class="card"><h3>خصوصية ومحلي أولًا</h3><p>بياناتك على جهازك ما أمكن، دون تتبع أو إعلانات، والمزامنة اختيارية حيث توجد.</p></article>
+    <article class="card"><h3>مفتوح المصدر</h3><p>كل تطبيقات العائلة مفتوحة المصدر بترخيص MIT، والكود على GitHub.</p></article>
+  </div>
+</section>
+<section class="section about-author">
+  <h2>عن عبدالله</h2>
+  <p>عبدالله عياش يبني مواقع وتطبيقات عربية صغيرة تحت علامة 3bot، تركز على السرعة والخصوصية والعمل دون اتصال.</p>
+  <div class="actions center">
+    <a class="btn" href="${site.github}" ${ext}>GitHub ‏lla8ll</a>
+    <a class="btn" href="${site.instagram}" ${ext}>إنستغرام @lla8ll</a>
+    <a class="btn" href="mailto:${site.email}">${site.email}</a>
+  </div>
+</section>`;
+writeFileSync(join(dist, 'index.html'), layout({
+  title: '3bot — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك',
+  description: 'الموقع الأم لعائلة 3bot: رفيقي ومدونة 3bot وPocket Notes وحافظتي — تطبيقات عربية تعمل على جهازك أولًا، مفتوحة المصدر.',
+  path: '/', body: homeBody,
+  jsonLd: { '@context': 'https://schema.org', '@type': 'Organization', name: '3bot', url: site.url, logo: site.url + '/icons/icon-512.png', founder: { '@type': 'Person', name: 'عبدالله عياش' }, sameAs: [site.github, site.instagram] }
+}));
+apps.forEach((a, i) => {
+  const prev = apps[(i - 1 + apps.length) % apps.length];
+  const next = apps[(i + 1) % apps.length];
+  const body = `
+<section class="section app-page" style="--accent:${a.accentColor}">
+  <img class="app-icon large" src="${a.icon}" alt="أيقونة ${esc(a.nameAr)}" width="160" height="160">
+  <h1>${esc(a.nameAr)} <span class="en">${esc(a.nameEn)}</span></h1>
+  <p class="lead">${esc(a.tagline)}</p>
+  <p class="badge">الإصدار الحالي ${esc(a.version)} · آخر تحديث ${esc(a.updatedAt)}</p>
+  <p>${esc(a.description)}</p>
+  <h2>الميزات الرئيسية</h2>
+  <ul class="features">${a.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+  <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="actions">
+    <a class="btn primary" href="${a.siteUrl}" ${ext}>افتح التطبيق</a>
+    <a class="btn" href="${a.repoUrl}" ${ext}>المستودع على GitHub</a>
+    <a class="btn" href="${a.releasesUrl}" ${ext}>إصدارات أندرويد APK/AAB</a>
+    ${a.privacyUrl ? `<a class="btn" href="${a.privacyUrl}" ${ext}>سياسة خصوصية التطبيق</a>` : ''}
+  </div>
+  <p class="note">زر أندرويد يفتح صفحة إصدارات المستودع لتحصل دائمًا على الأحدث وتقرأ ملاحظات الإصدار؛ التثبيت من خارج المتجر يتطلب سماح جهازك.</p>
+  <nav class="pager">
+    <a href="/apps/${prev.slug}/">→ السابق: ${esc(prev.nameAr)}</a>
+    <a href="/#apps">كل التطبيقات</a>
+    <a href="/apps/${next.slug}/">التالي: ${esc(next.nameAr)} ←</a>
+  </nav>
+</section>`;
+  mkdirSync(join(dist, 'apps', a.slug), { recursive: true });
+  writeFileSync(join(dist, 'apps', a.slug, 'index.html'), layout({
+    title: `${a.nameAr} (${a.nameEn}) — 3bot`,
+    description: a.description, path: `/apps/${a.slug}/`, body, ogImage: `/icons/${a.slug}-512.png`,
+    jsonLd: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.nameEn, alternateName: a.nameAr, applicationCategory: 'WebApplication', operatingSystem: 'Web, Android', url: a.siteUrl, description: a.description, author: { '@type': 'Person', name: 'عبدالله عياش' } }
+  }));
+});
+mkdirSync(join(dist, 'about'), { recursive: true });
+writeFileSync(join(dist, 'about/index.html'), layout({
+  title: 'عن 3bot', description: 'قصة عائلة 3bot وقالب أيقوناتها: تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية.',
+  path: '/about/', body: `<section class="section prose">
+  <h1>عن 3bot</h1>
+  <p>3bot علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، Pocket Notes، وحافظتي. كل تطبيق يحل مشكلة واحدة بوضوح، يعمل على جهازك أولًا، ويحترم خصوصيتك دون تتبع أو إعلانات.</p>
+  <p>هوية العائلة: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
+  <p>كل المشاريع مفتوحة المصدر بترخيص MIT على <a href="${site.github}" ${ext}>GitHub</a>، وللتواصل: <a href="mailto:${site.email}">${site.email}</a></p>
+  <div class="grid">${apps.map(card).join('')}</div>
+</section>` }));
+mkdirSync(join(dist, 'privacy'), { recursive: true });
+writeFileSync(join(dist, 'privacy/index.html'), layout({
+  title: 'سياسة الخصوصية — 3bot', description: 'الموقع الأم 3bot لا يجمع بيانات ولا يستخدم تتبعًا أو إعلانات.',
+  path: '/privacy/', body: `<section class="section prose">
+  <h1>سياسة الخصوصية</h1>
+  <p>موقع 3bot الأم موقع تعريفي ثابت: لا يجمع بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو تحليلات، ولا يتطلب حسابًا. يخزن متصفحك محليًا فقط تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال.</p>
+  <h2>خصوصية كل تطبيق</h2>
+  <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${a.privacyUrl}" ${ext}>سياسة خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
+  <p>للأسئلة: <a href="mailto:${site.email}">${site.email}</a></p>
+</section>` }));
+writeFileSync(join(dist, '404.html'), layout({
+  title: 'الصفحة غير موجودة — 3bot', description: 'هذه الصفحة غير موجودة في موقع 3bot.',
+  path: '/404', body: `<section class="section prose center">
+  <h1>404</h1><p class="lead">هذه الصفحة غير موجودة… لكن تطبيقات العائلة موجودة:</p>
+  <div class="grid">${apps.map(card).join('')}</div>
+</section>` }));
+const urls = ['/', '/about/', '/privacy/', ...apps.map(a => `/apps/${a.slug}/`)];
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+console.log('built', urls.length, 'pages');
