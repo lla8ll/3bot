@@ -1,8 +1,55 @@
-const CACHE='3bot-v1';
-const CORE=['/','/about/','/privacy/','/styles.css','/app.js','/manifest.webmanifest','/icons/logo.webp'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r}).catch(()=>caches.match(e.request)));
+const CACHE = '3bot-v2';
+const OFFLINE = '/offline.html';
+const CORE = [
+  '/', '/about/', '/privacy/',
+  '/apps/rafeqi/', '/apps/3bot-blog/', '/apps/pocket-notes/', '/apps/hafizati/',
+  OFFLINE, '/styles.css', '/app.js', '/manifest.webmanifest', '/favicon.ico',
+  '/icons/logo.webp', '/icons/rafeqi.webp', '/icons/3bot-blog.webp',
+  '/icons/pocket-notes.webp', '/icons/hafizati.webp', '/icons/icon-180.png',
+  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png'
+];
+const allowed = new Set(CORE);
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(key => key.startsWith('3bot-') && key !== CACHE)
+    .map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== location.origin) return;
+  const cacheable = !url.search && allowed.has(url.pathname);
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      // Only keep successful approved resources. Await storage, but a full or
+      // unavailable cache must never hide a valid online response.
+      if (cacheable && response.ok) {
+        try { await (await caches.open(CACHE)).put(request, response.clone()); } catch {}
+      }
+      return response;
+    } catch {
+      try {
+        const cache = await caches.open(CACHE);
+        if (cacheable) {
+          const cached = await cache.match(request);
+          if (cached) return cached;
+        }
+        if (request.mode === 'navigate') {
+          const fallback = await cache.match(OFFLINE);
+          if (fallback) return fallback;
+        }
+      } catch {}
+      if (request.mode === 'navigate') {
+        return new Response('أنت غير متصل بالإنترنت. أعد المحاولة عند عودة الاتصال.', {
+          status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}
+        });
+      }
+      return Response.error();
+    }
+  })());
 });
