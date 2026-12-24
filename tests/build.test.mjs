@@ -35,3 +35,15 @@ test('static RTL pages show platform versions and only verified downloads', () =
     for (const feature of app.features) assert.ok(html.includes(feature));
   }
 });
+
+test('family privacy copy distinguishes the server-based blog from local applications', () => {
+  const home = readFileSync(join(root,'dist/index.html'),'utf8');
+  const about = readFileSync(join(root,'dist/about/index.html'),'utf8');
+  const privacy = readFileSync(join(root,'dist/privacy/index.html'),'utf8');
+  const hafizati = readFileSync(join(root,'dist/apps/hafizati/index.html'),'utf8');
+  assert.ok(home.includes('المدونة تعتمد على خادم'));
+  assert.ok(about.includes('المدونة تعتمد على خادم'));
+  assert.ok(privacy.includes('المدونة تعتمد على خادم'));
+  assert.ok(hafizati.includes('الخصوصية-وحفظ-البيانات'));
+  assert.ok(!home.includes('تعمل على جهازك أولًا'));
+});
