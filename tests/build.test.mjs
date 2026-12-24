@@ -10,6 +10,9 @@ test('home page generated with all apps', () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
   for (const name of ['رفيقي','مدونة 3bot','Pocket Notes','حافظتي']) assert.ok(html.includes(name), name);
   assert.ok(html.includes('a.8@mail.com'));
+  assert.match(html,/<h1><bdi>3bot AI<\/bdi><\/h1>/);
+  assert.match(html,/<title>3bot AI —/);
+  assert.match(html,/property="og:site_name" content="3bot AI"/);
 });
 test('app, about, privacy, 404 pages generated', () => {
   for (const p of ['apps/rafeqi/index.html','apps/3bot-blog/index.html','apps/pocket-notes/index.html','apps/hafizati/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
@@ -67,7 +70,7 @@ test('shared layout offers keyboard skip link and named landmarks; card links id
   }
 });
 
-test('brand logo is distinct from parent app icon; visual metadata points to deployed derivatives', () => {
+test('header and hero use approved parent derivatives; visual metadata points to deployed derivatives', () => {
   const home = readFileSync(join(root,'dist/index.html'),'utf8');
   assert.match(home,/<a class="brand" href="\/">\s*<img src="\/icons\/brand-logo\.webp"/);
   assert.match(home,/<img class="hero-logo" src="\/icons\/logo\.webp"/);

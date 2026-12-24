@@ -13,6 +13,7 @@ const pngSize = p => {
 };
 
 const originals={
+  '3bot-ai.png':'66593640cc25aeb5296cc428995dbdb346bbf0dc4b0e39a0a8cd3562d94683ed',
   '3bot.png':'9bf4ff753e89e9c427b08d304ca7d428adc9e0b580130a975768c4776345dd5c',
   'rafeqi.png':'e0171755783d70c5c2273a7618fd8a2f5947ee42624b4d3c92637d187750d344',
   '3bot-blog.png':'cb86ebb0cd1e1b88e5fdd02701aef17717ed9e5efbe1fd2eef55eebc7b9c5cc4',
@@ -27,7 +28,7 @@ test('approved source originals remain byte-for-byte identical and are not publi
     assert.ok(!existsSync(new URL('public/assets/brand/originals/'+name,base)));
   }
   assert.ok(!existsSync(new URL('assets/brand/originals/references/3bot-note.png',base)));
-  assert.equal(Object.keys(originals).length,6);
+  assert.equal(Object.keys(originals).length,7);
 });
 
 test('catalog icons are uniquely mapped, optimized WebP derivatives exist and metadata PNG sizes match', () => {
@@ -55,6 +56,8 @@ test('manifest, parent icon, Apple touch and favicon derivatives advertise their
   assert.equal(m.background_color,'#07112E');
   assert.equal(m.theme_color,'#07112E');
   assert.equal(m.display,'standalone');
+  assert.equal(m.short_name,'3bot AI');
+  assert.match(m.name,/^3bot AI —/);
   for(const i of m.icons){
     const [w,h]=i.sizes.split('x').map(Number);
     assert.deepEqual(pngSize('public'+i.src),[w,h],i.src);
