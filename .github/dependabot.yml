@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # The site has no npm dependencies; only the pinned GitHub Actions need updates.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
