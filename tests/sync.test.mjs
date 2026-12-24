@@ -16,6 +16,16 @@ test('feature scope and allowlist', () => {
   assert.deepEqual(documented('rafeqi',readme),['أجندتي','المطبخ','أماكني','حساباتي','عاداتي','مناسباتي']);
   assert.throws(() => documented('rafeqi','## broken'));
 });
+test('all reviewed Rafeqi sections and nested tabs appear only when documented', () => {
+  const standalone = ['سكينة','سيرتي','حقوقي','أدواتي','فواتيري','كلماتي','مواقيتي','اشتراكاتي','مهامي','أذكاري','صحتي','تركيزي','ديوني وأقساطي','صدقاتي وزكاتي','بيتي وصيانتي','أمنياتي','أهدافي','عائلتي','تجهيزاتي','مشاهداتي'];
+  const nested = [['وصفاتي','وصفاتي (داخل المطبخ)'],['أدويتي','أدويتي (داخل صحتي)'],['قياساتي','قياساتي (داخل صحتي)'],['ملفي الصحي','ملفي الصحي (داخل صحتي)'],['مواعيدي الطبية','مواعيدي الطبية (داخل صحتي)'],['نومي ومزاجي','نومي ومزاجي (داخل صحتي)']];
+  const featureDoc = '## الأقسام والمزايا\n'+standalone.map(x=>'**'+x+'**').join(' ')+ ' '+nested.map(([key])=>'«'+key+'»').join(' ')+' **<script>**\n## المستقبل\n**سفر افتراضي**';
+  const features = documented('rafeqi',featureDoc);
+  for (const label of standalone.concat(nested.map(x=>x[1]))) assert.ok(features.includes(label), label);
+  assert.ok(!features.includes('سفر افتراضي'));
+  assert.ok(!features.includes('<script>'));
+});
+
 test('no fabricated links for missing, debug or mismatched assets', () => {
   for (const change of [{assets:[]},{tag_name:'v1.2.2'},{assets:[{name:'debug.apk',state:'uploaded',size:1}]}]) {
     const a = androidData(app,manifest,{...release,...change});

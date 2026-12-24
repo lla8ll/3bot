@@ -83,7 +83,7 @@ const homeBody = `
 <section class="hero">
   <img class="hero-logo" src="/icons/logo.webp" alt="شعار 3bot" width="180" height="180">
   <h1>3bot</h1>
-  <p class="lead">تطبيقات عربية صغيرة، سريعة، وتحترم خصوصيتك — تعمل على جهازك أولًا</p>
+  <p class="lead">تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك</p>
   <div class="actions center">
     <a class="btn primary big" href="#apps">استكشف التطبيقات</a>
     <a class="btn big" href="${site.github}" ${ext}>GitHub</a>
@@ -98,7 +98,7 @@ const homeBody = `
   <h2>لماذا 3bot؟</h2>
   <div class="grid values">
     <article class="card"><h3>عربي أولًا</h3><p>واجهات عربية كاملة باتجاه RTL، مصممة للعربية لا مترجمة إليها.</p></article>
-    <article class="card"><h3>خصوصية ومحلي أولًا</h3><p>بياناتك على جهازك ما أمكن، دون تتبع أو إعلانات، والمزامنة اختيارية حيث توجد.</p></article>
+    <article class="card"><h3>خصوصية واضحة</h3><p>رفيقي وPocket Notes وحافظتي تحفظ بياناتها محليًا أساسًا، مع مزامنة اختيارية في رفيقي. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p></article>
     <article class="card"><h3>مفتوح المصدر</h3><p>كل تطبيقات العائلة مفتوحة المصدر بترخيص MIT، والكود على GitHub.</p></article>
   </div>
 </section>
@@ -113,7 +113,7 @@ const homeBody = `
 </section>`;
 writeFileSync(join(dist, 'index.html'), layout({
   title: '3bot — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك',
-  description: 'الموقع الأم لعائلة 3bot: رفيقي ومدونة 3bot وPocket Notes وحافظتي — تطبيقات عربية تعمل على جهازك أولًا، مفتوحة المصدر.',
+  description: 'الموقع الأم لعائلة 3bot: رفيقي ومدونة 3bot وPocket Notes وحافظتي — تطبيقات عربية مفتوحة المصدر، تختلف طريقة حفظ البيانات باختلاف التطبيق.',
   path: '/', body: homeBody,
   jsonLd: { '@context': 'https://schema.org', '@type': 'Organization', name: '3bot', url: site.url, logo: site.url + '/icons/icon-512.png', founder: { '@type': 'Person', name: 'عبدالله عياش' }, sameAs: [site.github, site.instagram] }
 }));
@@ -138,7 +138,7 @@ apps.forEach((a, i) => {
     ${download(a)}
     ${a.android.aab ? `<a class="btn" href="${esc(a.android.aab)}" ${ext}>حزمة AAB للمتجر</a>` : ''}
     ${a.android.apk ? `<a class="btn" href="${esc(a.releasesUrl)}" ${ext}>إصدارات GitHub</a>` : ''}
-    ${a.privacyUrl ? `<a class="btn" href="${a.privacyUrl}" ${ext}>سياسة خصوصية التطبيق</a>` : ''}
+    ${a.privacyUrl ? `<a class="btn" href="${a.privacyUrl}" ${ext}>تفاصيل خصوصية التطبيق</a>` : ''}
   </div>
   <p class="note">${a.android.apk ? 'ملف APK للتثبيت المباشر من GitHub. راجع مصدر الملف قبل التثبيت.' : 'لا يوجد ملف APK مطابق في أحدث إصدار مستقر.'}</p>
   <nav class="pager">
@@ -159,7 +159,7 @@ writeFileSync(join(dist, 'about/index.html'), layout({
   title: 'عن 3bot', description: 'قصة عائلة 3bot وقالب أيقوناتها: تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية.',
   path: '/about/', body: `<section class="section prose">
   <h1>عن 3bot</h1>
-  <p>3bot علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، Pocket Notes، وحافظتي. كل تطبيق يحل مشكلة واحدة بوضوح، يعمل على جهازك أولًا، ويحترم خصوصيتك دون تتبع أو إعلانات.</p>
+  <p>3bot علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، Pocket Notes، وحافظتي. تختلف طريقة حفظ البيانات حسب التطبيق: رفيقي وPocket Notes وحافظتي محلية أولًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p>
   <p>هوية العائلة: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
   <p>كل المشاريع مفتوحة المصدر بترخيص MIT على <a href="${site.github}" ${ext}>GitHub</a>، وللتواصل: <a href="mailto:${site.email}">${site.email}</a></p>
   <div class="grid">${apps.map(card).join('')}</div>
@@ -169,9 +169,10 @@ writeFileSync(join(dist, 'privacy/index.html'), layout({
   title: 'سياسة الخصوصية — 3bot', description: 'الموقع الأم 3bot لا يجمع بيانات ولا يستخدم تتبعًا أو إعلانات.',
   path: '/privacy/', body: `<section class="section prose">
   <h1>سياسة الخصوصية</h1>
-  <p>موقع 3bot الأم موقع تعريفي ثابت: لا يجمع بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو تحليلات، ولا يتطلب حسابًا. يخزن متصفحك محليًا فقط تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال.</p>
+  <p>موقع 3bot الأم موقع تعريفي ثابت: لا يطلب حسابًا أو بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو أدوات تحليلات في كوده. يخزن متصفحك محليًا تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال. قد تعالج الاستضافة معلومات الطلب التقنية لتقديم الموقع.</p>
   <h2>خصوصية كل تطبيق</h2>
-  <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${a.privacyUrl}" ${ext}>سياسة خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
+  <p>رفيقي وPocket Notes وحافظتي تحفظ بياناتها محليًا أساسًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم؛ راجع سياسة كل تطبيق لحدود حفظ البيانات ومشاركتها.</p>
+  <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${a.privacyUrl}" ${ext}>تفاصيل خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
   <p>للأسئلة: <a href="mailto:${site.email}">${site.email}</a></p>
 </section>` }));
 writeFileSync(join(dist, '404.html'), layout({
