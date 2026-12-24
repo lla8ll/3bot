@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateCatalog, jsonLdText} from '../scripts/catalog-security.mjs';
+const catalog = JSON.parse(readFileSync(new URL('../src/data/apps.json', import.meta.url)));
+const reject = (change, field) => {
+  const data = structuredClone(catalog);
+  change(data);
+  assert.throws(() => validateCatalog(data), {message:'Invalid catalog field: '+field});
+};
+test('catalog accepts the four approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
+  assert.doesNotThrow(() => validateCatalog(catalog));
+  reject(d=>d.apps[0].slug='../../outside','slug');
+  reject(d=>d.apps[1].slug=d.apps[0].slug,'slug');
+  reject(d=>d.apps[0].accentColor='#fff; x: url(https://example.invalid)','accentColor');
+  reject(d=>d.apps[0].icon='/icons/x" onerror="alert(1)','icon');
+});
+test('catalog rejects executable links, lookalike hosts, foreign assets and malformed mail addresses', () => {
+  reject(d=>d.apps[0].siteUrl='javascript:alert(1)','app links');
+  reject(d=>d.apps[0].privacyUrl='https://rafeqi.vercel.app.example.invalid/privacy.html','privacyUrl');
+  reject(d=>d.apps[0].android.apk='https://example.invalid/test.apk','android asset');
+  reject(d=>d.apps[0].android.apk=d.apps[0].repoUrl+'/releases/download/'+d.apps[0].android.version+'/debug.apk','android asset');
+  reject(d=>d.site.email='a@example.invalid" onclick="alert(1)','site');
+});
+test('JSON-LD keeps literal script terminators inert and preserves original data', () => {
+  const input = {name:'</script><script>alert(1)</script>'};
+  const output = jsonLdText(input);
+  assert.ok(!output.includes('<'));
+  assert.deepEqual(JSON.parse(output),input);
+});
+test('deployment CSP forbids inline scripts/styles and framing; CI token read-only and checkout not persisted', () => {
+  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+  const headers=Object.fromEntries(config.headers[0].headers.map(h=>[h.key,h.value]));
+  assert.match(headers['Content-Security-Policy'],/script-src 'self'; style-src 'self';/);
+  assert.doesNotMatch(headers['Content-Security-Policy'],/unsafe-inline|unsafe-eval/);
+  assert.match(headers['Content-Security-Policy'],/frame-ancestors 'none'/);
+  assert.equal(headers['X-Frame-Options'],'DENY');
+  assert.equal(headers['Cross-Origin-Opener-Policy'],'same-origin');
+  const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
+  assert.match(ci,/permissions:\s*contents: read/);
+  assert.match(ci,/persist-credentials: false/);
+});

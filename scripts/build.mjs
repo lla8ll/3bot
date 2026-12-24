@@ -1,13 +1,17 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateCatalog, jsonLdText } from './catalog-security.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(root, 'src/data/apps.json'), 'utf8'));
+validateCatalog(data);
 const { site, apps } = data;
 const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(join(root, 'public'), dist, { recursive: true });
+const accentCSS = apps.map(a => `.accent-${a.slug}{--accent:${a.accentColor}}`).join('\n');
+writeFileSync(join(dist, 'styles.css'), readFileSync(join(root,'public/styles.css'),'utf8')+'\n'+accentCSS+'\n');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext = 'rel="noopener" target="_blank"';
 function layout({ title, description, path, body, ogImage = '/og-image.jpg', ogWidth = 1200, ogHeight = 630, jsonLd = null }) {
@@ -35,7 +39,7 @@ function layout({ title, description, path, body, ogImage = '/og-image.jpg', ogW
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/styles.css">
-${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+${jsonLd ? `<script type="application/ld+json">${jsonLdText(jsonLd)}</script>` : ''}
 </head>
 <body>
 <a class="skip-link" href="#main">تخطي إلى المحتوى الرئيسي</a>
@@ -44,8 +48,8 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
   <nav aria-label="التنقل الرئيسي">
     <a href="/#apps">التطبيقات</a>
     <a href="/about/">عن 3bot</a>
-    <a href="${site.github}" ${ext}>GitHub</a>
-    <a href="mailto:${site.email}">تواصل</a>
+    <a href="${esc(site.github)}" ${ext}>GitHub</a>
+    <a href="mailto:${esc(site.email)}">تواصل</a>
     <button id="themeToggle" type="button" aria-label="الوضع الفاتح" aria-pressed="false" title="تبديل الوضع الفاتح والداكن">◐</button>
   </nav>
 </header>
@@ -73,16 +77,16 @@ function download(a) {
 }
 
 function card(a) {
-  return `<article class="card" style="--accent:${a.accentColor}">
-  <img class="app-icon" src="${a.icon}" alt="أيقونة ${esc(a.nameAr)}" width="96" height="96" loading="lazy">
+  return `<article class="card accent-${a.slug}">
+  <img class="app-icon" src="${esc(a.icon)}" alt="أيقونة ${esc(a.nameAr)}" width="96" height="96" loading="lazy">
   <h3><a href="/apps/${a.slug}/">${esc(a.nameAr)}</a> <span class="en">${esc(a.nameEn)}</span></h3>
   ${versions(a)}
   <p>${esc(a.description)}</p>
   <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <div class="actions">
-    <a class="btn primary" href="${a.siteUrl}" ${appLabel(a, "افتح التطبيق")} ${ext}>افتح التطبيق</a>
+    <a class="btn primary" href="${esc(a.siteUrl)}" ${appLabel(a, "افتح التطبيق")} ${ext}>افتح التطبيق</a>
     <a class="btn" href="/apps/${a.slug}/" ${appLabel(a, "التفاصيل")}>التفاصيل</a>
-    <a class="btn" href="${a.repoUrl}" ${appLabel(a, "GitHub")} ${ext}>GitHub</a>
+    <a class="btn" href="${esc(a.repoUrl)}" ${appLabel(a, "GitHub")} ${ext}>GitHub</a>
     ${download(a)}
   </div>
 </article>`;
@@ -94,7 +98,7 @@ const homeBody = `
   <p class="lead">تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك</p>
   <div class="actions center">
     <a class="btn primary big" href="#apps">استكشف التطبيقات</a>
-    <a class="btn big" href="${site.github}" ${ext}>GitHub</a>
+    <a class="btn big" href="${esc(site.github)}" ${ext}>GitHub</a>
   </div>
 </section>
 <section id="apps" class="section">
@@ -114,9 +118,9 @@ const homeBody = `
   <h2>عن عبدالله</h2>
   <p>عبدالله عياش يبني مواقع وتطبيقات عربية صغيرة تحت علامة 3bot، تركز على السرعة والخصوصية والعمل دون اتصال.</p>
   <div class="actions center">
-    <a class="btn" href="${site.github}" ${ext}>GitHub ‏lla8ll</a>
-    <a class="btn" href="${site.instagram}" ${ext}>إنستغرام @lla8ll</a>
-    <a class="btn" href="mailto:${site.email}">${site.email}</a>
+    <a class="btn" href="${esc(site.github)}" ${ext}>GitHub ‏lla8ll</a>
+    <a class="btn" href="${esc(site.instagram)}" ${ext}>إنستغرام @lla8ll</a>
+    <a class="btn" href="mailto:${esc(site.email)}">${esc(site.email)}</a>
   </div>
 </section>`;
 writeFileSync(join(dist, 'index.html'), layout({
@@ -129,8 +133,8 @@ apps.forEach((a, i) => {
   const prev = apps[(i - 1 + apps.length) % apps.length];
   const next = apps[(i + 1) % apps.length];
   const body = `
-<section class="section app-page" style="--accent:${a.accentColor}">
-  <img class="app-icon large" src="${a.icon}" alt="أيقونة ${esc(a.nameAr)}" width="160" height="160">
+<section class="section app-page accent-${a.slug}">
+  <img class="app-icon large" src="${esc(a.icon)}" alt="أيقونة ${esc(a.nameAr)}" width="160" height="160">
   <h1>${esc(a.nameAr)} <span class="en">${esc(a.nameEn)}</span></h1>
   <p class="lead">${esc(a.tagline)}</p>
   ${versions(a)}
@@ -141,12 +145,12 @@ apps.forEach((a, i) => {
   <ul class="features">${a.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
   <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <div class="actions">
-    <a class="btn primary" href="${a.siteUrl}" ${appLabel(a, "افتح التطبيق")} ${ext}>افتح التطبيق</a>
-    <a class="btn" href="${a.repoUrl}" ${appLabel(a, "المستودع على GitHub")} ${ext}>المستودع على GitHub</a>
+    <a class="btn primary" href="${esc(a.siteUrl)}" ${appLabel(a, "افتح التطبيق")} ${ext}>افتح التطبيق</a>
+    <a class="btn" href="${esc(a.repoUrl)}" ${appLabel(a, "المستودع على GitHub")} ${ext}>المستودع على GitHub</a>
     ${download(a)}
     ${a.android.aab ? `<a class="btn" href="${esc(a.android.aab)}" ${appLabel(a, "حزمة AAB للمتجر")} ${ext}>حزمة AAB للمتجر</a>` : ''}
     ${a.android.apk ? `<a class="btn" href="${esc(a.releasesUrl)}" ${appLabel(a, "إصدارات GitHub")} ${ext}>إصدارات GitHub</a>` : ''}
-    ${a.privacyUrl ? `<a class="btn" href="${a.privacyUrl}" ${appLabel(a, "تفاصيل خصوصية التطبيق")} ${ext}>تفاصيل خصوصية التطبيق</a>` : ''}
+    ${a.privacyUrl ? `<a class="btn" href="${esc(a.privacyUrl)}" ${appLabel(a, "تفاصيل خصوصية التطبيق")} ${ext}>تفاصيل خصوصية التطبيق</a>` : ''}
   </div>
   <p class="note">${a.android.apk ? 'ملف APK للتثبيت المباشر من GitHub. راجع مصدر الملف قبل التثبيت.' : 'لا يوجد ملف APK مطابق في أحدث إصدار مستقر.'}</p>
   <nav class="pager" aria-label="التنقل بين التطبيقات">
@@ -169,7 +173,7 @@ writeFileSync(join(dist, 'about/index.html'), layout({
   <h1>عن 3bot</h1>
   <p>3bot علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، Pocket Notes، وحافظتي. تختلف طريقة حفظ البيانات حسب التطبيق: رفيقي وPocket Notes وحافظتي محلية أولًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p>
   <p>هوية العائلة: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
-  <p>كل المشاريع مفتوحة المصدر بترخيص MIT على <a href="${site.github}" ${ext}>GitHub</a>، وللتواصل: <a href="mailto:${site.email}">${site.email}</a></p>
+  <p>كل المشاريع مفتوحة المصدر بترخيص MIT على <a href="${esc(site.github)}" ${ext}>GitHub</a>، وللتواصل: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
   <div class="grid">${apps.map(card).join('')}</div>
 </section>` }));
 mkdirSync(join(dist, 'privacy'), { recursive: true });
@@ -180,8 +184,8 @@ writeFileSync(join(dist, 'privacy/index.html'), layout({
   <p>موقع 3bot الأم موقع تعريفي ثابت: لا يطلب حسابًا أو بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو أدوات تحليلات في كوده. يخزن متصفحك محليًا تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال. قد تعالج الاستضافة معلومات الطلب التقنية لتقديم الموقع.</p>
   <h2>خصوصية كل تطبيق</h2>
   <p>رفيقي وPocket Notes وحافظتي تحفظ بياناتها محليًا أساسًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم؛ راجع سياسة كل تطبيق لحدود حفظ البيانات ومشاركتها.</p>
-  <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${a.privacyUrl}" ${appLabel(a, "تفاصيل خصوصيته")} ${ext}>تفاصيل خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
-  <p>للأسئلة: <a href="mailto:${site.email}">${site.email}</a></p>
+  <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${esc(a.privacyUrl)}" ${appLabel(a, "تفاصيل خصوصيته")} ${ext}>تفاصيل خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
+  <p>للأسئلة: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
 </section>` }));
 writeFileSync(join(dist, '404.html'), layout({
   title: 'الصفحة غير موجودة — 3bot', description: 'هذه الصفحة غير موجودة في موقع 3bot.',

@@ -1,0 +1,47 @@
+// Build-time trust boundary: only the reviewed family can produce pages or links.
+const sites = {
+  rafeqi: 'https://rafeqi.vercel.app',
+  '3bot-blog': 'https://3bot-blog.vercel.app',
+  'pocket-notes': 'https://pkt-notes.vercel.app',
+  hafizati: 'https://hafizati.vercel.app'
+};
+const check = (ok, field) => { if (!ok) throw Error('Invalid catalog field: ' + field); };
+const text = value => typeof value === 'string' && value.length > 0;
+const texts = values => Array.isArray(values) && values.every(text);
+const version = value => typeof value === 'string' && /^v\d+\.\d+\.\d+$/.test(value);
+export function jsonLdText(value) {
+  return JSON.stringify(value).replaceAll('<', '\\u003c');
+}
+export function validateCatalog(data) {
+  const {site, apps} = data;
+  check(site?.url === 'https://3bot-ai.vercel.app' &&
+    site.github === 'https://github.com/lla8ll' &&
+    site.instagram === 'https://www.instagram.com/lla8ll' &&
+    typeof site.email === 'string' && /^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(site.email), 'site');
+  check(Array.isArray(apps) && apps.length === Object.keys(sites).length, 'apps');
+  const seen = new Set();
+  for (const app of apps) {
+    check(Object.hasOwn(sites, app.slug) && !seen.has(app.slug), 'slug');
+    seen.add(app.slug);
+    const repo = 'https://github.com/lla8ll/' + app.slug;
+    check(app.siteUrl === sites[app.slug] && app.repoUrl === repo && app.releasesUrl === repo + '/releases', 'app links');
+    check(app.icon === '/icons/' + app.slug + '.webp', 'icon');
+    check(typeof app.accentColor === 'string' && /^#[\da-fA-F]{6}$/.test(app.accentColor), 'accentColor');
+    check([app.nameAr, app.nameEn, app.description, app.tagline].every(text) && texts(app.features) && texts(app.tags), 'app text');
+    check(app.version === null || version(app.version), 'web version');
+    check(version(app.android?.version), 'android version');
+    if (app.privacyUrl) {
+      const privacy = app.privacyUrl;
+      check(privacy === sites[app.slug] + '/privacy.html' ||
+        privacy === repo + '/blob/main/README.md#الخصوصية-وحفظ-البيانات', 'privacyUrl');
+    }
+    for (const kind of ['apk','aab']) {
+      const url = app.android[kind];
+      if (url === null) continue;
+      const prefixes = [app.android.version, app.android.version.slice(1)].map(tag => repo + '/releases/download/' + tag + '/');
+      check(typeof url === 'string' && prefixes.some(prefix =>
+        url.startsWith(prefix) && new RegExp('^[a-zA-Z0-9][a-zA-Z0-9._-]*\\.' + kind + '$').test(url.slice(prefix.length)) &&
+        !/debug|unsigned/i.test(url.slice(prefix.length))), 'android asset');
+    }
+  }
+}
