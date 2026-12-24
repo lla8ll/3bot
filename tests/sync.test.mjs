@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { androidData, documented, sync } from '../scripts/sync.mjs';
+import { androidData, documented, refresh, sync } from '../scripts/sync.mjs';
 
 const app = {slug:'rafeqi',repoUrl:'https://github.com/lla8ll/rafeqi',siteUrl:'https://rafeqi.vercel.app',icon:'/icons/example.webp'};
 const manifest = {host:'rafeqi.vercel.app',appVersionName:'1.2.3'};
@@ -57,4 +57,65 @@ test('check, atomic write, platform separation and idempotence', async t => {
   fixture['contents/package.json?ref='+sha]='{"version":"bad"}';
   await assert.rejects(sync(path,get,true));
   assert.equal(await readFile(path,'utf8'),updated);
+});
+
+test('GitHub API sends token only to the expected HTTPS endpoint', async t => {
+  const previous = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = 'test-token-not-a-secret';
+  t.after(() => previous === undefined ? delete process.env.GITHUB_TOKEN : process.env.GITHUB_TOKEN = previous);
+  const sha = 'a'.repeat(40);
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    requests.push({url, options});
+    const path = url.split('/rafeqi/')[1];
+    const body = {
+      'commits?per_page=1': JSON.stringify([{sha,commit:{committer:{date:'2026-12-22T00:00:00Z'}}}]),
+      ['contents/package.json?ref='+sha]: '{"version":"1.2.3"}',
+      ['contents/README.md?ref='+sha]: readme,
+      ['contents/twa-manifest.json?ref='+sha]: JSON.stringify(manifest),
+      'releases/latest': JSON.stringify(release)
+    }[path];
+    return new Response(body, {status: 200});
+  });
+  const refreshed = await refresh(app);
+  assert.equal(refreshed.version,'v1.2.3');
+  assert.equal(requests.length,5);
+  for (const {url,options} of requests) {
+    assert.equal(new URL(url).origin,'https://api.github.com');
+    assert.match(new URL(url).pathname,/^\/repos\/lla8ll\/rafeqi\//);
+    assert.equal(new Headers(options.headers).get('authorization'),'Bearer test-token-not-a-secret');
+    assert.equal(options.redirect,'error');
+  }
+});
+
+test('GitHub 403 identifies request and safe rate-limit diagnostics, without leaking token or body', async t => {
+  const previous = process.env.GITHUB_TOKEN;
+  process.env.GITHUB_TOKEN = 'test-token-not-a-secret';
+  t.after(() => previous === undefined ? delete process.env.GITHUB_TOKEN : process.env.GITHUB_TOKEN = previous);
+  t.mock.method(globalThis, 'fetch', async () => new Response('untrusted token test-token-not-a-secret', {
+    status:403, headers:{'x-ratelimit-remaining':'0','x-ratelimit-reset':'1798140105','retry-after':'60'}
+  }));
+  await assert.rejects(refresh(app), error => {
+    assert.match(error.message,/rafeqi: HTTP 403/);
+    assert.match(error.message,/commits\?per_page=1/);
+    assert.match(error.message,/remaining=0/);
+    assert.match(error.message,/reset=1798140105/);
+    assert.match(error.message,/retry-after=60/);
+    assert.doesNotMatch(error.message,/test-token-not-a-secret|untrusted/);
+    return true;
+  });
+});
+
+test('GitHub API remains usable without a token for local read-only checks', async t => {
+  const previous = process.env.GITHUB_TOKEN;
+  delete process.env.GITHUB_TOKEN;
+  t.after(() => previous === undefined ? delete process.env.GITHUB_TOKEN : process.env.GITHUB_TOKEN = previous);
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url,options) => {
+    requests.push(options);
+    return new Response('',{status:403});
+  });
+  await assert.rejects(refresh(app), /rafeqi: HTTP 403/);
+  assert.equal(requests.length,1);
+  assert.equal(new Headers(requests[0].headers).has('authorization'),false);
 });

@@ -59,12 +59,23 @@ export function androidData(app, manifest, release) {
 
 async function github(slug, path) {
   const raw = path.startsWith('contents/');
+  const headers = { Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
+  const token = process.env.GITHUB_TOKEN?.trim();
+  if (token) headers.Authorization = 'Bearer ' + token;
   const response = await fetch('https://api.github.com/repos/lla8ll/' + slug + '/' + path, {
-    redirect: 'error', signal: AbortSignal.timeout(15000),
-    headers: { Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' }
+    redirect: 'error', signal: AbortSignal.timeout(15000), headers
   });
   if (response.status === 404 && slug === 'hafizati' && path.startsWith('contents/package.json?')) return null;
-  check(response.ok, slug + ': HTTP ' + response.status);
+  if (!response.ok) {
+    // Do not echo response bodies, request headers or credentials to the CI log.
+    const rate = [['remaining','x-ratelimit-remaining'], ['reset','x-ratelimit-reset'], ['retry-after','retry-after']]
+      .flatMap(([label, key]) => {
+        const value = response.headers.get(key);
+        return value && /^\d+$/.test(value) ? [label + '=' + value] : [];
+      });
+    throw new Error(slug + ': HTTP ' + response.status + ' (' + path + ')'
+      + (rate.length ? ' [' + rate.join(', ') + ']' : ''));
+  }
   return raw ? response.text() : response.json();
 }
 
