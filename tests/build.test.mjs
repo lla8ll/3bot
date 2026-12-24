@@ -65,3 +65,21 @@ test('shared layout offers keyboard skip link and named landmarks; card links id
       assert.ok(home.includes('aria-label="'+link+' — '+a.nameAr+'"'),a.slug+' '+link);
   }
 });
+
+test('brand logo is distinct from parent app icon; visual metadata points to deployed derivatives', () => {
+  const home = readFileSync(join(root,'dist/index.html'),'utf8');
+  assert.match(home,/<a class="brand" href="\/">\s*<img src="\/icons\/brand-logo\.webp"/);
+  assert.match(home,/<img class="hero-logo" src="\/icons\/logo\.webp"/);
+  assert.match(home,/property="og:image:width" content="1200"/);
+  assert.match(home,/property="og:image:height" content="630"/);
+  assert.match(home,/name="theme-color" content="#07112E"/);
+  assert.match(home,/href="\/icons\/favicon-32\.png"/);
+  assert.match(home,/href="\/icons\/icon-180\.png"/);
+  assert.ok(!existsSync(join(root,'dist','assets','brand','originals')));
+  for (const slug of ['rafeqi','3bot-blog','pocket-notes','hafizati']) {
+    const detail=readFileSync(join(root,'dist/apps',slug,'index.html'),'utf8');
+    assert.ok(detail.includes('/icons/'+slug+'-512.png'));
+    assert.match(detail,/property="og:image:width" content="512"/);
+    assert.match(detail,/name="twitter:card" content="summary"/);
+  }
+});

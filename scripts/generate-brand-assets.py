@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Rebuild web derivatives; originals are never rewritten."""
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "assets/brand/originals"
+PUBLIC = ROOT / "public"
+ICONS = PUBLIC / "icons"
+NAVY = "#07112E"
+LANCZOS = Image.Resampling.LANCZOS
+APPS = ("rafeqi", "3bot-blog", "pocket-notes", "hafizati")
+
+def source(name):
+    with Image.open(SOURCE / name) as original:
+        return original.convert("RGBA")
+
+def square(image, size):
+    assert image.width == image.height, "Expected square icon source"
+    return image.resize((size, size), LANCZOS)
+
+def background(image, size, art_size=None):
+    canvas = Image.new("RGBA", (size, size), NAVY)
+    art = square(image, art_size or size)
+    canvas.alpha_composite(art, ((size - art.width)//2, (size-art.height)//2))
+    return canvas.convert("RGB")
+
+def png(image, path):
+    image.save(path, format="PNG", optimize=True)
+
+def webp(image, path, quality=82):
+    image.save(path, format="WEBP", quality=quality, method=6, exact=True)
+
+def fit(image, width, height):
+    scale = min(width/image.width, height/image.height)
+    return image.resize((round(image.width*scale), round(image.height*scale)), LANCZOS)
+
+def wordmark(image):
+    # Crop only effectively transparent outer padding, with a margin for the glow.
+    bounds = image.getchannel("A").point(lambda value: 255 if value >= 8 else 0).getbbox()
+    if not bounds:
+        raise ValueError("Reference logo has no visible artwork")
+    x0, y0, x1, y1 = bounds
+    return image.crop((max(0,x0-16), max(0,y0-16), min(image.width,x1+16), min(image.height,y1+16)))
+
+ICONS.mkdir(parents=True, exist_ok=True)
+parent = source("3bot.png")
+webp(square(parent, 384), ICONS / "logo.webp")
+png(background(parent, 180), ICONS / "icon-180.png")
+for size in (192, 512):
+    png(square(parent, size), ICONS / f"icon-{size}.png")
+# Whole square artwork is inside the maskable 40%-radius safe circle.
+png(background(parent, 512, art_size=280), ICONS / "icon-maskable-512.png")
+for size in (16, 32):
+    png(square(parent, size), ICONS / f"favicon-{size}.png")
+square(parent, 64).save(PUBLIC / "favicon.ico", format="ICO", sizes=[(16,16),(32,32),(48,48),(64,64)])
+
+for app in APPS:
+    icon = source(app + ".png")
+    webp(square(icon, 384).convert("RGB"), ICONS / (app + ".webp"))
+    for size in (192, 512):
+        png(square(icon, size).convert("RGB"), ICONS / f"{app}-{size}.png")
+
+logo = wordmark(source("references/3bot-logo.png"))
+webp(fit(logo, 384, 384), ICONS / "brand-logo.webp", quality=85)
+og = Image.new("RGBA", (1200,630), NAVY)
+mark = fit(logo, 810, 520)
+og.alpha_composite(mark, ((og.width-mark.width)//2, (og.height-mark.height)//2))
+og.convert("RGB").save(PUBLIC / "og-image.jpg", format="JPEG", quality=88, optimize=True, progressive=True)

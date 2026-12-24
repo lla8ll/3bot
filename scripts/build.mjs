@@ -10,7 +10,7 @@ mkdirSync(dist, { recursive: true });
 cpSync(join(root, 'public'), dist, { recursive: true });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext = 'rel="noopener" target="_blank"';
-function layout({ title, description, path, body, ogImage = '/og-image.jpg', jsonLd = null }) {
+function layout({ title, description, path, body, ogImage = '/og-image.jpg', ogWidth = 1200, ogHeight = 630, jsonLd = null }) {
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -25,9 +25,13 @@ function layout({ title, description, path, body, ogImage = '/og-image.jpg', jso
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${site.url}${path}">
 <meta property="og:image" content="${site.url}${ogImage}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#060733">
+<meta property="og:image:width" content="${ogWidth}">
+<meta property="og:image:height" content="${ogHeight}">
+<meta name="twitter:card" content="${ogWidth === ogHeight ? 'summary' : 'summary_large_image'}">
+<meta name="theme-color" content="#07112E">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/icons/favicon-16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/styles.css">
@@ -36,7 +40,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 <body>
 <a class="skip-link" href="#main">تخطي إلى المحتوى الرئيسي</a>
 <header class="topbar">
-  <a class="brand" href="/"><img src="/icons/logo.webp" alt="شعار 3bot" width="44" height="44"><span>3bot</span></a>
+  <a class="brand" href="/"><img src="/icons/brand-logo.webp" alt="شعار 3bot" width="384" height="282"></a>
   <nav aria-label="التنقل الرئيسي">
     <a href="/#apps">التطبيقات</a>
     <a href="/about/">عن 3bot</a>
@@ -154,7 +158,7 @@ apps.forEach((a, i) => {
   mkdirSync(join(dist, 'apps', a.slug), { recursive: true });
   writeFileSync(join(dist, 'apps', a.slug, 'index.html'), layout({
     title: `${a.nameAr} (${a.nameEn}) — 3bot`,
-    description: a.description, path: `/apps/${a.slug}/`, body, ogImage: `/icons/${a.slug}-512.png`,
+    description: a.description, path: `/apps/${a.slug}/`, body, ogImage: `/icons/${a.slug}-512.png`, ogWidth: 512, ogHeight: 512,
     jsonLd: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.nameEn, alternateName: a.nameAr, applicationCategory: 'WebApplication', operatingSystem: 'Web, Android', url: a.siteUrl, description: a.description, author: { '@type': 'Person', name: 'عبدالله عياش' } }
   }));
 });
