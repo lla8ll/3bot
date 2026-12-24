@@ -34,20 +34,21 @@ function layout({ title, description, path, body, ogImage = '/og-image.jpg', jso
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
+<a class="skip-link" href="#main">تخطي إلى المحتوى الرئيسي</a>
 <header class="topbar">
   <a class="brand" href="/"><img src="/icons/logo.webp" alt="شعار 3bot" width="44" height="44"><span>3bot</span></a>
-  <nav>
+  <nav aria-label="التنقل الرئيسي">
     <a href="/#apps">التطبيقات</a>
     <a href="/about/">عن 3bot</a>
     <a href="${site.github}" ${ext}>GitHub</a>
     <a href="mailto:${site.email}">تواصل</a>
-    <button id="themeToggle" type="button" aria-label="تبديل الوضع الفاتح والداكن">◐</button>
+    <button id="themeToggle" type="button" aria-label="الوضع الفاتح" aria-pressed="false" title="تبديل الوضع الفاتح والداكن">◐</button>
   </nav>
 </header>
-<main>${body}</main>
+<main id="main" tabindex="-1">${body}</main>
 <footer>
   <p>© 2026 عبدالله عياش – 3bot</p>
-  <nav>${apps.map(a => `<a href="/apps/${a.slug}/">${esc(a.nameAr)}</a>`).join('')}<a href="/privacy/">الخصوصية</a></nav>
+  <nav aria-label="روابط التطبيقات والخصوصية">${apps.map(a => `<a href="/apps/${a.slug}/">${esc(a.nameAr)}</a>`).join('')}<a href="/privacy/">الخصوصية</a></nav>
 </footer>
 <script src="/app.js" defer></script>
 </body>
@@ -58,10 +59,13 @@ function versions(a) {
     <span class="badge">أندرويد <bdi>${esc(a.android.version)}</bdi></span></div>`;
 }
 
+function appLabel(a, label) {
+  return 'aria-label="' + esc(label + ' — ' + a.nameAr) + '"';
+}
 function download(a) {
   return a.android.apk
-    ? `<a class="btn" href="${esc(a.android.apk)}" ${ext}>تنزيل APK</a>`
-    : `<a class="btn" href="${esc(a.releasesUrl)}" ${ext}>إصدارات GitHub</a>`;
+    ? `<a class="btn" href="${esc(a.android.apk)}" ${appLabel(a, "تنزيل APK")} ${ext}>تنزيل APK</a>`
+    : `<a class="btn" href="${esc(a.releasesUrl)}" ${appLabel(a, "إصدارات GitHub")} ${ext}>إصدارات GitHub</a>`;
 }
 
 function card(a) {
@@ -72,9 +76,9 @@ function card(a) {
   <p>${esc(a.description)}</p>
   <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <div class="actions">
-    <a class="btn primary" href="${a.siteUrl}" ${ext}>افتح التطبيق</a>
-    <a class="btn" href="/apps/${a.slug}/">التفاصيل</a>
-    <a class="btn" href="${a.repoUrl}" ${ext}>GitHub</a>
+    <a class="btn primary" href="${a.siteUrl}" ${appLabel(a, "افتح التطبيق")} ${ext}>افتح التطبيق</a>
+    <a class="btn" href="/apps/${a.slug}/" ${appLabel(a, "التفاصيل")}>التفاصيل</a>
+    <a class="btn" href="${a.repoUrl}" ${appLabel(a, "GitHub")} ${ext}>GitHub</a>
     ${download(a)}
   </div>
 </article>`;
@@ -133,15 +137,15 @@ apps.forEach((a, i) => {
   <ul class="features">${a.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
   <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <div class="actions">
-    <a class="btn primary" href="${a.siteUrl}" ${ext}>افتح التطبيق</a>
-    <a class="btn" href="${a.repoUrl}" ${ext}>المستودع على GitHub</a>
+    <a class="btn primary" href="${a.siteUrl}" ${appLabel(a, "افتح التطبيق")} ${ext}>افتح التطبيق</a>
+    <a class="btn" href="${a.repoUrl}" ${appLabel(a, "المستودع على GitHub")} ${ext}>المستودع على GitHub</a>
     ${download(a)}
-    ${a.android.aab ? `<a class="btn" href="${esc(a.android.aab)}" ${ext}>حزمة AAB للمتجر</a>` : ''}
-    ${a.android.apk ? `<a class="btn" href="${esc(a.releasesUrl)}" ${ext}>إصدارات GitHub</a>` : ''}
-    ${a.privacyUrl ? `<a class="btn" href="${a.privacyUrl}" ${ext}>تفاصيل خصوصية التطبيق</a>` : ''}
+    ${a.android.aab ? `<a class="btn" href="${esc(a.android.aab)}" ${appLabel(a, "حزمة AAB للمتجر")} ${ext}>حزمة AAB للمتجر</a>` : ''}
+    ${a.android.apk ? `<a class="btn" href="${esc(a.releasesUrl)}" ${appLabel(a, "إصدارات GitHub")} ${ext}>إصدارات GitHub</a>` : ''}
+    ${a.privacyUrl ? `<a class="btn" href="${a.privacyUrl}" ${appLabel(a, "تفاصيل خصوصية التطبيق")} ${ext}>تفاصيل خصوصية التطبيق</a>` : ''}
   </div>
   <p class="note">${a.android.apk ? 'ملف APK للتثبيت المباشر من GitHub. راجع مصدر الملف قبل التثبيت.' : 'لا يوجد ملف APK مطابق في أحدث إصدار مستقر.'}</p>
-  <nav class="pager">
+  <nav class="pager" aria-label="التنقل بين التطبيقات">
     <a href="/apps/${prev.slug}/">→ السابق: ${esc(prev.nameAr)}</a>
     <a href="/#apps">كل التطبيقات</a>
     <a href="/apps/${next.slug}/">التالي: ${esc(next.nameAr)} ←</a>
@@ -172,7 +176,7 @@ writeFileSync(join(dist, 'privacy/index.html'), layout({
   <p>موقع 3bot الأم موقع تعريفي ثابت: لا يطلب حسابًا أو بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو أدوات تحليلات في كوده. يخزن متصفحك محليًا تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال. قد تعالج الاستضافة معلومات الطلب التقنية لتقديم الموقع.</p>
   <h2>خصوصية كل تطبيق</h2>
   <p>رفيقي وPocket Notes وحافظتي تحفظ بياناتها محليًا أساسًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم؛ راجع سياسة كل تطبيق لحدود حفظ البيانات ومشاركتها.</p>
-  <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${a.privacyUrl}" ${ext}>تفاصيل خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
+  <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${a.privacyUrl}" ${appLabel(a, "تفاصيل خصوصيته")} ${ext}>تفاصيل خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
   <p>للأسئلة: <a href="mailto:${site.email}">${site.email}</a></p>
 </section>` }));
 writeFileSync(join(dist, '404.html'), layout({
