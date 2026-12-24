@@ -1,4 +1,4 @@
-const CACHE = '3bot-v3';
+const CACHE = '3bot-v4';
 const OFFLINE = '/offline.html';
 const CORE = [
   '/', '/about/', '/privacy/',

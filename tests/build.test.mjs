@@ -26,7 +26,8 @@ test('static RTL pages show platform versions and only verified downloads', () =
       assert.ok(page.includes('الويب <bdi>' + (app.version ?? 'غير معلن') + '</bdi>'));
       assert.ok(page.includes('أندرويد <bdi>' + app.android.version + '</bdi>'));
       assert.ok(!page.includes('api.github.com'));
-      assert.ok(page.includes(app.icon) && page.includes(app.accentColor));
+      assert.ok(page.includes(app.icon) && page.includes('accent-'+app.slug));
+      assert.ok(readFileSync(join(root,'dist/styles.css'),'utf8').includes('.accent-'+app.slug+'{--accent:'+app.accentColor+'}'));
     }
     assert.ok(html.includes(app.updatedAt));
     assert.equal(html.includes('>تنزيل APK<'),Boolean(app.android.apk));
