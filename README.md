@@ -1,3 +1,7 @@
+<div align="center">
+  <a href="https://3bot-ai.vercel.app"><img src="public/icons/logo.webp" width="108" height="108" alt="أيقونة الموقع الأم 3bot المعتمدة"></a>
+</div>
+
 # 3bot — الموقع الأم
 
 الموقع التعريفي لعائلة **3bot**: صفحة واحدة تجمع تطبيقات عبدالله عياش العربية بروابطها وأيقوناتها ومستودعات GitHub وإصدارات أندرويد. تختلف طريقة حفظ البيانات حسب التطبيق؛ المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم، وتطبيقات رفيقي وPocket Notes وحافظتي محلية أولًا (مزامنة رفيقي اختيارية).
@@ -6,12 +10,44 @@
 
 ## التطبيقات
 
-| التطبيق | الوصف | الموقع | المستودع |
-|---|---|---|---|
-| رفيقي Rafeqi | منظّم حياة يومي عربي يعمل دون اتصال | https://rafeqi.vercel.app | https://github.com/lla8ll/rafeqi |
-| مدونة 3bot | مدونة اجتماعية عربية | https://3bot-blog.vercel.app | https://github.com/lla8ll/3bot-blog |
-| Pocket Notes | دفتر ملاحظات بروح كلاسيكية | https://pkt-notes.vercel.app | https://github.com/lla8ll/pocket-notes |
-| حافظتي hafizati | حفظ النصوص ونسخها محليًا | https://hafizati.vercel.app | https://github.com/lla8ll/hafizati |
+| الأيقونة | التطبيق | الوصف | الموقع | المستودع |
+|:---:|---|---|---|---|
+| <img src="public/icons/rafeqi-192.png" width="48" height="48" alt="أيقونة رفيقي"> | رفيقي Rafeqi | منظّم حياة يومي عربي يعمل دون اتصال | https://rafeqi.vercel.app | https://github.com/lla8ll/rafeqi |
+| <img src="public/icons/3bot-blog-192.png" width="48" height="48" alt="أيقونة مدونة 3bot"> | مدونة 3bot | مدونة اجتماعية عربية | https://3bot-blog.vercel.app | https://github.com/lla8ll/3bot-blog |
+| <img src="public/icons/pocket-notes-192.png" width="48" height="48" alt="أيقونة Pocket Notes"> | Pocket Notes | دفتر ملاحظات بروح كلاسيكية | https://pkt-notes.vercel.app | https://github.com/lla8ll/pocket-notes |
+| <img src="public/icons/hafizati-192.png" width="48" height="48" alt="أيقونة حافظتي"> | حافظتي hafizati | حفظ النصوص ونسخها محليًا | https://hafizati.vercel.app | https://github.com/lla8ll/hafizati |
+
+## لقطات الشاشة من الإصدار المنشور
+
+هذه لقطات فعلية من [الموقع الحي لعائلة 3bot](https://3bot-ai.vercel.app) بعد اعتماد الهوية البصرية ونشرها في 24 ديسمبر 2026. تُعرض الواجهات الفعلية دون إعادة تصميم للصور؛ انقر على أي لقطة لفتحها بالحجم الكامل.
+
+### الموقع الأم على سطح المكتب
+
+| الوضع الفاتح | الوضع الداكن |
+|:---:|:---:|
+| <a href="docs/screenshots/production-desktop-light.webp"><img src="docs/screenshots/production-desktop-light.webp" width="420" alt="الصفحة الرئيسية للموقع الأم على سطح المكتب بالوضع الفاتح"></a> | <a href="docs/screenshots/production-desktop-dark.webp"><img src="docs/screenshots/production-desktop-dark.webp" width="420" alt="الصفحة الرئيسية للموقع الأم على سطح المكتب بالوضع الداكن"></a> |
+| الواجهة الفاتحة وبطاقات التطبيقات الأربعة | الهوية الكحلية النيونية وبطاقات التطبيقات الأربعة |
+
+<details>
+<summary>لقطات الجوال وصفحة تفاصيل التطبيق</summary>
+
+| الجوال — الوضع الفاتح | الجوال — الوضع الداكن | تفاصيل رفيقي في الموقع الأم |
+|:---:|:---:|:---:|
+| <a href="docs/screenshots/production-mobile-light.webp"><img src="docs/screenshots/production-mobile-light.webp" width="200" alt="الصفحة الرئيسية الكاملة للموقع الأم على الجوال بالوضع الفاتح"></a> | <a href="docs/screenshots/production-mobile-dark.webp"><img src="docs/screenshots/production-mobile-dark.webp" width="200" alt="الصفحة الرئيسية الكاملة للموقع الأم على الجوال بالوضع الداكن"></a> | <a href="docs/screenshots/production-mobile-rafeqi-detail.webp"><img src="docs/screenshots/production-mobile-rafeqi-detail.webp" width="200" alt="صفحة تفاصيل رفيقي في الموقع الأم على الجوال بالوضع الداكن"></a> |
+
+</details>
+
+### عائلة 3bot بعد توحيد الهوية
+
+تجمع المعاينتان لقطات من المواقع الخمسة المنشورة على الجوال بالوضعين، باستخدام بيانات تجريبية أو صفحات عامة فقط.
+
+**الوضع الفاتح**
+
+<a href="docs/screenshots/production-family-light.webp"><img src="docs/screenshots/production-family-light.webp" alt="المواقع الخمسة المنشورة لعائلة 3bot على الجوال بالوضع الفاتح"></a>
+
+**الوضع الداكن**
+
+<a href="docs/screenshots/production-family-dark.webp"><img src="docs/screenshots/production-family-dark.webp" alt="المواقع الخمسة المنشورة لعائلة 3bot على الجوال بالوضع الداكن"></a>
 
 ## البنية
 
@@ -46,5 +82,9 @@ npm run build   # توليد dist/
 MIT © 2026 عبدالله عياش – 3bot. للتواصل: a.8@mail.com
 
 ## الهوية البصرية
+
+<div align="center">
+  <img src="public/icons/brand-logo.webp" width="180" alt="الشعار الشفاف المعتمد لعائلة 3bot">
+</div>
 
 راجع [دليل الأصول والهوية البصرية](docs/branding.md) لربط الأيقونات المعتمدة ومصادرها وأحجامها وألوانها وكيفية إعادة إنتاج المشتقات المحلية.
