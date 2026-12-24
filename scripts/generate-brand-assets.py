@@ -44,7 +44,7 @@ def wordmark(image):
     return image.crop((max(0,x0-16), max(0,y0-16), min(image.width,x1+16), min(image.height,y1+16)))
 
 ICONS.mkdir(parents=True, exist_ok=True)
-parent = source("3bot.png")
+parent = source("3bot-ai.png")
 webp(square(parent, 384), ICONS / "logo.webp")
 png(background(parent, 180), ICONS / "icon-180.png")
 for size in (192, 512):
@@ -61,7 +61,7 @@ for app in APPS:
     for size in (192, 512):
         png(square(icon, size).convert("RGB"), ICONS / f"{app}-{size}.png")
 
-logo = wordmark(source("references/3bot-logo.png"))
+logo = parent
 webp(fit(logo, 384, 384), ICONS / "brand-logo.webp", quality=85)
 og = Image.new("RGBA", (1200,630), NAVY)
 mark = fit(logo, 810, 520)

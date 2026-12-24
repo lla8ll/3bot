@@ -5,7 +5,7 @@ body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;backgroun
 a{color:inherit}
 .topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 1.2rem;background:var(--bg);border-bottom:1px solid var(--border)}
 .brand{display:inline-flex;align-items:center;justify-content:center;background:var(--brand-navy);padding:.15rem .35rem;border-radius:12px;text-decoration:none;flex-shrink:0}
-.brand img{display:block;width:clamp(72px,8vw,96px);height:auto}
+.brand img{display:block;width:clamp(54px,6vw,72px);height:auto}
 .topbar nav{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
 .topbar nav a{text-decoration:none;color:var(--muted);font-weight:600}
 .topbar nav a:hover{color:var(--text)}

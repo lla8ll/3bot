@@ -24,7 +24,7 @@ function layout({ title, description, path, body, ogImage = '/og-image.jpg', ogW
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${site.url}${path}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="3bot">
+<meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${site.url}${path}">
@@ -44,10 +44,10 @@ ${jsonLd ? `<script type="application/ld+json">${jsonLdText(jsonLd)}</script>` :
 <body>
 <a class="skip-link" href="#main">تخطي إلى المحتوى الرئيسي</a>
 <header class="topbar">
-  <a class="brand" href="/"><img src="/icons/brand-logo.webp" alt="شعار 3bot" width="384" height="282"></a>
+  <a class="brand" href="/"><img src="/icons/brand-logo.webp" alt="شعار ${esc(site.name)}" width="384" height="384"></a>
   <nav aria-label="التنقل الرئيسي">
     <a href="/#apps">التطبيقات</a>
-    <a href="/about/">عن 3bot</a>
+    <a href="/about/">عن 3bot AI</a>
     <a href="${esc(site.github)}" ${ext}>GitHub</a>
     <a href="mailto:${esc(site.email)}">تواصل</a>
     <button id="themeToggle" type="button" aria-label="الوضع الفاتح" aria-pressed="false" title="تبديل الوضع الفاتح والداكن">◐</button>
@@ -55,7 +55,7 @@ ${jsonLd ? `<script type="application/ld+json">${jsonLdText(jsonLd)}</script>` :
 </header>
 <main id="main" tabindex="-1">${body}</main>
 <footer>
-  <p>© 2026 عبدالله عياش – 3bot</p>
+  <p>© 2026 عبدالله عياش – 3bot AI</p>
   <nav aria-label="روابط التطبيقات والخصوصية">${apps.map(a => `<a href="/apps/${a.slug}/">${esc(a.nameAr)}</a>`).join('')}<a href="/privacy/">الخصوصية</a></nav>
 </footer>
 <script src="/app.js" defer></script>
@@ -93,8 +93,8 @@ function card(a) {
 }
 const homeBody = `
 <section class="hero">
-  <img class="hero-logo" src="/icons/logo.webp" alt="شعار 3bot" width="180" height="180">
-  <h1>3bot</h1>
+  <img class="hero-logo" src="/icons/logo.webp" alt="شعار 3bot AI" width="180" height="180">
+  <h1><bdi>3bot AI</bdi></h1>
   <p class="lead">تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك</p>
   <div class="actions center">
     <a class="btn primary big" href="#apps">استكشف التطبيقات</a>
@@ -107,7 +107,7 @@ const homeBody = `
   <p class="note">تنزيل APK من إصدارات GitHub؛ التثبيت من خارج المتجر يتطلب سماح جهازك بتثبيت التطبيقات من المتصفح.</p>
 </section>
 <section class="section">
-  <h2>لماذا 3bot؟</h2>
+  <h2>لماذا 3bot AI؟</h2>
   <div class="grid values">
     <article class="card"><h3>عربي أولًا</h3><p>واجهات عربية كاملة باتجاه RTL، مصممة للعربية لا مترجمة إليها.</p></article>
     <article class="card"><h3>خصوصية واضحة</h3><p>رفيقي وPocket Notes وحافظتي تحفظ بياناتها محليًا أساسًا، مع مزامنة اختيارية في رفيقي. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p></article>
@@ -124,10 +124,10 @@ const homeBody = `
   </div>
 </section>`;
 writeFileSync(join(dist, 'index.html'), layout({
-  title: '3bot — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك',
-  description: 'الموقع الأم لعائلة 3bot: رفيقي ومدونة 3bot وPocket Notes وحافظتي — تطبيقات عربية مفتوحة المصدر، تختلف طريقة حفظ البيانات باختلاف التطبيق.',
+  title: '3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك',
+  description: '3bot AI، الموقع الأم لعائلة 3bot: رفيقي ومدونة 3bot وPocket Notes وحافظتي — تطبيقات عربية مفتوحة المصدر، تختلف طريقة حفظ البيانات باختلاف التطبيق.',
   path: '/', body: homeBody,
-  jsonLd: { '@context': 'https://schema.org', '@type': 'Organization', name: '3bot', url: site.url, logo: site.url + '/icons/icon-512.png', founder: { '@type': 'Person', name: 'عبدالله عياش' }, sameAs: [site.github, site.instagram] }
+  jsonLd: { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, logo: site.url + '/icons/icon-512.png', founder: { '@type': 'Person', name: 'عبدالله عياش' }, sameAs: [site.github, site.instagram] }
 }));
 apps.forEach((a, i) => {
   const prev = apps[(i - 1 + apps.length) % apps.length];
@@ -161,34 +161,34 @@ apps.forEach((a, i) => {
 </section>`;
   mkdirSync(join(dist, 'apps', a.slug), { recursive: true });
   writeFileSync(join(dist, 'apps', a.slug, 'index.html'), layout({
-    title: `${a.nameAr} (${a.nameEn}) — 3bot`,
+    title: `${a.nameAr} (${a.nameEn}) — 3bot AI`,
     description: a.description, path: `/apps/${a.slug}/`, body, ogImage: `/icons/${a.slug}-512.png`, ogWidth: 512, ogHeight: 512,
     jsonLd: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.nameEn, alternateName: a.nameAr, applicationCategory: 'WebApplication', operatingSystem: 'Web, Android', url: a.siteUrl, description: a.description, author: { '@type': 'Person', name: 'عبدالله عياش' } }
   }));
 });
 mkdirSync(join(dist, 'about'), { recursive: true });
 writeFileSync(join(dist, 'about/index.html'), layout({
-  title: 'عن 3bot', description: 'قصة عائلة 3bot وقالب أيقوناتها: تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية.',
+  title: 'عن 3bot AI', description: 'قصة موقع 3bot AI وعائلة 3bot وقالب أيقوناتها: تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية.',
   path: '/about/', body: `<section class="section prose">
-  <h1>عن 3bot</h1>
-  <p>3bot علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، Pocket Notes، وحافظتي. تختلف طريقة حفظ البيانات حسب التطبيق: رفيقي وPocket Notes وحافظتي محلية أولًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p>
-  <p>هوية العائلة: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
+  <h1>عن 3bot AI</h1>
+  <p>3bot AI الموقع الأم لعلامة 3bot؛ وهي علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، Pocket Notes، وحافظتي. تختلف طريقة حفظ البيانات حسب التطبيق: رفيقي وPocket Notes وحافظتي محلية أولًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p>
+  <p>هوية العائلة: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot AI» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
   <p>كل المشاريع مفتوحة المصدر بترخيص MIT على <a href="${esc(site.github)}" ${ext}>GitHub</a>، وللتواصل: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
   <div class="grid">${apps.map(card).join('')}</div>
 </section>` }));
 mkdirSync(join(dist, 'privacy'), { recursive: true });
 writeFileSync(join(dist, 'privacy/index.html'), layout({
-  title: 'سياسة الخصوصية — 3bot', description: 'الموقع الأم 3bot لا يجمع بيانات ولا يستخدم تتبعًا أو إعلانات.',
+  title: 'سياسة الخصوصية — 3bot AI', description: 'الموقع الأم 3bot AI لا يجمع بيانات ولا يستخدم تتبعًا أو إعلانات.',
   path: '/privacy/', body: `<section class="section prose">
   <h1>سياسة الخصوصية</h1>
-  <p>موقع 3bot الأم موقع تعريفي ثابت: لا يطلب حسابًا أو بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو أدوات تحليلات في كوده. يخزن متصفحك محليًا تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال. قد تعالج الاستضافة معلومات الطلب التقنية لتقديم الموقع.</p>
+  <p>موقع 3bot AI الأم موقع تعريفي ثابت: لا يطلب حسابًا أو بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو أدوات تحليلات في كوده. يخزن متصفحك محليًا تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال. قد تعالج الاستضافة معلومات الطلب التقنية لتقديم الموقع.</p>
   <h2>خصوصية كل تطبيق</h2>
   <p>رفيقي وPocket Notes وحافظتي تحفظ بياناتها محليًا أساسًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم؛ راجع سياسة كل تطبيق لحدود حفظ البيانات ومشاركتها.</p>
   <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${esc(a.privacyUrl)}" ${appLabel(a, "تفاصيل خصوصيته")} ${ext}>تفاصيل خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
   <p>للأسئلة: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
 </section>` }));
 writeFileSync(join(dist, '404.html'), layout({
-  title: 'الصفحة غير موجودة — 3bot', description: 'هذه الصفحة غير موجودة في موقع 3bot.',
+  title: 'الصفحة غير موجودة — 3bot AI', description: 'هذه الصفحة غير موجودة في موقع 3bot AI.',
   path: '/404', body: `<section class="section prose center">
   <h1>404</h1><p class="lead">هذه الصفحة غير موجودة… لكن تطبيقات العائلة موجودة:</p>
   <div class="grid">${apps.map(card).join('')}</div>
