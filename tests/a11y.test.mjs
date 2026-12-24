@@ -18,7 +18,10 @@ test('primary text, focus ring and large hero title meet contrast in both themes
     for(const key of ['primary-start','primary-mid','primary-end','hero-start','hero-mid','hero-end','focus']) assert.ok(theme[key],key);
     for(const key of ['primary-start','primary-mid','primary-end']) assert.ok(contrast('#ffffff',theme[key])>=4.5,key);
     for(const key of ['hero-start','hero-mid','hero-end']) assert.ok(contrast(theme.bg,theme[key])>=3,key);
-    for(const key of ['bg','surface']) assert.ok(contrast(theme[key],theme.focus)>=3,key);
+    for(const key of ['bg','surface']) {
+      assert.ok(contrast(theme[key],theme.focus)>=3,key);
+      for(const ink of ['text','muted']) assert.ok(contrast(theme[key],theme[ink])>=4.5,key+' '+ink);
+    }
   }
   assert.match(css,/\.btn\.primary\{[^}]*var\(--primary-start\)[^}]*var\(--primary-mid\)[^}]*var\(--primary-end\)/);
   assert.match(css,/:focus-visible\{[^}]*var\(--focus\)/);
@@ -26,22 +29,24 @@ test('primary text, focus ring and large hero title meet contrast in both themes
 });
 
 function themeApp({saved=null,prefersLight=false}={}) {
-  const root={dataset:{}}, attrs={}, handlers={}, writes=[];
+  const root={dataset:{}}, attrs={}, handlers={}, writes=[], meta={};
   const button={setAttribute(name,value){attrs[name]=value;},addEventListener(name,fn){handlers[name]=fn;}};
-  const document={documentElement:root,getElementById:id=>id==='themeToggle'?button:null};
+  const document={documentElement:root,getElementById:id=>id==='themeToggle'?button:null,querySelector:query=>query==='meta[name="theme-color"]'?{setAttribute(name,value){meta[name]=value;}}:null};
   const localStorage={getItem:()=>saved,setItem:(key,value)=>writes.push([key,value])};
   const matchMedia=()=>({matches:prefersLight});
   runInNewContext(js,{document,localStorage,window:{matchMedia},matchMedia,navigator:{}});
-  return {root,attrs,handlers,writes};
+  return {root,attrs,handlers,writes,meta};
 }
 
 test('theme toggle announces initial and updated state, persists explicit preference, ignores invalid saved values', () => {
   const a=themeApp({saved:'invalid',prefersLight:true});
   assert.equal(a.root.dataset.theme,'light');
   assert.equal(a.attrs['aria-pressed'],'true');
+  assert.equal(a.meta.content,'#F5F7FF');
   a.handlers.click();
   assert.equal(a.root.dataset.theme,'dark');
   assert.equal(a.attrs['aria-pressed'],'false');
+  assert.equal(a.meta.content,'#07112E');
   assert.deepEqual(a.writes,[['3bot-theme','dark']]);
   const b=themeApp({saved:'dark',prefersLight:true});
   assert.equal(b.root.dataset.theme,'dark');

@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 const origin = 'https://3bot-ai.vercel.app';
 const code = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 
-function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', 'unrelated-cache']} = {}) {
+function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', 'unrelated-cache']} = {}) {
   const handlers = {}, deleted = [], stored = new Map(), precache = [], writes = [];
   const key = value => typeof value === 'string' ? new URL(value, origin).href : value.url;
   const cache = {
@@ -41,9 +41,9 @@ function setup({network = async () => new Response('network'), put = async () =>
 test('install covers all linked app details and offline fallback; activation removes only old 3bot caches', async () => {
   const a=setup();
   await a.lifecycle('install');
-  for (const path of ['/apps/rafeqi/','/apps/3bot-blog/','/apps/pocket-notes/','/apps/hafizati/','/offline.html','/icons/rafeqi.webp']) assert.ok(a.precache.includes(path),path);
+  for (const path of ['/apps/rafeqi/','/apps/3bot-blog/','/apps/pocket-notes/','/apps/hafizati/','/offline.html','/icons/rafeqi.webp','/icons/brand-logo.webp','/icons/favicon-32.png']) assert.ok(a.precache.includes(path),path);
   await a.lifecycle('activate');
-  assert.deepEqual(a.deleted,['3bot-v1']);
+  assert.deepEqual(a.deleted,['3bot-v1','3bot-v2']);
 });
 test('network-first caches successful allowlisted resources only; 404 is not cached', async () => {
   const a=setup({network:async request=>new Response('network',{status:request.url.endsWith('/privacy/')?404:200})});
