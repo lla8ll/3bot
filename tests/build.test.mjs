@@ -47,3 +47,21 @@ test('family privacy copy distinguishes the server-based blog from local applica
   assert.ok(hafizati.includes('الخصوصية-وحفظ-البيانات'));
   assert.ok(!home.includes('تعمل على جهازك أولًا'));
 });
+
+test('shared layout offers keyboard skip link and named landmarks; card links identify the app', () => {
+  const home = readFileSync(join(root,'dist/index.html'),'utf8');
+  const detail = readFileSync(join(root,'dist/apps/rafeqi/index.html'),'utf8');
+  for(const html of [home,detail]) {
+    assert.match(html,/class="skip-link" href="#main"/);
+    assert.match(html,/<main id="main" tabindex="-1">/);
+    assert.match(html,/<nav aria-label="التنقل الرئيسي">/);
+    assert.match(html,/<nav aria-label="روابط التطبيقات والخصوصية">/);
+    assert.match(html,/id="themeToggle"[^>]*aria-pressed="false"/);
+  }
+  assert.match(detail,/<nav class="pager" aria-label="التنقل بين التطبيقات">/);
+  const {apps} = JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  for (const a of apps) {
+    for (const link of ['افتح التطبيق','التفاصيل','GitHub',a.android.apk?'تنزيل APK':'إصدارات GitHub'])
+      assert.ok(home.includes('aria-label="'+link+' — '+a.nameAr+'"'),a.slug+' '+link);
+  }
+});
