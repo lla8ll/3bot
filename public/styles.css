@@ -49,3 +49,5 @@ footer a{text-decoration:none}
 .skip-link:focus{transform:none}
 #main{scroll-margin-top:8rem}
 @media(forced-colors:active){.hero h1{background:none;color:CanvasText}}
+
+.hero-cover{width:min(960px,100%);height:auto;border-radius:20px;border:1px solid var(--border);box-shadow:0 18px 44px rgba(7,17,46,.35)}
