@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://3bot-ai.vercel.app"><img src="public/icons/logo.webp" width="108" height="108" alt="أيقونة الموقع الأم 3bot AI المعتمدة"></a>
+  <a href="https://3bot-ai.vercel.app"><img src="docs/3bot-ai-cover.jpg" width="100%" alt="غلاف 3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك، مفتوح المصدر برخصة MIT"></a>
 </div>
 
 # 3bot AI — الموقع الأم
