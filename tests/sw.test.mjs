@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm';
 const origin = 'https://3bot-ai.vercel.app';
 const code = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 
-function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', 'unrelated-cache']} = {}) {
-  const handlers = {}, deleted = [], stored = new Map(), precache = [], writes = [];
+function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', '3bot-v5', '3bot-v6', 'unrelated-cache']} = {}) {
+  const handlers = {}, deleted = [], stored = new Map(), precache = [], writes = [], opened = [];
   const key = value => typeof value === 'string' ? new URL(value, origin).href : value.url;
   const cache = {
     async addAll(paths) { for (const path of paths) { precache.push(path); stored.set(key(path), new Response('cached ' + path)); } },
@@ -15,7 +15,7 @@ function setup({network = async () => new Response('network'), put = async () =>
     async match(request) { return stored.get(key(request)); }
   };
   const caches = {
-    async open() { return cache; },
+    async open(name) { opened.push(name); return cache; },
     async keys() { return names; },
     async delete(name) { deleted.push(name); },
     async match(request) { return cache.match(request); }
@@ -35,15 +35,16 @@ function setup({network = async () => new Response('network'), put = async () =>
     handlers.fetch({request:{url:key(path),method,mode},respondWith(value) { promise=value; }});
     return promise;
   };
-  return {lifecycle, request, stored, precache, writes, deleted};
+  return {lifecycle, request, stored, precache, writes, deleted, opened};
 }
 
 test('install covers all linked app details and offline fallback; activation removes only old 3bot caches', async () => {
   const a=setup();
   await a.lifecycle('install');
-  for (const path of ['/apps/rafeqi/','/apps/3bot-blog/','/apps/pocket-notes/','/apps/hafizati/','/offline.html','/icons/rafeqi.webp','/icons/brand-logo.webp','/icons/favicon-32.png']) assert.ok(a.precache.includes(path),path);
+  for (const path of ['/apps/rafeqi/','/apps/3bot-blog/','/apps/pocket-notes/','/apps/hafizati/','/offline.html','/3bot-ai-cover.jpg','/icons/rafeqi.webp','/icons/brand-logo.webp','/icons/favicon-32.png']) assert.ok(a.precache.includes(path),path);
   await a.lifecycle('activate');
-  assert.deepEqual(a.deleted,['3bot-v1','3bot-v2']);
+  assert.deepEqual(a.opened,['3bot-v6']);
+  assert.deepEqual(a.deleted,['3bot-v1','3bot-v2','3bot-v5']);
 });
 test('network-first caches successful allowlisted resources only; 404 is not cached', async () => {
   const a=setup({network:async request=>new Response('network',{status:request.url.endsWith('/privacy/')?404:200})});
@@ -68,4 +69,24 @@ test('non-GET and foreign-origin requests are not intercepted', () => {
   const a=setup();
   assert.equal(a.request('/about/',{method:'POST'}),undefined);
   assert.equal(a.request('https://example.org/'),undefined);
+});
+
+test('approved cover is cached online and available offline without broadening the allowlist', async () => {
+  const cover = readFileSync(new URL('../public/3bot-ai-cover.jpg', import.meta.url));
+  let online = true;
+  const a = setup({network: async request => {
+    if (!online) throw Error('offline');
+    return new Response(cover, {headers: {'Content-Type': 'image/jpeg'}});
+  }});
+  await a.lifecycle('install');
+  assert.ok(a.precache.includes('/3bot-ai-cover.jpg'));
+  const response = await a.request('/3bot-ai-cover.jpg', {mode:'no-cors'});
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), cover);
+  await a.request('/3bot-ai-cover.jpg?unbounded=1', {mode:'no-cors'});
+  assert.deepEqual(a.writes, [[origin+'/3bot-ai-cover.jpg',200]]);
+  online = false;
+  const cached = await a.request('/3bot-ai-cover.jpg', {mode:'no-cors'});
+  assert.equal(cached.headers.get('Content-Type'), 'image/jpeg');
+  assert.deepEqual(Buffer.from(await cached.arrayBuffer()), cover);
+  assert.equal((await a.request('/3bot-ai-cover.jpg?unbounded=1',{mode:'no-cors'})).type, 'error');
 });
