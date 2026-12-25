@@ -76,6 +76,28 @@ function download(a) {
     : `<a class="btn" href="${esc(a.releasesUrl)}" ${appLabel(a, "إصدارات GitHub")} ${ext}>إصدارات GitHub</a>`;
 }
 
+const screenshotAlt = {
+  rafeqi: 'الصفحة الرئيسية في رفيقي تعرض أقسام يومي ومالي وديني وصحتي وأهدافي ببيانات تجريبية',
+  '3bot-blog': 'الصفحة الرئيسية في مدونة 3bot تعرض ترحيب المدونة وبطاقات المنشورات النصية والصور والفيديوهات واستطلاعات الرأي',
+  'pocket-notes': 'واجهة Pocket Notes الفارغة بورق أصفر وعبارة No Notes دون أي ملاحظات',
+  hafizati: 'واجهة حافظتي تعرض بطاقات نصوص تجريبية محفوظة مع أزرار النسخ'
+};
+function screenshots(a) {
+  const alt = screenshotAlt[a.slug];
+  return `<h2>لقطات من التطبيق</h2>
+  <div class="screenshots">
+    <figure>
+      <img src="/screenshots/${a.slug}-desktop.webp" alt="لقطة سطح مكتب: ${esc(alt)}" width="1280" height="800" loading="lazy" decoding="async">
+      <figcaption>على سطح المكتب</figcaption>
+    </figure>
+    <figure>
+      <img src="/screenshots/${a.slug}-mobile.webp" alt="لقطة جوال: ${esc(alt)}" width="780" height="1688" loading="lazy" decoding="async">
+      <figcaption>على الجوال</figcaption>
+    </figure>
+  </div>
+  <p class="note">لقطتان حديثتان من الموقع الحي، ملتقطتان في 25 ديسمبر 2026 بحالة فارغة أو بيانات تجريبية، دون أي بيانات شخصية.</p>`;
+}
+
 function card(a) {
   return `<article class="card accent-${a.slug}">
   <img class="app-icon" src="${esc(a.icon)}" alt="أيقونة ${esc(a.nameAr)}" width="96" height="96" loading="lazy">
@@ -141,6 +163,7 @@ apps.forEach((a, i) => {
   <p class="note">آخر تحديث للمستودع <bdi>${esc(a.updatedAt)}</bdi>
     ${a.android.publishedAt ? ` · نشر ملفات أندرويد <bdi>${esc(a.android.publishedAt)}</bdi>` : ''}</p>
   <p>${esc(a.description)}</p>
+  ${screenshots(a)}
   <h2>الميزات الرئيسية</h2>
   <ul class="features">${a.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
   <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
