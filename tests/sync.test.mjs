@@ -32,6 +32,13 @@ test('no fabricated links for missing, debug or mismatched assets', () => {
     assert.deepEqual([a.apk,a.aab,a.publishedAt],[null,null,null]);
   }
 });
+test('Bubblewrap appVersion field is accepted when appVersionName is absent', () => {
+  const a = androidData(app,{host:'rafeqi.vercel.app',appVersion:'1.2.3'},release);
+  assert.equal(a.version,'v1.2.3');
+  assert.equal(a.apk,release.assets[0].browser_download_url);
+  assert.throws(() => androidData(app,{host:'rafeqi.vercel.app',appVersionName:'1.2.3',appVersion:'9.9.9'},release));
+  assert.throws(() => androidData(app,{host:'rafeqi.vercel.app'},release));
+});
 test('reject invalid asset origins, ambiguous files and preview releases', () => {
   const bad = {...release.assets[0],browser_download_url:'https://example.org/test.apk'};
   for (const change of [{assets:[bad]},{assets:release.assets.concat(release.assets)},{draft:true},{prerelease:true}])

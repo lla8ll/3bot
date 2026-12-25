@@ -69,7 +69,7 @@
 ```bash
 git clone https://github.com/lla8ll/3bot.git
 cd 3bot
-npm test        # الاختبارات (33 اختبارًا)
+npm test        # الاختبارات (35 اختبارًا)
 npm run build   # توليد الموقع الثابت في dist/
 python3 -m http.server 8000 --directory dist   # معاينة محلية على http://localhost:8000
 ```
@@ -90,7 +90,7 @@ tests/                    اختبارات Node المدمجة (بيانات و�
 docs/branding.md          دليل الهوية البصرية والأصول المعتمدة
 docs/screenshots/         لقطات فعلية من الموقع الحي
 assets/brand/originals/   أصول الأيقونات الأصلية المعتمدة وبصماتها
-.github/workflows/        CI اليومي ومزامنة الكتالوج اليومية
+.github/workflows/        CI ومزامنة الكتالوج اليومية
 vercel.json               إعدادات النشر وترويسات الأمان
 ```
 

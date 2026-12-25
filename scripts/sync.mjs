@@ -49,7 +49,9 @@ function day(timestamp) {
 }
 
 export function androidData(app, manifest, release) {
-  const current = version(manifest.appVersionName);
+  check(manifest.appVersionName === undefined || manifest.appVersion === undefined
+    || manifest.appVersionName === manifest.appVersion, 'Conflicting Android versions');
+  const current = version(manifest.appVersionName ?? manifest.appVersion);
   check(manifest.host === new URL(app.siteUrl).hostname, 'Unexpected Android host');
   const android = { version: current, publishedAt: null, apk: null, aab: null };
   check(release.draft === false && release.prerelease === false && Array.isArray(release.assets), 'Invalid release');
