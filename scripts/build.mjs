@@ -102,7 +102,7 @@ const homeBody = `
   </div>
 </section>
 <section id="apps" class="section">
-  <h2>تطبيقات العائلة</h2>
+  <h2>تطبيقات 3bot</h2>
   <div class="grid">${apps.map(card).join('')}</div>
   <p class="note">تنزيل APK من إصدارات GitHub؛ التثبيت من خارج المتجر يتطلب سماح جهازك بتثبيت التطبيقات من المتصفح.</p>
 </section>
@@ -111,7 +111,7 @@ const homeBody = `
   <div class="grid values">
     <article class="card"><h3>عربي أولًا</h3><p>واجهات عربية كاملة باتجاه RTL، مصممة للعربية لا مترجمة إليها.</p></article>
     <article class="card"><h3>خصوصية واضحة</h3><p>رفيقي وPocket Notes وحافظتي تحفظ بياناتها محليًا أساسًا، مع مزامنة اختيارية في رفيقي. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p></article>
-    <article class="card"><h3>مفتوح المصدر</h3><p>كل تطبيقات العائلة مفتوحة المصدر بترخيص MIT، والكود على GitHub.</p></article>
+    <article class="card"><h3>مفتوح المصدر</h3><p>كل تطبيقات 3bot مفتوحة المصدر بترخيص MIT، والكود على GitHub.</p></article>
   </div>
 </section>
 <section class="section about-author">
@@ -125,7 +125,7 @@ const homeBody = `
 </section>`;
 writeFileSync(join(dist, 'index.html'), layout({
   title: '3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك',
-  description: '3bot AI، الموقع الأم لعائلة 3bot: رفيقي ومدونة 3bot وPocket Notes وحافظتي — تطبيقات عربية مفتوحة المصدر، تختلف طريقة حفظ البيانات باختلاف التطبيق.',
+  description: '3bot AI، الموقع الأم لتطبيقات 3bot: رفيقي ومدونة 3bot وPocket Notes وحافظتي — تطبيقات عربية مفتوحة المصدر، تختلف طريقة حفظ البيانات باختلاف التطبيق.',
   path: '/', body: homeBody,
   jsonLd: { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, logo: site.url + '/icons/icon-512.png', founder: { '@type': 'Person', name: 'عبدالله عياش' }, sameAs: [site.github, site.instagram] }
 }));
@@ -168,11 +168,11 @@ apps.forEach((a, i) => {
 });
 mkdirSync(join(dist, 'about'), { recursive: true });
 writeFileSync(join(dist, 'about/index.html'), layout({
-  title: 'عن 3bot AI', description: 'قصة موقع 3bot AI وعائلة 3bot وقالب أيقوناتها: تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية.',
+  title: 'عن 3bot AI', description: 'قصة موقع 3bot AI وتطبيقاته وقالب أيقوناتها: تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية.',
   path: '/about/', body: `<section class="section prose">
   <h1>عن 3bot AI</h1>
   <p>3bot AI الموقع الأم لعلامة 3bot؛ وهي علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، Pocket Notes، وحافظتي. تختلف طريقة حفظ البيانات حسب التطبيق: رفيقي وPocket Notes وحافظتي محلية أولًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p>
-  <p>هوية العائلة: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot AI» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
+  <p>هوية 3bot: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot AI» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
   <p>كل المشاريع مفتوحة المصدر بترخيص MIT على <a href="${esc(site.github)}" ${ext}>GitHub</a>، وللتواصل: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
   <div class="grid">${apps.map(card).join('')}</div>
 </section>` }));
@@ -190,7 +190,7 @@ writeFileSync(join(dist, 'privacy/index.html'), layout({
 writeFileSync(join(dist, '404.html'), layout({
   title: 'الصفحة غير موجودة — 3bot AI', description: 'هذه الصفحة غير موجودة في موقع 3bot AI.',
   path: '/404', body: `<section class="section prose center">
-  <h1>404</h1><p class="lead">هذه الصفحة غير موجودة… لكن تطبيقات العائلة موجودة:</p>
+  <h1>404</h1><p class="lead">هذه الصفحة غير موجودة… لكن تطبيقات 3bot موجودة:</p>
   <div class="grid">${apps.map(card).join('')}</div>
 </section>` }));
 const urls = ['/', '/about/', '/privacy/', ...apps.map(a => `/apps/${a.slug}/`)];

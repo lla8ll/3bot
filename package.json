@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "3bot AI، الموقع الأم لعائلة 3bot — تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية",
+  "description": "3bot AI، الموقع الأم لتطبيقات 3bot — تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
