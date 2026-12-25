@@ -1,6 +1,4 @@
-<div align="center">
-  <a href="https://3bot-ai.vercel.app"><img src="docs/3bot-ai-cover.jpg" width="100%" alt="غلاف 3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك، مفتوح المصدر برخصة MIT"></a>
-</div>
+[![غلاف 3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك، مفتوح المصدر برخصة MIT](https://raw.githubusercontent.com/lla8ll/3bot/main/docs/3bot-ai-cover.jpg)](https://3bot-ai.vercel.app)
 
 # 3bot AI — الموقع الأم
 
