@@ -94,3 +94,25 @@ test('header and hero use approved logo and wide cover; visual metadata points t
     assert.match(detail,/name="twitter:card" content="summary"/);
   }
 });
+
+test('app pages show current desktop and mobile screenshots with Arabic alt text', () => {
+  const {apps} = JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  for (const app of apps) {
+    const html = readFileSync(join(root,'dist/apps',app.slug,'index.html'),'utf8');
+    assert.ok(html.includes('<h2>لقطات من التطبيق</h2>'), app.slug);
+    assert.ok(html.includes('لقطتان حديثتان من الموقع الحي'), app.slug);
+    for (const [kind, width, height] of [['desktop',1280,800],['mobile',780,1688]]) {
+      const src = '/screenshots/' + app.slug + '-' + kind + '.webp';
+      const img = html.match(new RegExp('<img src="' + src.replaceAll('/', '\\/') + '" alt="([^"]+)" width="' + width + '" height="' + height + '" loading="lazy"'));
+      assert.ok(img, src);
+      assert.ok(/[\u0600-\u06FF]/.test(img[1]), src + ' Arabic alt');
+      const file = readFileSync(join(root,'dist',src));
+      assert.equal(file.subarray(0,4).toString('ascii'),'RIFF',src);
+      assert.equal(file.subarray(8,12).toString('ascii'),'WEBP',src);
+      assert.ok(file.length > 5000 && file.length < 200000, src + ' size ' + file.length);
+    }
+  }
+  const css = readFileSync(join(root,'dist/styles.css'),'utf8');
+  assert.match(css,/\.screenshots\{display:grid;grid-template-columns:2fr 1fr/);
+  assert.match(css,/@media\(max-width:640px\)\{\.screenshots\{grid-template-columns:1fr\}\}/);
+});

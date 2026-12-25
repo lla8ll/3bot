@@ -1,4 +1,4 @@
-const CACHE = '3bot-v6';
+const CACHE = '3bot-v7';
 const OFFLINE = '/offline.html';
 const CORE = [
   '/', '/about/', '/privacy/',
@@ -6,7 +6,11 @@ const CORE = [
   OFFLINE, '/3bot-ai-cover.jpg', '/styles.css', '/app.js', '/manifest.webmanifest', '/favicon.ico',
   '/icons/logo.webp', '/icons/brand-logo.webp', '/icons/favicon-16.png', '/icons/favicon-32.png', '/icons/rafeqi.webp', '/icons/3bot-blog.webp',
   '/icons/pocket-notes.webp', '/icons/hafizati.webp', '/icons/icon-180.png',
-  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png'
+  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png',
+  '/screenshots/rafeqi-desktop.webp', '/screenshots/rafeqi-mobile.webp',
+  '/screenshots/3bot-blog-desktop.webp', '/screenshots/3bot-blog-mobile.webp',
+  '/screenshots/pocket-notes-desktop.webp', '/screenshots/pocket-notes-mobile.webp',
+  '/screenshots/hafizati-desktop.webp', '/screenshots/hafizati-mobile.webp'
 ];
 const allowed = new Set(CORE);
 

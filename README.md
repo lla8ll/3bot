@@ -47,10 +47,21 @@
 
 <a href="docs/screenshots/production-family-dark.webp"><img src="docs/screenshots/production-family-dark.webp" alt="المواقع الخمسة المنشورة لتطبيقات 3bot على الجوال بالوضع الداكن"></a>
 
+### لقطات تطبيقات 3bot الحالية (25 ديسمبر 2026)
+
+لقطات حديثة من المواقع الحية الأربعة، ملتقطة بحالة فارغة أو بيانات تجريبية دون أي بيانات شخصية، وهي نفسها المعروضة في صفحة كل تطبيق داخل الموقع الأم. انقر على أي لقطة لفتحها بالحجم الكامل.
+
+| التطبيق | سطح المكتب | الجوال |
+|---|---|---|
+| رفيقي | <a href="public/screenshots/rafeqi-desktop.webp"><img src="public/screenshots/rafeqi-desktop.webp" width="420" alt="لقطة سطح مكتب: الصفحة الرئيسية في رفيقي تعرض أقسام يومي ومالي وديني وصحتي وأهدافي ببيانات تجريبية"></a> | <a href="public/screenshots/rafeqi-mobile.webp"><img src="public/screenshots/rafeqi-mobile.webp" width="160" alt="لقطة جوال: الصفحة الرئيسية في رفيقي تعرض أقسام يومي ومالي وديني وصحتي وأهدافي ببيانات تجريبية"></a> |
+| مدونة 3bot | <a href="public/screenshots/3bot-blog-desktop.webp"><img src="public/screenshots/3bot-blog-desktop.webp" width="420" alt="لقطة سطح مكتب: الصفحة الرئيسية في مدونة 3bot تعرض ترحيب المدونة وبطاقات المنشورات النصية والصور والفيديوهات واستطلاعات الرأي"></a> | <a href="public/screenshots/3bot-blog-mobile.webp"><img src="public/screenshots/3bot-blog-mobile.webp" width="160" alt="لقطة جوال: الصفحة الرئيسية في مدونة 3bot تعرض ترحيب المدونة وبطاقات المنشورات النصية والصور والفيديوهات واستطلاعات الرأي"></a> |
+| Pocket Notes | <a href="public/screenshots/pocket-notes-desktop.webp"><img src="public/screenshots/pocket-notes-desktop.webp" width="420" alt="لقطة سطح مكتب: واجهة Pocket Notes الفارغة بورق أصفر وعبارة No Notes دون أي ملاحظات"></a> | <a href="public/screenshots/pocket-notes-mobile.webp"><img src="public/screenshots/pocket-notes-mobile.webp" width="160" alt="لقطة جوال: واجهة Pocket Notes الفارغة بورق أصفر وعبارة No Notes دون أي ملاحظات"></a> |
+| حافظتي | <a href="public/screenshots/hafizati-desktop.webp"><img src="public/screenshots/hafizati-desktop.webp" width="420" alt="لقطة سطح مكتب: واجهة حافظتي تعرض بطاقات نصوص تجريبية محفوظة مع أزرار النسخ"></a> | <a href="public/screenshots/hafizati-mobile.webp"><img src="public/screenshots/hafizati-mobile.webp" width="160" alt="لقطة جوال: واجهة حافظتي تعرض بطاقات نصوص تجريبية محفوظة مع أزرار النسخ"></a> |
+
 ## الميزات
 
 - صفحة رئيسية تعرض تطبيقات 3bot الأربعة بأيقوناتها المعتمدة وألوانها وإصدارات الويب وأندرويد وروابط مواقعها ومستودعاتها وإصداراتها.
-- صفحة مستقلة لكل تطبيق بميزاته الموثقة وروابط موقعه ومستودعه وملفات أندرويد وسياسة خصوصيته، مع تنقّل بين التطبيقات.
+- صفحة مستقلة لكل تطبيق بميزاته الموثقة ولقطتي شاشة حديثتين من موقعه الحي (سطح مكتب وجوال، ببيانات تجريبية أو حالة فارغة) وروابط موقعه ومستودعه وملفات أندرويد وسياسة خصوصيته، مع تنقّل بين التطبيقات.
 - صفحات «عن 3bot AI» والخصوصية و404 بالعربية، وقسم عن عبدالله عياش وبريده للتواصل.
 - عربي RTL بالكامل بهوية 3bot النيونية الداكنة، مع وضع فاتح يحترم إعداد النظام ويُحفظ اختيار الزائر.
 - PWA خفيفة قابلة للتثبيت (manifest + service worker) تعمل دون اتصال بعد أول زيارة، دون تتبع أو إعلانات.
@@ -69,7 +80,7 @@
 ```bash
 git clone https://github.com/lla8ll/3bot.git
 cd 3bot
-npm test        # الاختبارات (35 اختبارًا)
+npm test        # الاختبارات (36 اختبارًا)
 npm run build   # توليد الموقع الثابت في dist/
 python3 -m http.server 8000 --directory dist   # معاينة محلية على http://localhost:8000
 ```
@@ -85,7 +96,7 @@ src/data/apps.json        مصدر البيانات الواحد: التطبيق
 scripts/build.mjs         توليد الصفحات وsitemap وrobots في dist/
 scripts/sync.mjs          مزامنة بيانات التطبيقات من مستودعات GitHub
 scripts/catalog-security.mjs  قواعد التحقق من روابط الكتالوج وبياناته
-public/                   الأصول الثابتة: الأنماط والسكربت والأيقونات وmanifest وservice worker
+public/                   الأصول الثابتة: الأنماط والسكربت والأيقونات ولقطات التطبيقات وmanifest وservice worker
 tests/                    اختبارات Node المدمجة (بيانات وبناء ومزامنة وأمان ووصول)
 docs/branding.md          دليل الهوية البصرية والأصول المعتمدة
 docs/screenshots/         لقطات فعلية من الموقع الحي
@@ -112,7 +123,7 @@ vercel.json               إعدادات النشر وترويسات الأما�
 
 ## الحالة
 
-مكتمل ومنشور: الموقع الحي يعمل من فرع `main`، والاختبارات والبناء خضراء، ومزامنة الكتالوج اليومية تعمل بمصادقة رمز التشغيل وتنتج ملف مراجعة فقط. صفحات التطبيقات تعرض الأيقونة والميزات دون لقطات شاشة داخل الصفحة؛ لقطات الموقع نفسه موجودة أعلاه.
+مكتمل ومنشور: الموقع الحي يعمل من فرع `main`، والاختبارات والبناء خضراء، ومزامنة الكتالوج اليومية تعمل بمصادقة رمز التشغيل وتنتج ملف مراجعة فقط. صفحات التطبيقات تعرض الأيقونة والميزات ولقطتي شاشة حديثتين من الموقع الحي لكل تطبيق (سطح مكتب وجوال)؛ لقطات الموقع الأم نفسه موجودة أعلاه.
 
 ## الترخيص
 
