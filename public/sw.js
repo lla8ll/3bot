@@ -1,9 +1,9 @@
-const CACHE = '3bot-v5';
+const CACHE = '3bot-v6';
 const OFFLINE = '/offline.html';
 const CORE = [
   '/', '/about/', '/privacy/',
   '/apps/rafeqi/', '/apps/3bot-blog/', '/apps/pocket-notes/', '/apps/hafizati/',
-  OFFLINE, '/styles.css', '/app.js', '/manifest.webmanifest', '/favicon.ico',
+  OFFLINE, '/3bot-ai-cover.jpg', '/styles.css', '/app.js', '/manifest.webmanifest', '/favicon.ico',
   '/icons/logo.webp', '/icons/brand-logo.webp', '/icons/favicon-16.png', '/icons/favicon-32.png', '/icons/rafeqi.webp', '/icons/3bot-blog.webp',
   '/icons/pocket-notes.webp', '/icons/hafizati.webp', '/icons/icon-180.png',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png'
