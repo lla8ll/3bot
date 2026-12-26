@@ -198,6 +198,36 @@
         "apk": "https://github.com/lla8ll/hafizati/releases/download/v1.0.2/hafizati-1.0.2.apk",
         "aab": "https://github.com/lla8ll/hafizati/releases/download/v1.0.2/hafizati-1.0.2.aab"
       }
+    },
+    {
+      "accentColor": "#F5A623",
+      "description": "حاسبة عربية للراتب والالتزامات الشهرية والديون والأقساط والمصاريف اليومية، تحسب المتبقي ونصيب اليوم حتى الراتب القادم. بياناتها محلية على الجهاز، وتعمل دون اتصال بعد أول زيارة، وقابلة للتثبيت كتطبيق PWA.",
+      "features": [
+        "إعدادات الراتب",
+        "الالتزامات الشهرية",
+        "الديون والأقساط",
+        "المصاريف اليومية",
+        "الحساب التلقائي الفوري",
+        "بدء شهر جديد"
+      ],
+      "icon": "/icons/3bot-salary.webp",
+      "nameAr": "حاسبة الراتب والالتزامات",
+      "nameEn": "3bot Salary",
+      "privacyUrl": "https://github.com/lla8ll/3bot-salary/blob/main/README.md#الخصوصية-والبيانات-المحلية",
+      "releasesUrl": "https://github.com/lla8ll/3bot-salary/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot-salary",
+      "siteUrl": "https://3bot-salary.vercel.app",
+      "slug": "3bot-salary",
+      "tagline": "راتبك والتزاماتك ونصيب كل يوم من المتبقي",
+      "tags": [
+        "PWA",
+        "يعمل دون اتصال",
+        "بيانات محلية",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-26",
+      "version": "v1.0.0",
+      "android": null
     }
   ],
   "site": {

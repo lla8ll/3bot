@@ -8,14 +8,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync('node', ['scripts/build.mjs'], { cwd: root });
 test('home page generated with all apps', () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
-  for (const name of ['رفيقي','مدونة 3bot','3bot-notes','حافظتي']) assert.ok(html.includes(name), name);
+  for (const name of ['رفيقي','مدونة 3bot','3bot-notes','حافظتي','حاسبة الراتب والالتزامات','3bot Salary']) assert.ok(html.includes(name), name);
   assert.ok(html.includes('a.8@mail.com'));
   assert.match(html,/<h1><bdi>3bot AI<\/bdi><\/h1>/);
   assert.match(html,/<title>3bot AI —/);
   assert.match(html,/property="og:site_name" content="3bot AI"/);
 });
 test('app, about, privacy, 404 pages generated', () => {
-  for (const p of ['apps/rafeqi/index.html','apps/3bot-blog/index.html','apps/3bot-notes/index.html','apps/hafizati/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
+  for (const p of ['apps/rafeqi/index.html','apps/3bot-blog/index.html','apps/3bot-notes/index.html','apps/hafizati/index.html','apps/3bot-salary/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
     assert.ok(existsSync(join(root, 'dist', p)), p);
 });
 
@@ -27,14 +27,16 @@ test('static RTL pages show platform versions and only verified downloads', () =
     for (const page of [home,html]) {
       assert.ok(page.includes('dir="rtl"'));
       assert.ok(page.includes('الويب <bdi>' + (app.version ?? 'غير معلن') + '</bdi>'));
-      assert.ok(page.includes('أندرويد <bdi>' + app.android.version + '</bdi>'));
+      if (app.android) assert.ok(page.includes('أندرويد <bdi>' + app.android.version + '</bdi>'));
+      else assert.ok(page.includes('تطبيق ويب PWA'));
       assert.ok(!page.includes('api.github.com'));
       assert.ok(page.includes(app.icon) && page.includes('accent-'+app.slug));
       assert.ok(readFileSync(join(root,'dist/styles.css'),'utf8').includes('.accent-'+app.slug+'{--accent:'+app.accentColor+'}'));
     }
     assert.ok(html.includes(app.updatedAt));
-    assert.equal(html.includes('>تنزيل APK<'),Boolean(app.android.apk));
-    for (const link of [app.android.apk,app.android.aab].filter(Boolean))
+    assert.equal(html.includes('>تنزيل APK<'),Boolean(app.android?.apk));
+    if (!app.android) assert.ok(!html.includes('APK') && !html.includes('AAB'), app.slug + ' web-only');
+    for (const link of [app.android?.apk,app.android?.aab].filter(Boolean))
       assert.ok(html.includes('href="' + link + '"'));
     for (const feature of app.features) assert.ok(html.includes(feature));
   }
@@ -82,7 +84,7 @@ test('shared layout offers keyboard skip link and named landmarks; card links id
   assert.match(detail,/<nav class="pager" aria-label="التنقل بين التطبيقات">/);
   const {apps} = JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
   for (const a of apps) {
-    for (const link of ['افتح التطبيق','التفاصيل','GitHub',a.android.apk?'تنزيل APK':'إصدارات GitHub'])
+    for (const link of ['افتح التطبيق','التفاصيل','GitHub',...(a.android?[a.android.apk?'تنزيل APK':'إصدارات GitHub']:[])])
       assert.ok(home.includes('aria-label="'+link+' — '+a.nameAr+'"'),a.slug+' '+link);
   }
 });
@@ -104,7 +106,7 @@ test('header and hero use approved logo and wide cover; visual metadata points t
   assert.match(home,/href="\/icons\/favicon-32\.png"/);
   assert.match(home,/href="\/icons\/icon-180\.png"/);
   assert.ok(!existsSync(join(root,'dist','assets','brand','originals')));
-  for (const slug of ['rafeqi','3bot-blog','3bot-notes','hafizati']) {
+  for (const slug of ['rafeqi','3bot-blog','3bot-notes','hafizati','3bot-salary']) {
     const detail=readFileSync(join(root,'dist/apps',slug,'index.html'),'utf8');
     assert.ok(detail.includes('/icons/'+slug+'-512.png'));
     assert.match(detail,/property="og:image:width" content="512"/);

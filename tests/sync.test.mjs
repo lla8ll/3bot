@@ -141,3 +141,24 @@ test('GitHub API remains usable without a token for local read-only checks', asy
   assert.equal(requests.length,1);
   assert.equal(new Headers(requests[0].headers).has('authorization'),false);
 });
+
+test('3bot-salary feature rules and web-only refresh skip Android sources', async () => {
+  const salaryReadme = '## الميزات\n**إعدادات الراتب** **الالتزامات الشهرية** **الديون والأقساط** **المصاريف اليومية** **الحساب التلقائي الفوري** **بدء شهر جديد**';
+  assert.deepEqual(documented('3bot-salary', salaryReadme),
+    ['إعدادات الراتب','الالتزامات الشهرية','الديون والأقساط','المصاريف اليومية','الحساب التلقائي الفوري','بدء شهر جديد']);
+  const sha = 'b'.repeat(40);
+  const salaryApp = {slug:'3bot-salary',repoUrl:'https://github.com/lla8ll/3bot-salary',
+    siteUrl:'https://3bot-salary.vercel.app',icon:'/icons/3bot-salary.webp',android:null};
+  const fixture = {
+    'commits?per_page=1':[{sha,commit:{committer:{date:'2026-12-26T00:00:00Z'}}}],
+    ['contents/package.json?ref='+sha]:'{"version":"1.0.0"}',
+    ['contents/README.md?ref='+sha]:salaryReadme
+  };
+  const refreshed = await refresh(salaryApp, (_,key) => {
+    assert.ok(key in fixture, 'unexpected fetch ' + key);
+    return fixture[key];
+  });
+  assert.equal(refreshed.version,'v1.0.0');
+  assert.equal(refreshed.android,null);
+  assert.equal(refreshed.updatedAt,'2026-12-26');
+});

@@ -8,7 +8,7 @@ const reject = (change, field) => {
   change(data);
   assert.throws(() => validateCatalog(data), {message:'Invalid catalog field: '+field});
 };
-test('catalog accepts the four approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
+test('catalog accepts the five approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
   assert.doesNotThrow(() => validateCatalog(catalog));
   reject(d=>d.apps[0].slug='../../outside','slug');
   reject(d=>d.apps[1].slug=d.apps[0].slug,'slug');
