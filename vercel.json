@@ -2,6 +2,33 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/apps/pocket-notes",
+      "destination": "/apps/3bot-notes/",
+      "permanent": true
+    },
+    {
+      "source": "/apps/pocket-notes/",
+      "destination": "/apps/3bot-notes/",
+      "permanent": true
+    },
+    {
+      "source": "/icons/pocket-notes.webp",
+      "destination": "/icons/3bot-notes.webp",
+      "permanent": true
+    },
+    {
+      "source": "/screenshots/pocket-notes-desktop.webp",
+      "destination": "/screenshots/3bot-notes-desktop.webp",
+      "permanent": true
+    },
+    {
+      "source": "/screenshots/pocket-notes-mobile.webp",
+      "destination": "/screenshots/3bot-notes-mobile.webp",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

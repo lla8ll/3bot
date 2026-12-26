@@ -2,7 +2,7 @@
 
 # 3bot AI — الموقع الأم
 
-**3bot AI**، الموقع التعريفي لتطبيقات **3bot**: صفحة واحدة تجمع تطبيقات عبدالله عياش العربية بروابطها وأيقوناتها ومستودعات GitHub وإصدارات أندرويد. تختلف طريقة حفظ البيانات حسب التطبيق؛ المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم، وتطبيقات رفيقي وPocket Notes وحافظتي محلية أولًا (مزامنة رفيقي اختيارية).
+**3bot AI**، الموقع التعريفي لتطبيقات **3bot**: صفحة واحدة تجمع تطبيقات عبدالله عياش العربية بروابطها وأيقوناتها ومستودعات GitHub وإصدارات أندرويد. تختلف طريقة حفظ البيانات حسب التطبيق؛ المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم، وتطبيقات رفيقي و3bot-notes وحافظتي محلية أولًا (مزامنة رفيقي اختيارية).
 
 **الموقع الحي:** https://3bot-ai.vercel.app
 
@@ -12,12 +12,12 @@
 |:---:|---|---|---|---|
 | <img src="public/icons/rafeqi-192.png" width="48" height="48" alt="أيقونة رفيقي"> | رفيقي Rafeqi | منظّم حياة يومي عربي يعمل دون اتصال | https://rafeqi.vercel.app | https://github.com/lla8ll/rafeqi |
 | <img src="public/icons/3bot-blog-192.png" width="48" height="48" alt="أيقونة مدونة 3bot"> | مدونة 3bot | مدونة اجتماعية عربية | https://3bot-blog.vercel.app | https://github.com/lla8ll/3bot-blog |
-| <img src="public/icons/pocket-notes-192.png" width="48" height="48" alt="أيقونة Pocket Notes"> | Pocket Notes | دفتر ملاحظات بروح كلاسيكية | https://pkt-notes.vercel.app | https://github.com/lla8ll/pocket-notes |
+| <img src="public/icons/3bot-notes-192.png" width="48" height="48" alt="أيقونة 3bot-notes"> | 3bot-notes | دفتر ملاحظات داكن بهوية 3bot | https://3bot-notes.vercel.app | https://github.com/lla8ll/3bot-notes |
 | <img src="public/icons/hafizati-192.png" width="48" height="48" alt="أيقونة حافظتي"> | حافظتي hafizati | حفظ النصوص ونسخها محليًا | https://hafizati.vercel.app | https://github.com/lla8ll/hafizati |
 
-## لقطات الشاشة من إصدار توحيد الهوية (24 ديسمبر 2026)
+## لقطات الشاشة بعد إعادة تسمية 3bot-notes (26 ديسمبر 2026)
 
-هذه لقطات فعلية من [الموقع الحي لتطبيقات 3bot](https://3bot-ai.vercel.app) بعد اعتماد الهوية البصرية ونشرها في 24 ديسمبر 2026، وقبل تحديث اسم وأيقونة الموقع الأم إلى 3bot AI. تُعرض الواجهات الفعلية دون إعادة تصميم للصور؛ انقر على أي لقطة لفتحها بالحجم الكامل.
+هذه لقطات فعلية من الموقع الأم بهوية 3bot AI وبطاقة 3bot-notes وأيقونتها المعتمدة بعد إعادة التسمية في 26 ديسمبر 2026. تُعرض الواجهات الفعلية دون إعادة تصميم للصور؛ انقر على أي لقطة لفتحها بالحجم الكامل.
 
 ### الموقع الأم على سطح المكتب
 
@@ -47,15 +47,15 @@
 
 <a href="docs/screenshots/production-family-dark.webp"><img src="docs/screenshots/production-family-dark.webp" alt="المواقع الخمسة المنشورة لتطبيقات 3bot على الجوال بالوضع الداكن"></a>
 
-### لقطات تطبيقات 3bot الحالية (25 ديسمبر 2026)
+### لقطات تطبيقات 3bot الحالية (26 ديسمبر 2026)
 
-لقطات حديثة من المواقع الحية الأربعة، ملتقطة بحالة فارغة أو بيانات تجريبية دون أي بيانات شخصية، وهي نفسها المعروضة في صفحة كل تطبيق داخل الموقع الأم. انقر على أي لقطة لفتحها بالحجم الكامل.
+لقطات حديثة من المواقع الأربعة، ملتقطة بحالة فارغة أو بيانات تجريبية دون أي بيانات شخصية، وهي نفسها المعروضة في صفحة كل تطبيق داخل الموقع الأم؛ لقطتا 3bot-notes من إصدار v1.1.1 المنشور. انقر على أي لقطة لفتحها بالحجم الكامل.
 
 | التطبيق | سطح المكتب | الجوال |
 |---|---|---|
 | رفيقي | <a href="public/screenshots/rafeqi-desktop.webp"><img src="public/screenshots/rafeqi-desktop.webp" width="420" alt="لقطة سطح مكتب: الصفحة الرئيسية في رفيقي تعرض أقسام يومي ومالي وديني وصحتي وأهدافي ببيانات تجريبية"></a> | <a href="public/screenshots/rafeqi-mobile.webp"><img src="public/screenshots/rafeqi-mobile.webp" width="160" alt="لقطة جوال: الصفحة الرئيسية في رفيقي تعرض أقسام يومي ومالي وديني وصحتي وأهدافي ببيانات تجريبية"></a> |
 | مدونة 3bot | <a href="public/screenshots/3bot-blog-desktop.webp"><img src="public/screenshots/3bot-blog-desktop.webp" width="420" alt="لقطة سطح مكتب: الصفحة الرئيسية في مدونة 3bot تعرض ترحيب المدونة وبطاقات المنشورات النصية والصور والفيديوهات واستطلاعات الرأي"></a> | <a href="public/screenshots/3bot-blog-mobile.webp"><img src="public/screenshots/3bot-blog-mobile.webp" width="160" alt="لقطة جوال: الصفحة الرئيسية في مدونة 3bot تعرض ترحيب المدونة وبطاقات المنشورات النصية والصور والفيديوهات واستطلاعات الرأي"></a> |
-| Pocket Notes | <a href="public/screenshots/pocket-notes-desktop.webp"><img src="public/screenshots/pocket-notes-desktop.webp" width="420" alt="لقطة سطح مكتب: واجهة Pocket Notes الفارغة بورق أصفر وعبارة No Notes دون أي ملاحظات"></a> | <a href="public/screenshots/pocket-notes-mobile.webp"><img src="public/screenshots/pocket-notes-mobile.webp" width="160" alt="لقطة جوال: واجهة Pocket Notes الفارغة بورق أصفر وعبارة No Notes دون أي ملاحظات"></a> |
+| 3bot-notes | <a href="public/screenshots/3bot-notes-desktop.webp"><img src="public/screenshots/3bot-notes-desktop.webp" width="420" alt="لقطة سطح مكتب: واجهة 3bot-notes الداكنة لعرض الملاحظات وإدارتها"></a> | <a href="public/screenshots/3bot-notes-mobile.webp"><img src="public/screenshots/3bot-notes-mobile.webp" width="160" alt="لقطة جوال: واجهة 3bot-notes الداكنة لعرض الملاحظات وإدارتها"></a> |
 | حافظتي | <a href="public/screenshots/hafizati-desktop.webp"><img src="public/screenshots/hafizati-desktop.webp" width="420" alt="لقطة سطح مكتب: واجهة حافظتي تعرض بطاقات نصوص تجريبية محفوظة مع أزرار النسخ"></a> | <a href="public/screenshots/hafizati-mobile.webp"><img src="public/screenshots/hafizati-mobile.webp" width="160" alt="لقطة جوال: واجهة حافظتي تعرض بطاقات نصوص تجريبية محفوظة مع أزرار النسخ"></a> |
 
 ## الميزات
@@ -80,7 +80,7 @@
 ```bash
 git clone https://github.com/lla8ll/3bot.git
 cd 3bot
-npm test        # الاختبارات (36 اختبارًا)
+npm test        # الاختبارات (37 اختبارًا)
 npm run build   # توليد الموقع الثابت في dist/
 python3 -m http.server 8000 --directory dist   # معاينة محلية على http://localhost:8000
 ```

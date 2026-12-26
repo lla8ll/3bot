@@ -9,7 +9,7 @@ PUBLIC = ROOT / "public"
 ICONS = PUBLIC / "icons"
 NAVY = "#07112E"
 LANCZOS = Image.Resampling.LANCZOS
-APPS = ("rafeqi", "3bot-blog", "pocket-notes", "hafizati")
+APPS = ("rafeqi", "3bot-blog", "3bot-notes", "hafizati")
 
 def source(name):
     with Image.open(SOURCE / name) as original:

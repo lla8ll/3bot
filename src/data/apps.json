@@ -116,8 +116,8 @@
       }
     },
     {
-      "accentColor": "#FBDA27",
-      "description": "دفتر ملاحظات بروح ملاحظات الآيفون الكلاسيكية قبل iOS 7، بجلد بني مخيّط وورق أصفر مسطّر، وبياناته على جهازك.",
+      "accentColor": "#CB16FB",
+      "description": "دفتر ملاحظات داكن بهوية 3bot، ببيانات محفوظة على جهازك، مع حفظ تلقائي فوري وبحث فوري وتثبيت الملاحظات واستعادة المحذوفة ومشاركتها ونقل الدفتر بين الأجهزة.",
       "features": [
         "حفظ تلقائي فوري",
         "بحث فوري",
@@ -130,28 +130,28 @@
         "إنقاذ البيانات عند تلف التخزين",
         "ترحيل محافظ للبيانات"
       ],
-      "icon": "/icons/pocket-notes.webp",
-      "nameAr": "Pocket Notes",
-      "nameEn": "Pocket Notes",
-      "privacyUrl": "https://pkt-notes.vercel.app/privacy.html",
-      "releasesUrl": "https://github.com/lla8ll/pocket-notes/releases",
-      "repoUrl": "https://github.com/lla8ll/pocket-notes",
-      "siteUrl": "https://pkt-notes.vercel.app",
-      "slug": "pocket-notes",
-      "tagline": "دفتر ملاحظات بروح كلاسيكية",
+      "icon": "/icons/3bot-notes.webp",
+      "nameAr": "3bot-notes",
+      "nameEn": "3bot-notes",
+      "privacyUrl": "https://3bot-notes.vercel.app/privacy.html",
+      "releasesUrl": "https://github.com/lla8ll/3bot-notes/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot-notes",
+      "siteUrl": "https://3bot-notes.vercel.app",
+      "slug": "3bot-notes",
+      "tagline": "دفتر ملاحظات داكن بهوية 3bot",
       "tags": [
         "PWA",
         "أندرويد",
         "يعمل دون اتصال",
         "مفتوح المصدر"
       ],
-      "updatedAt": "2026-12-25",
-      "version": "v1.1.0",
+      "updatedAt": "2026-12-26",
+      "version": "v1.1.1",
       "android": {
-        "version": "v1.1.0",
-        "publishedAt": "2026-12-25",
-        "apk": "https://github.com/lla8ll/pocket-notes/releases/download/v1.1.0/app-release-signed.apk",
-        "aab": "https://github.com/lla8ll/pocket-notes/releases/download/v1.1.0/app-release-bundle.aab"
+        "version": "v1.1.1",
+        "publishedAt": "2026-12-26",
+        "apk": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.1/app-release-signed.apk",
+        "aab": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.1/app-release-bundle.aab"
       }
     },
     {
