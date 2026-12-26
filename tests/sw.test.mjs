@@ -41,10 +41,10 @@ function setup({network = async () => new Response('network'), put = async () =>
 test('install covers all linked app details and offline fallback; activation removes only old 3bot caches', async () => {
   const a=setup();
   await a.lifecycle('install');
-  for (const path of ['/apps/rafeqi/','/apps/3bot-blog/','/apps/pocket-notes/','/apps/hafizati/','/offline.html','/3bot-ai-cover.jpg','/icons/rafeqi.webp','/icons/brand-logo.webp','/icons/favicon-32.png','/screenshots/rafeqi-desktop.webp','/screenshots/rafeqi-mobile.webp','/screenshots/3bot-blog-desktop.webp','/screenshots/3bot-blog-mobile.webp','/screenshots/pocket-notes-desktop.webp','/screenshots/pocket-notes-mobile.webp','/screenshots/hafizati-desktop.webp','/screenshots/hafizati-mobile.webp']) assert.ok(a.precache.includes(path),path);
+  for (const path of ['/apps/rafeqi/','/apps/3bot-blog/','/apps/3bot-notes/','/apps/hafizati/','/offline.html','/3bot-ai-cover.jpg','/icons/rafeqi.webp','/icons/brand-logo.webp','/icons/favicon-32.png','/screenshots/rafeqi-desktop.webp','/screenshots/rafeqi-mobile.webp','/screenshots/3bot-blog-desktop.webp','/screenshots/3bot-blog-mobile.webp','/screenshots/3bot-notes-desktop.webp','/screenshots/3bot-notes-mobile.webp','/screenshots/hafizati-desktop.webp','/screenshots/hafizati-mobile.webp']) assert.ok(a.precache.includes(path),path);
   await a.lifecycle('activate');
-  assert.deepEqual(a.opened,['3bot-v7']);
-  assert.deepEqual(a.deleted,['3bot-v1','3bot-v2','3bot-v5','3bot-v6']);
+  assert.deepEqual(a.opened,['3bot-v8']);
+  assert.deepEqual(a.deleted,['3bot-v1','3bot-v2','3bot-v5','3bot-v6','3bot-v7']);
 });
 test('network-first caches successful allowlisted resources only; 404 is not cached', async () => {
   const a=setup({network:async request=>new Response('network',{status:request.url.endsWith('/privacy/')?404:200})});

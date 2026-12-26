@@ -24,6 +24,6 @@ test('each app has features, tags, version', () => {
     assert.match(a.android.version, /^v\d+\.\d+\.\d+$/);
   }
 });
-test('no 3bot Note card', () => {
-  assert.ok(!data.apps.some(a => a.slug.includes('note') && a.slug !== 'pocket-notes'));
+test('only 3bot-notes may contain note in its slug', () => {
+  assert.ok(!data.apps.some(a => a.slug.includes('note') && a.slug !== '3bot-notes'));
 });

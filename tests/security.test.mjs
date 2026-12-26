@@ -36,6 +36,13 @@ test('deployment CSP forbids inline scripts/styles and framing; CI token read-on
   assert.match(headers['Content-Security-Policy'],/frame-ancestors 'none'/);
   assert.equal(headers['X-Frame-Options'],'DENY');
   assert.equal(headers['Cross-Origin-Opener-Policy'],'same-origin');
+  assert.deepEqual(config.redirects,[
+    {source:'/apps/pocket-notes',destination:'/apps/3bot-notes/',permanent:true},
+    {source:'/apps/pocket-notes/',destination:'/apps/3bot-notes/',permanent:true},
+    {source:'/icons/pocket-notes.webp',destination:'/icons/3bot-notes.webp',permanent:true},
+    {source:'/screenshots/pocket-notes-desktop.webp',destination:'/screenshots/3bot-notes-desktop.webp',permanent:true},
+    {source:'/screenshots/pocket-notes-mobile.webp',destination:'/screenshots/3bot-notes-mobile.webp',permanent:true}
+  ]);
   const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
   assert.match(ci,/permissions:\s*contents: read/);
   assert.match(ci,/persist-credentials: false/);

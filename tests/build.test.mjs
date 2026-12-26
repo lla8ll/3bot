@@ -8,14 +8,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync('node', ['scripts/build.mjs'], { cwd: root });
 test('home page generated with all apps', () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
-  for (const name of ['رفيقي','مدونة 3bot','Pocket Notes','حافظتي']) assert.ok(html.includes(name), name);
+  for (const name of ['رفيقي','مدونة 3bot','3bot-notes','حافظتي']) assert.ok(html.includes(name), name);
   assert.ok(html.includes('a.8@mail.com'));
   assert.match(html,/<h1><bdi>3bot AI<\/bdi><\/h1>/);
   assert.match(html,/<title>3bot AI —/);
   assert.match(html,/property="og:site_name" content="3bot AI"/);
 });
 test('app, about, privacy, 404 pages generated', () => {
-  for (const p of ['apps/rafeqi/index.html','apps/3bot-blog/index.html','apps/pocket-notes/index.html','apps/hafizati/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
+  for (const p of ['apps/rafeqi/index.html','apps/3bot-blog/index.html','apps/3bot-notes/index.html','apps/hafizati/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
     assert.ok(existsSync(join(root, 'dist', p)), p);
 });
 
@@ -37,6 +37,23 @@ test('static RTL pages show platform versions and only verified downloads', () =
     for (const link of [app.android.apk,app.android.aab].filter(Boolean))
       assert.ok(html.includes('href="' + link + '"'));
     for (const feature of app.features) assert.ok(html.includes(feature));
+  }
+});
+
+test('app page titles and headings do not repeat the name when Arabic and English names match', () => {
+  const {apps} = JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  const home = readFileSync(join(root,'dist/index.html'),'utf8');
+  for (const app of apps) {
+    const html = readFileSync(join(root,'dist/apps',app.slug,'index.html'),'utf8');
+    const expectedTitle = app.nameAr === app.nameEn
+      ? app.nameAr + ' — 3bot AI'
+      : app.nameAr + ' (' + app.nameEn + ') — 3bot AI';
+    assert.ok(html.includes('<title>' + expectedTitle + '</title>'), app.slug + ' title');
+    assert.ok(!html.includes(app.nameAr + ' (' + app.nameAr + ')'), app.slug + ' duplicated title name');
+    if (app.nameAr === app.nameEn) {
+      assert.ok(html.includes('<h1>' + app.nameAr + '</h1>'), app.slug + ' h1');
+      assert.ok(!home.includes('>' + app.nameAr + '</a> <span class="en">' + app.nameEn + '</span>'), app.slug + ' card');
+    }
   }
 });
 
@@ -87,7 +104,7 @@ test('header and hero use approved logo and wide cover; visual metadata points t
   assert.match(home,/href="\/icons\/favicon-32\.png"/);
   assert.match(home,/href="\/icons\/icon-180\.png"/);
   assert.ok(!existsSync(join(root,'dist','assets','brand','originals')));
-  for (const slug of ['rafeqi','3bot-blog','pocket-notes','hafizati']) {
+  for (const slug of ['rafeqi','3bot-blog','3bot-notes','hafizati']) {
     const detail=readFileSync(join(root,'dist/apps',slug,'index.html'),'utf8');
     assert.ok(detail.includes('/icons/'+slug+'-512.png'));
     assert.match(detail,/property="og:image:width" content="512"/);

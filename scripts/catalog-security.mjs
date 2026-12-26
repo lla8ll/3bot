@@ -2,7 +2,7 @@
 const sites = {
   rafeqi: 'https://rafeqi.vercel.app',
   '3bot-blog': 'https://3bot-blog.vercel.app',
-  'pocket-notes': 'https://pkt-notes.vercel.app',
+  '3bot-notes': 'https://3bot-notes.vercel.app',
   hafizati: 'https://hafizati.vercel.app'
 };
 const check = (ok, field) => { if (!ok) throw Error('Invalid catalog field: ' + field); };

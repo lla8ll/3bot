@@ -17,7 +17,7 @@ const originals={
   '3bot.png':'9bf4ff753e89e9c427b08d304ca7d428adc9e0b580130a975768c4776345dd5c',
   'rafeqi.png':'e0171755783d70c5c2273a7618fd8a2f5947ee42624b4d3c92637d187750d344',
   '3bot-blog.png':'cb86ebb0cd1e1b88e5fdd02701aef17717ed9e5efbe1fd2eef55eebc7b9c5cc4',
-  'pocket-notes.png':'ce831f34a8f754798027b438df03cc48e1ba4b33962b27bc44354dcc77e2731c',
+  '3bot-notes.png':'8fe4933a6d8fc4ed10087ee504ce97253102953034387adb59650364aa94b5c2',
   'hafizati.png':'9e69a3231012c9d438ebcae3b4e3e6e9e095ce856bb037072007be4ce11e7b0a',
   'references/3bot-logo.png':'bb6d8610a43ea478f7e1422a43a6fd0ccabf0fc71b3b97f0663bc5b0d241d09a'
 };
@@ -33,7 +33,7 @@ test('approved source originals remain byte-for-byte identical and are not publi
 
 test('catalog icons are uniquely mapped, optimized WebP derivatives exist and metadata PNG sizes match', () => {
   const {apps}=JSON.parse(read('src/data/apps.json'));
-  const accent={rafeqi:'#FCC339','3bot-blog':'#0B98F9','pocket-notes':'#FBDA27',hafizati:'#07F7F9'};
+  const accent={rafeqi:'#FCC339','3bot-blog':'#0B98F9','3bot-notes':'#CB16FB',hafizati:'#07F7F9'};
   assert.deepEqual(apps.map(a=>a.slug).sort(),Object.keys(accent).sort());
   for(const a of apps){
     assert.equal(a.icon,'/icons/'+a.slug+'.webp');
