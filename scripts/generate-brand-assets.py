@@ -9,7 +9,9 @@ PUBLIC = ROOT / "public"
 ICONS = PUBLIC / "icons"
 NAVY = "#07112E"
 LANCZOS = Image.Resampling.LANCZOS
-APPS = ("rafeqi", "3bot-blog", "3bot-notes", "hafizati")
+APPS = ("rafeqi", "3bot-blog", "3bot-notes", "hafizati", "3bot-salary")
+# Approved originals keep their source format; Salary was approved as JPEG.
+EXT = {"3bot-salary": "jpg"}
 
 def source(name):
     with Image.open(SOURCE / name) as original:
@@ -56,14 +58,18 @@ for size in (16, 32):
 square(parent, 64).save(PUBLIC / "favicon.ico", format="ICO", sizes=[(16,16),(32,32),(48,48),(64,64)])
 
 for app in APPS:
-    icon = source(app + ".png")
+    icon = source(app + "." + EXT.get(app, "png"))
     webp(square(icon, 384).convert("RGB"), ICONS / (app + ".webp"))
     for size in (192, 512):
         png(square(icon, size).convert("RGB"), ICONS / f"{app}-{size}.png")
 
 logo = parent
 webp(fit(logo, 384, 384), ICONS / "brand-logo.webp", quality=85)
-og = Image.new("RGBA", (1200,630), NAVY)
-mark = fit(logo, 810, 520)
-og.alpha_composite(mark, ((og.width-mark.width)//2, (og.height-mark.height)//2))
-og.convert("RGB").save(PUBLIC / "og-image.jpg", format="JPEG", quality=88, optimize=True, progressive=True)
+# Open Graph uses the approved five-app cover, centre-cropped to 1200x630.
+with Image.open(PUBLIC / "3bot-ai-cover.jpg") as cover:
+    cover = cover.convert("RGB")
+    target = 1200 / 630
+    height = round(cover.width / target)
+    top = (cover.height - height) // 2
+    og = cover.crop((0, top, cover.width, top + height)).resize((1200, 630), LANCZOS)
+og.save(PUBLIC / "og-image.jpg", format="JPEG", quality=88, optimize=True, progressive=True)

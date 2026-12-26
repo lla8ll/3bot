@@ -64,7 +64,7 @@ ${jsonLd ? `<script type="application/ld+json">${jsonLdText(jsonLd)}</script>` :
 }
 function versions(a) {
   return `<div><span class="badge">الويب <bdi>${esc(a.version ?? 'غير معلن')}</bdi></span>
-    <span class="badge">أندرويد <bdi>${esc(a.android.version)}</bdi></span></div>`;
+    ${a.android ? `<span class="badge">أندرويد <bdi>${esc(a.android.version)}</bdi></span>` : '<span class="badge">تطبيق ويب PWA</span>'}</div>`;
 }
 
 function appLabel(a, label) {
@@ -74,6 +74,7 @@ function appLabel(a, label) {
 const enNameSpan = a => a.nameAr === a.nameEn ? '' : ` <span class="en">${esc(a.nameEn)}</span>`;
 const appPageTitle = a => a.nameAr === a.nameEn ? `${a.nameAr} — 3bot AI` : `${a.nameAr} (${a.nameEn}) — 3bot AI`;
 function download(a) {
+  if (!a.android) return '';
   return a.android.apk
     ? `<a class="btn" href="${esc(a.android.apk)}" ${appLabel(a, "تنزيل APK")} ${ext}>تنزيل APK</a>`
     : `<a class="btn" href="${esc(a.releasesUrl)}" ${appLabel(a, "إصدارات GitHub")} ${ext}>إصدارات GitHub</a>`;
@@ -83,7 +84,8 @@ const screenshotAlt = {
   rafeqi: 'الصفحة الرئيسية في رفيقي تعرض أقسام يومي ومالي وديني وصحتي وأهدافي ببيانات تجريبية',
   '3bot-blog': 'الصفحة الرئيسية في مدونة 3bot تعرض ترحيب المدونة وبطاقات المنشورات النصية والصور والفيديوهات واستطلاعات الرأي',
   '3bot-notes': 'واجهة 3bot-notes الداكنة لعرض الملاحظات وإدارتها',
-  hafizati: 'واجهة حافظتي تعرض بطاقات نصوص تجريبية محفوظة مع أزرار النسخ'
+  hafizati: 'واجهة حافظتي تعرض بطاقات نصوص تجريبية محفوظة مع أزرار النسخ',
+  '3bot-salary': 'واجهة حاسبة الراتب والالتزامات تعرض المبلغ المتبقي ونصيب اليوم وإعدادات الراتب ببيانات تجريبية'
 };
 function screenshots(a) {
   const alt = screenshotAlt[a.slug];
@@ -135,7 +137,7 @@ const homeBody = `
   <h2>لماذا 3bot AI؟</h2>
   <div class="grid values">
     <article class="card"><h3>عربي أولًا</h3><p>واجهات عربية كاملة باتجاه RTL، مصممة للعربية لا مترجمة إليها.</p></article>
-    <article class="card"><h3>خصوصية واضحة</h3><p>رفيقي و3bot-notes وحافظتي تحفظ بياناتها محليًا أساسًا، مع مزامنة اختيارية في رفيقي. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p></article>
+    <article class="card"><h3>خصوصية واضحة</h3><p>رفيقي و3bot-notes وحافظتي وحاسبة الراتب والالتزامات تحفظ بياناتها محليًا أساسًا، مع مزامنة اختيارية في رفيقي. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p></article>
     <article class="card"><h3>مفتوح المصدر</h3><p>كل تطبيقات 3bot مفتوحة المصدر بترخيص MIT، والكود على GitHub.</p></article>
   </div>
 </section>
@@ -150,7 +152,7 @@ const homeBody = `
 </section>`;
 writeFileSync(join(dist, 'index.html'), layout({
   title: '3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك',
-  description: '3bot AI، الموقع الأم لتطبيقات 3bot: رفيقي ومدونة 3bot و3bot-notes وحافظتي — تطبيقات عربية مفتوحة المصدر، تختلف طريقة حفظ البيانات باختلاف التطبيق.',
+  description: '3bot AI، الموقع الأم لتطبيقات 3bot: رفيقي ومدونة 3bot و3bot-notes وحافظتي و3bot Salary — تطبيقات عربية مفتوحة المصدر، تختلف طريقة حفظ البيانات باختلاف التطبيق.',
   path: '/', body: homeBody,
   jsonLd: { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, logo: site.url + '/icons/icon-512.png', founder: { '@type': 'Person', name: 'عبدالله عياش' }, sameAs: [site.github, site.instagram] }
 }));
@@ -164,7 +166,7 @@ apps.forEach((a, i) => {
   <p class="lead">${esc(a.tagline)}</p>
   ${versions(a)}
   <p class="note">آخر تحديث للمستودع <bdi>${esc(a.updatedAt)}</bdi>
-    ${a.android.publishedAt ? ` · نشر ملفات أندرويد <bdi>${esc(a.android.publishedAt)}</bdi>` : ''}</p>
+    ${a.android?.publishedAt ? ` · نشر ملفات أندرويد <bdi>${esc(a.android.publishedAt)}</bdi>` : ''}</p>
   <p>${esc(a.description)}</p>
   ${screenshots(a)}
   <h2>الميزات الرئيسية</h2>
@@ -174,11 +176,11 @@ apps.forEach((a, i) => {
     <a class="btn primary" href="${esc(a.siteUrl)}" ${appLabel(a, "افتح التطبيق")} ${ext}>افتح التطبيق</a>
     <a class="btn" href="${esc(a.repoUrl)}" ${appLabel(a, "المستودع على GitHub")} ${ext}>المستودع على GitHub</a>
     ${download(a)}
-    ${a.android.aab ? `<a class="btn" href="${esc(a.android.aab)}" ${appLabel(a, "حزمة AAB للمتجر")} ${ext}>حزمة AAB للمتجر</a>` : ''}
-    ${a.android.apk ? `<a class="btn" href="${esc(a.releasesUrl)}" ${appLabel(a, "إصدارات GitHub")} ${ext}>إصدارات GitHub</a>` : ''}
+    ${a.android?.aab ? `<a class="btn" href="${esc(a.android.aab)}" ${appLabel(a, "حزمة AAB للمتجر")} ${ext}>حزمة AAB للمتجر</a>` : ''}
+    ${a.android?.apk ? `<a class="btn" href="${esc(a.releasesUrl)}" ${appLabel(a, "إصدارات GitHub")} ${ext}>إصدارات GitHub</a>` : ''}
     ${a.privacyUrl ? `<a class="btn" href="${esc(a.privacyUrl)}" ${appLabel(a, "تفاصيل خصوصية التطبيق")} ${ext}>تفاصيل خصوصية التطبيق</a>` : ''}
   </div>
-  <p class="note">${a.android.apk ? 'ملف APK للتثبيت المباشر من GitHub. راجع مصدر الملف قبل التثبيت.' : 'لا يوجد ملف APK مطابق في أحدث إصدار مستقر.'}</p>
+  <p class="note">${!a.android ? 'تطبيق ويب PWA قابل للتثبيت من المتصفح؛ لا يوجد إصدار أندرويد منشور بعد.' : a.android.apk ? 'ملف APK للتثبيت المباشر من GitHub. راجع مصدر الملف قبل التثبيت.' : 'لا يوجد ملف APK مطابق في أحدث إصدار مستقر.'}</p>
   <nav class="pager" aria-label="التنقل بين التطبيقات">
     <a href="/apps/${prev.slug}/">→ السابق: ${esc(prev.nameAr)}</a>
     <a href="/#apps">كل التطبيقات</a>
@@ -189,7 +191,7 @@ apps.forEach((a, i) => {
   writeFileSync(join(dist, 'apps', a.slug, 'index.html'), layout({
     title: appPageTitle(a),
     description: a.description, path: `/apps/${a.slug}/`, body, ogImage: `/icons/${a.slug}-512.png`, ogWidth: 512, ogHeight: 512,
-    jsonLd: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.nameEn, ...(a.nameAr === a.nameEn ? {} : { alternateName: a.nameAr }), applicationCategory: 'WebApplication', operatingSystem: 'Web, Android', url: a.siteUrl, description: a.description, author: { '@type': 'Person', name: 'عبدالله عياش' } }
+    jsonLd: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.nameEn, ...(a.nameAr === a.nameEn ? {} : { alternateName: a.nameAr }), applicationCategory: 'WebApplication', operatingSystem: a.android ? 'Web, Android' : 'Web', url: a.siteUrl, description: a.description, author: { '@type': 'Person', name: 'عبدالله عياش' } }
   }));
 });
 mkdirSync(join(dist, 'about'), { recursive: true });
@@ -197,7 +199,7 @@ writeFileSync(join(dist, 'about/index.html'), layout({
   title: 'عن 3bot AI', description: 'قصة موقع 3bot AI وتطبيقاته وقالب أيقوناتها: تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية.',
   path: '/about/', body: `<section class="section prose">
   <h1>عن 3bot AI</h1>
-  <p>3bot AI الموقع الأم لعلامة 3bot؛ وهي علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، 3bot-notes، وحافظتي. تختلف طريقة حفظ البيانات حسب التطبيق: رفيقي و3bot-notes وحافظتي محلية أولًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p>
+  <p>3bot AI الموقع الأم لعلامة 3bot؛ وهي علامة عبدالله عياش التي تنحدر منها تطبيقاته العربية الصغيرة: رفيقي، مدونة 3bot، 3bot-notes، حافظتي، و3bot Salary. تختلف طريقة حفظ البيانات حسب التطبيق: رفيقي و3bot-notes وحافظتي و3bot Salary محلية أولًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p>
   <p>هوية 3bot: الرقم «3» مرسوم كشبكة عقد وخطوط نيونية بتدرج سماوي إلى ماجنتا، مع «bot AI» بأبيض عريض على كحلي داكن. وأيقونات التطبيقات تتبع قالبًا واحدًا: إطار نيوني متدرج، مجسّم يعبّر عن وظيفة التطبيق، شعار 3bot مدمج، وشارة باسم التطبيق — مع احتفاظ كل تطبيق بلونه الخاص.</p>
   <p>كل المشاريع مفتوحة المصدر بترخيص MIT على <a href="${esc(site.github)}" ${ext}>GitHub</a>، وللتواصل: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
   <div class="grid">${apps.map(card).join('')}</div>
@@ -209,7 +211,7 @@ writeFileSync(join(dist, 'privacy/index.html'), layout({
   <h1>سياسة الخصوصية</h1>
   <p>موقع 3bot AI الأم موقع تعريفي ثابت: لا يطلب حسابًا أو بيانات شخصية، ولا يستخدم ملفات تتبع أو إعلانات أو أدوات تحليلات في كوده. يخزن متصفحك محليًا تفضيل الوضع الفاتح/الداكن ونسخة الصفحات للعمل دون اتصال. قد تعالج الاستضافة معلومات الطلب التقنية لتقديم الموقع.</p>
   <h2>خصوصية كل تطبيق</h2>
-  <p>رفيقي و3bot-notes وحافظتي تحفظ بياناتها محليًا أساسًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم؛ راجع سياسة كل تطبيق لحدود حفظ البيانات ومشاركتها.</p>
+  <p>رفيقي و3bot-notes وحافظتي و3bot Salary تحفظ بياناتها محليًا أساسًا، والمزامنة في رفيقي اختيارية. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم؛ راجع سياسة كل تطبيق لحدود حفظ البيانات ومشاركتها.</p>
   <ul class="features">${apps.map(a => `<li>${esc(a.nameAr)}: ${a.privacyUrl ? `<a href="${esc(a.privacyUrl)}" ${appLabel(a, "تفاصيل خصوصيته")} ${ext}>تفاصيل خصوصيته</a>` : 'يعمل محليًا على جهازك دون حساب أو خادم.'}</li>`).join('')}</ul>
   <p>للأسئلة: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
 </section>` }));

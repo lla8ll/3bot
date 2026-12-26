@@ -15,7 +15,8 @@ const rules = {
     ['نومي ومزاجي', 'نومي ومزاجي (داخل صحتي)', 'quoted']],
   '3bot-blog': ['المميزات', 'وسائط متعددة', 'محرّر صور مدمج', 'ردود متفرعة', 'إشارات مرجعية بمجلدات', 'بحث موحد', 'رسائل خاصة', 'مجتمعات', 'حساب محمي', 'التحكم في من يرد', 'هاشتاقات ومنشنات', 'إعجاب', 'إعادة نشر', 'اقتباس', 'إشعارات', 'متابعة', 'كتم وحظر وبلاغ حساب'],
   '3bot-notes': ['الميزات', 'حفظ تلقائي فوري', 'بحث فوري', ['تثبيت', 'تثبيت الملاحظات'], ['Recently Deleted', 'استعادة الملاحظات المحذوفة'], ['Web Share API', 'مشاركة الملاحظات'], 'نقل الدفتر بين الأجهزة', ['تعارض التبويبات', 'معالجة تعارض التبويبات'], 'معاينة قبل الدمج', ['تلف التخزين', 'إنقاذ البيانات عند تلف التخزين'], ['ترحيل محافظ', 'ترحيل محافظ للبيانات']],
-  hafizati: ['المميزات', 'إضافة سريعة', 'حفظ عبر المشاركة', 'تصنيف بصري', 'نسخ بضغطة واحدة', 'بحث فوري عربي', 'تثبيت النصوص المهمة', 'وضع داكن وفاتح', ['دون حساب ودون خادم', 'دون حساب أو قاعدة بيانات خارجية'], 'يعمل دون اتصال', 'نسخة احتياطية كاملة بصيغة JSON', 'استيراد ذكي', 'تعديل وحذف آمن', 'عرض كامل', 'حماية من تعارض النوافذ', 'تصدير نص منفرد', 'توافق مع اختصارات آيفون']
+  hafizati: ['المميزات', 'إضافة سريعة', 'حفظ عبر المشاركة', 'تصنيف بصري', 'نسخ بضغطة واحدة', 'بحث فوري عربي', 'تثبيت النصوص المهمة', 'وضع داكن وفاتح', ['دون حساب ودون خادم', 'دون حساب أو قاعدة بيانات خارجية'], 'يعمل دون اتصال', 'نسخة احتياطية كاملة بصيغة JSON', 'استيراد ذكي', 'تعديل وحذف آمن', 'عرض كامل', 'حماية من تعارض النوافذ', 'تصدير نص منفرد', 'توافق مع اختصارات آيفون'],
+  '3bot-salary': ['الميزات', 'إعدادات الراتب', 'الالتزامات الشهرية', 'الديون والأقساط', 'المصاريف اليومية', 'الحساب التلقائي الفوري', 'بدء شهر جديد']
 };
 
 function check(ok, message) {
@@ -95,14 +96,17 @@ export async function refresh(app, get = github) {
   const [head] = await get(slug, 'commits?per_page=1');
   check(/^[a-f0-9]{40}$/.test(head.sha), 'Invalid commit');
   const file = name => get(slug,'contents/' + name + '?ref=' + head.sha);
+  // Web-only apps (android: null) have no TWA manifest or Android release to read.
   const [pkg, readme, twa, release] = await Promise.all([
-    file('package.json'), file('README.md'), file('twa-manifest.json'), get(slug,'releases/latest')
+    file('package.json'), file('README.md'),
+    app.android === null ? null : file('twa-manifest.json'),
+    app.android === null ? null : get(slug,'releases/latest')
   ]);
   const features = documented(slug, readme);
   const next = { ...app, features, releasesUrl: app.repoUrl + '/releases',
     updatedAt: day(head.commit.committer.date),
     version: pkg === null && slug === 'hafizati' ? null : version(JSON.parse(pkg).version),
-    android: androidData(app, JSON.parse(twa), release) };
+    android: app.android === null ? null : androidData(app, JSON.parse(twa), release) };
   if (slug === 'rafeqi') {
     const sections = ['حساباتي','عاداتي','مناسباتي','مهامي','صحتي','مشاهداتي'].filter(x => features.includes(x));
     next.description = 'منظّم حياة يومي عربي يعمل دون اتصال، بمزامنة اختيارية ونسخ احتياطية مشفّرة.'

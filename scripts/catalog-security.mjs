@@ -3,7 +3,8 @@ const sites = {
   rafeqi: 'https://rafeqi.vercel.app',
   '3bot-blog': 'https://3bot-blog.vercel.app',
   '3bot-notes': 'https://3bot-notes.vercel.app',
-  hafizati: 'https://hafizati.vercel.app'
+  hafizati: 'https://hafizati.vercel.app',
+  '3bot-salary': 'https://3bot-salary.vercel.app'
 };
 const check = (ok, field) => { if (!ok) throw Error('Invalid catalog field: ' + field); };
 const text = value => typeof value === 'string' && value.length > 0;
@@ -29,13 +30,15 @@ export function validateCatalog(data) {
     check(typeof app.accentColor === 'string' && /^#[\da-fA-F]{6}$/.test(app.accentColor), 'accentColor');
     check([app.nameAr, app.nameEn, app.description, app.tagline].every(text) && texts(app.features) && texts(app.tags), 'app text');
     check(app.version === null || version(app.version), 'web version');
-    check(version(app.android?.version), 'android version');
+    // android: null means a web-only PWA with no published Android release yet.
+    check(app.android === null || version(app.android?.version), 'android version');
     if (app.privacyUrl) {
       const privacy = app.privacyUrl;
       check(privacy === sites[app.slug] + '/privacy.html' ||
-        privacy === repo + '/blob/main/README.md#الخصوصية-وحفظ-البيانات', 'privacyUrl');
+        privacy === repo + '/blob/main/README.md#الخصوصية-وحفظ-البيانات' ||
+        privacy === repo + '/blob/main/README.md#الخصوصية-والبيانات-المحلية', 'privacyUrl');
     }
-    for (const kind of ['apk','aab']) {
+    for (const kind of app.android === null ? [] : ['apk','aab']) {
       const url = app.android[kind];
       if (url === null) continue;
       const prefixes = [app.android.version, app.android.version.slice(1)].map(tag => repo + '/releases/download/' + tag + '/');
