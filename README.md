@@ -80,7 +80,7 @@
 ```bash
 git clone https://github.com/lla8ll/3bot.git
 cd 3bot
-npm test        # الاختبارات (37 اختبارًا)
+npm test        # الاختبارات (38 اختبارًا)
 npm run build   # توليد الموقع الثابت في dist/
 python3 -m http.server 8000 --directory dist   # معاينة محلية على http://localhost:8000
 ```

@@ -40,6 +40,23 @@ test('static RTL pages show platform versions and only verified downloads', () =
   }
 });
 
+test('app page titles and headings do not repeat the name when Arabic and English names match', () => {
+  const {apps} = JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  const home = readFileSync(join(root,'dist/index.html'),'utf8');
+  for (const app of apps) {
+    const html = readFileSync(join(root,'dist/apps',app.slug,'index.html'),'utf8');
+    const expectedTitle = app.nameAr === app.nameEn
+      ? app.nameAr + ' — 3bot AI'
+      : app.nameAr + ' (' + app.nameEn + ') — 3bot AI';
+    assert.ok(html.includes('<title>' + expectedTitle + '</title>'), app.slug + ' title');
+    assert.ok(!html.includes(app.nameAr + ' (' + app.nameAr + ')'), app.slug + ' duplicated title name');
+    if (app.nameAr === app.nameEn) {
+      assert.ok(html.includes('<h1>' + app.nameAr + '</h1>'), app.slug + ' h1');
+      assert.ok(!home.includes('>' + app.nameAr + '</a> <span class="en">' + app.nameEn + '</span>'), app.slug + ' card');
+    }
+  }
+});
+
 test('family privacy copy distinguishes the server-based blog from local applications', () => {
   const home = readFileSync(join(root,'dist/index.html'),'utf8');
   const about = readFileSync(join(root,'dist/about/index.html'),'utf8');

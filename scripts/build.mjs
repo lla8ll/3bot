@@ -70,6 +70,9 @@ function versions(a) {
 function appLabel(a, label) {
   return 'aria-label="' + esc(label + ' — ' + a.nameAr) + '"';
 }
+// لا نكرر الاسم الإنجليزي بجانب العربي إن تطابقا (مثل 3bot-notes)
+const enNameSpan = a => a.nameAr === a.nameEn ? '' : ` <span class="en">${esc(a.nameEn)}</span>`;
+const appPageTitle = a => a.nameAr === a.nameEn ? `${a.nameAr} — 3bot AI` : `${a.nameAr} (${a.nameEn}) — 3bot AI`;
 function download(a) {
   return a.android.apk
     ? `<a class="btn" href="${esc(a.android.apk)}" ${appLabel(a, "تنزيل APK")} ${ext}>تنزيل APK</a>`
@@ -101,7 +104,7 @@ function screenshots(a) {
 function card(a) {
   return `<article class="card accent-${a.slug}">
   <img class="app-icon" src="${esc(a.icon)}" alt="أيقونة ${esc(a.nameAr)}" width="96" height="96" loading="lazy">
-  <h3><a href="/apps/${a.slug}/">${esc(a.nameAr)}</a> <span class="en">${esc(a.nameEn)}</span></h3>
+  <h3><a href="/apps/${a.slug}/">${esc(a.nameAr)}</a>${enNameSpan(a)}</h3>
   ${versions(a)}
   <p>${esc(a.description)}</p>
   <ul class="tags">${a.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -157,7 +160,7 @@ apps.forEach((a, i) => {
   const body = `
 <section class="section app-page accent-${a.slug}">
   <img class="app-icon large" src="${esc(a.icon)}" alt="أيقونة ${esc(a.nameAr)}" width="160" height="160">
-  <h1>${esc(a.nameAr)} <span class="en">${esc(a.nameEn)}</span></h1>
+  <h1>${esc(a.nameAr)}${enNameSpan(a)}</h1>
   <p class="lead">${esc(a.tagline)}</p>
   ${versions(a)}
   <p class="note">آخر تحديث للمستودع <bdi>${esc(a.updatedAt)}</bdi>
@@ -184,9 +187,9 @@ apps.forEach((a, i) => {
 </section>`;
   mkdirSync(join(dist, 'apps', a.slug), { recursive: true });
   writeFileSync(join(dist, 'apps', a.slug, 'index.html'), layout({
-    title: `${a.nameAr} (${a.nameEn}) — 3bot AI`,
+    title: appPageTitle(a),
     description: a.description, path: `/apps/${a.slug}/`, body, ogImage: `/icons/${a.slug}-512.png`, ogWidth: 512, ogHeight: 512,
-    jsonLd: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.nameEn, alternateName: a.nameAr, applicationCategory: 'WebApplication', operatingSystem: 'Web, Android', url: a.siteUrl, description: a.description, author: { '@type': 'Person', name: 'عبدالله عياش' } }
+    jsonLd: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.nameEn, ...(a.nameAr === a.nameEn ? {} : { alternateName: a.nameAr }), applicationCategory: 'WebApplication', operatingSystem: 'Web, Android', url: a.siteUrl, description: a.description, author: { '@type': 'Person', name: 'عبدالله عياش' } }
   }));
 });
 mkdirSync(join(dist, 'about'), { recursive: true });
