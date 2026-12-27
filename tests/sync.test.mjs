@@ -162,3 +162,19 @@ test('3bot-salary feature rules and web-only refresh skip Android sources', asyn
   assert.equal(refreshed.android,null);
   assert.equal(refreshed.updatedAt,'2026-12-26');
 });
+
+test('Salary refresh recognizes a published TWA on its canonical domain and keeps reviewed backup feature', async () => {
+  const app = {slug:'3bot-salary',repoUrl:'https://github.com/lla8ll/3bot-salary',siteUrl:'https://salary.3bot.dev',android:{version:'v1.1.0'}};
+  const sha='c'.repeat(40), repo=app.repoUrl;
+  const fixture={
+    'commits?per_page=1':[{sha,commit:{committer:{date:'2026-12-27T00:00:00Z'}}}],
+    ['contents/package.json?ref='+sha]:'{"version":"1.1.0"}',
+    ['contents/README.md?ref='+sha]:'## الميزات\n**إعدادات الراتب** **الالتزامات الشهرية** **الديون والأقساط** **المصاريف اليومية** **الحساب التلقائي الفوري** **بدء شهر جديد** **النسخ الاحتياطي ونقل البيانات**',
+    ['contents/twa-manifest.json?ref='+sha]:JSON.stringify({host:'salary.3bot.dev',appVersion:'1.1.0'}),
+    'releases/latest':{tag_name:'v1.1.0',draft:false,prerelease:false,published_at:'2026-12-27T18:25:00Z',assets:['3bot-Salary-v1.1.0.apk','3bot-Salary-v1.1.0.aab'].map(name=>({name,state:'uploaded',size:100,browser_download_url:repo+'/releases/download/v1.1.0/'+name}))}
+  };
+  const next=await refresh(app,(_,path)=>fixture[path]);
+  assert.equal(next.android.apk,repo+'/releases/download/v1.1.0/3bot-Salary-v1.1.0.apk');
+  assert.equal(next.android.aab,repo+'/releases/download/v1.1.0/3bot-Salary-v1.1.0.aab');
+  assert.ok(next.features.includes('النسخ الاحتياطي ونقل البيانات'));
+});
