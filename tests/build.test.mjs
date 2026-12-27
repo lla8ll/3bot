@@ -135,3 +135,13 @@ test('app pages show current desktop and mobile screenshots with Arabic alt text
   assert.match(css,/\.screenshots\{display:grid;grid-template-columns:2fr 1fr/);
   assert.match(css,/@media\(max-width:640px\)\{\.screenshots\{grid-template-columns:1fr\}\}/);
 });
+
+test('Android downloads page is present with public CSS, corrected drive link and no unverified Salary APK', () => {
+  const html=readFileSync('dist/android/index.html','utf8');
+  assert.match(html,/href="\/android\/downloads\.css"/);
+  assert.doesNotMatch(html,/<style|style=/);
+  assert.match(html,/1gjyZiTNxnqGIW-pQGJSHtLMvhuZkzjz9/);
+  assert.match(html,/salary\.3bot\.dev/);
+  assert.match(readFileSync('dist/index.html','utf8'),/href="\/android\/"/);
+  assert.match(readFileSync('dist/sitemap.xml','utf8'),/https:\/\/3bot\.dev\/android\//);
+});
