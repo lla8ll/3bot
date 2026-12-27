@@ -1,10 +1,10 @@
 // Build-time trust boundary: only the reviewed family can produce pages or links.
 const sites = {
-  rafeqi: 'https://rafeqi.vercel.app',
-  '3bot-blog': 'https://3bot-blog.vercel.app',
-  '3bot-notes': 'https://3bot-notes.vercel.app',
-  hafizati: 'https://hafizati.vercel.app',
-  '3bot-salary': 'https://3bot-salary.vercel.app'
+  rafeqi: 'https://rafeqi.3bot.dev',
+  '3bot-blog': 'https://blog.3bot.dev',
+  '3bot-notes': 'https://notes.3bot.dev',
+  hafizati: 'https://hafizati.3bot.dev',
+  '3bot-salary': 'https://salary.3bot.dev'
 };
 const check = (ok, field) => { if (!ok) throw Error('Invalid catalog field: ' + field); };
 const text = value => typeof value === 'string' && value.length > 0;
@@ -15,7 +15,7 @@ export function jsonLdText(value) {
 }
 export function validateCatalog(data) {
   const {site, apps} = data;
-  check(site?.url === 'https://3bot-ai.vercel.app' &&
+  check(site?.url === 'https://3bot.dev' &&
     site.github === 'https://github.com/lla8ll' &&
     site.instagram === 'https://www.instagram.com/lla8ll' &&
     typeof site.email === 'string' && /^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(site.email), 'site');

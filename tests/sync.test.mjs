@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { androidData, documented, refresh, sync } from '../scripts/sync.mjs';
 
-const app = {slug:'rafeqi',repoUrl:'https://github.com/lla8ll/rafeqi',siteUrl:'https://rafeqi.vercel.app',icon:'/icons/example.webp'};
+const app = {slug:'rafeqi',repoUrl:'https://github.com/lla8ll/rafeqi',siteUrl:'https://rafeqi.3bot.dev',icon:'/icons/example.webp'};
 const manifest = {host:'rafeqi.vercel.app',appVersionName:'1.2.3'};
 const release = {tag_name:'v1.2.3',draft:false,prerelease:false,published_at:'2026-09-05T10:01:00Z',
   assets:['release.apk','bundle.aab'].map(name => ({name,state:'uploaded',size:3,
@@ -148,7 +148,7 @@ test('3bot-salary feature rules and web-only refresh skip Android sources', asyn
     ['إعدادات الراتب','الالتزامات الشهرية','الديون والأقساط','المصاريف اليومية','الحساب التلقائي الفوري','بدء شهر جديد']);
   const sha = 'b'.repeat(40);
   const salaryApp = {slug:'3bot-salary',repoUrl:'https://github.com/lla8ll/3bot-salary',
-    siteUrl:'https://3bot-salary.vercel.app',icon:'/icons/3bot-salary.webp',android:null};
+    siteUrl:'https://salary.3bot.dev',icon:'/icons/3bot-salary.webp',android:null};
   const fixture = {
     'commits?per_page=1':[{sha,commit:{committer:{date:'2026-12-26T00:00:00Z'}}}],
     ['contents/package.json?ref='+sha]:'{"version":"1.0.0"}',

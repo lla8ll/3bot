@@ -1,20 +1,20 @@
-[![غلاف 3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك، مفتوح المصدر برخصة MIT](https://raw.githubusercontent.com/lla8ll/3bot/main/docs/3bot-ai-cover.jpg)](https://3bot-ai.vercel.app)
+[![غلاف 3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك، مفتوح المصدر برخصة MIT](https://raw.githubusercontent.com/lla8ll/3bot/main/docs/3bot-ai-cover.jpg)](https://3bot.dev)
 
 # 3bot AI — الموقع الأم
 
 **3bot AI**، الموقع التعريفي لتطبيقات **3bot**: صفحة واحدة تجمع تطبيقات عبدالله عياش العربية بروابطها وأيقوناتها ومستودعات GitHub وإصدارات أندرويد. تختلف طريقة حفظ البيانات حسب التطبيق؛ المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم، وتطبيقات رفيقي و3bot-notes وحافظتي و3bot Salary محلية أولًا (مزامنة رفيقي اختيارية).
 
-**الموقع الحي:** https://3bot-ai.vercel.app
+**الموقع الحي:** https://3bot.dev
 
 ## التطبيقات
 
 | الأيقونة | التطبيق | الوصف | الموقع | المستودع |
 |:---:|---|---|---|---|
-| <img src="public/icons/rafeqi-192.png" width="48" height="48" alt="أيقونة رفيقي"> | رفيقي Rafeqi | منظّم حياة يومي عربي يعمل دون اتصال | https://rafeqi.vercel.app | https://github.com/lla8ll/rafeqi |
-| <img src="public/icons/3bot-blog-192.png" width="48" height="48" alt="أيقونة مدونة 3bot"> | مدونة 3bot | مدونة اجتماعية عربية | https://3bot-blog.vercel.app | https://github.com/lla8ll/3bot-blog |
-| <img src="public/icons/3bot-notes-192.png" width="48" height="48" alt="أيقونة 3bot-notes"> | 3bot-notes | دفتر ملاحظات داكن بهوية 3bot | https://3bot-notes.vercel.app | https://github.com/lla8ll/3bot-notes |
-| <img src="public/icons/hafizati-192.png" width="48" height="48" alt="أيقونة حافظتي"> | حافظتي hafizati | حفظ النصوص ونسخها محليًا | https://hafizati.vercel.app | https://github.com/lla8ll/hafizati |
-| <img src="public/icons/3bot-salary-192.png" width="48" height="48" alt="أيقونة 3bot Salary"> | حاسبة الراتب والالتزامات 3bot Salary | حاسبة الراتب والالتزامات والديون والمصاريف اليومية ببيانات محلية (ويب PWA) | https://3bot-salary.vercel.app | https://github.com/lla8ll/3bot-salary |
+| <img src="public/icons/rafeqi-192.png" width="48" height="48" alt="أيقونة رفيقي"> | رفيقي Rafeqi | منظّم حياة يومي عربي يعمل دون اتصال | https://rafeqi.3bot.dev | https://github.com/lla8ll/rafeqi |
+| <img src="public/icons/3bot-blog-192.png" width="48" height="48" alt="أيقونة مدونة 3bot"> | مدونة 3bot | مدونة اجتماعية عربية | https://blog.3bot.dev | https://github.com/lla8ll/3bot-blog |
+| <img src="public/icons/3bot-notes-192.png" width="48" height="48" alt="أيقونة 3bot-notes"> | 3bot-notes | دفتر ملاحظات داكن بهوية 3bot | https://notes.3bot.dev | https://github.com/lla8ll/3bot-notes |
+| <img src="public/icons/hafizati-192.png" width="48" height="48" alt="أيقونة حافظتي"> | حافظتي hafizati | حفظ النصوص ونسخها محليًا | https://hafizati.3bot.dev | https://github.com/lla8ll/hafizati |
+| <img src="public/icons/3bot-salary-192.png" width="48" height="48" alt="أيقونة 3bot Salary"> | حاسبة الراتب والالتزامات 3bot Salary | حاسبة الراتب والالتزامات والديون والمصاريف اليومية ببيانات محلية (ويب PWA) | https://salary.3bot.dev | https://github.com/lla8ll/3bot-salary |
 
 ## لقطات الشاشة بعد إضافة 3bot Salary (26 ديسمبر 2026)
 

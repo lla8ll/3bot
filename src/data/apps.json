@@ -49,10 +49,10 @@
       "icon": "/icons/rafeqi.webp",
       "nameAr": "رفيقي",
       "nameEn": "Rafeqi",
-      "privacyUrl": "https://rafeqi.vercel.app/privacy.html",
+      "privacyUrl": "https://rafeqi.3bot.dev/privacy.html",
       "releasesUrl": "https://github.com/lla8ll/rafeqi/releases",
       "repoUrl": "https://github.com/lla8ll/rafeqi",
-      "siteUrl": "https://rafeqi.vercel.app",
+      "siteUrl": "https://rafeqi.3bot.dev",
       "slug": "rafeqi",
       "tagline": "منظّم حياة يومي عربي",
       "tags": [
@@ -94,10 +94,10 @@
       "icon": "/icons/3bot-blog.webp",
       "nameAr": "مدونة 3bot",
       "nameEn": "3bot Blog",
-      "privacyUrl": "https://3bot-blog.vercel.app/privacy.html",
+      "privacyUrl": "https://blog.3bot.dev/privacy.html",
       "releasesUrl": "https://github.com/lla8ll/3bot-blog/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-blog",
-      "siteUrl": "https://3bot-blog.vercel.app",
+      "siteUrl": "https://blog.3bot.dev",
       "slug": "3bot-blog",
       "tagline": "مدونة اجتماعية عربية",
       "tags": [
@@ -133,10 +133,10 @@
       "icon": "/icons/3bot-notes.webp",
       "nameAr": "3bot-notes",
       "nameEn": "3bot-notes",
-      "privacyUrl": "https://3bot-notes.vercel.app/privacy.html",
+      "privacyUrl": "https://notes.3bot.dev/privacy.html",
       "releasesUrl": "https://github.com/lla8ll/3bot-notes/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-notes",
-      "siteUrl": "https://3bot-notes.vercel.app",
+      "siteUrl": "https://notes.3bot.dev",
       "slug": "3bot-notes",
       "tagline": "دفتر ملاحظات داكن بهوية 3bot",
       "tags": [
@@ -181,7 +181,7 @@
       "privacyUrl": "https://github.com/lla8ll/hafizati/blob/main/README.md#الخصوصية-وحفظ-البيانات",
       "releasesUrl": "https://github.com/lla8ll/hafizati/releases",
       "repoUrl": "https://github.com/lla8ll/hafizati",
-      "siteUrl": "https://hafizati.vercel.app",
+      "siteUrl": "https://hafizati.3bot.dev",
       "slug": "hafizati",
       "tagline": "حافظة نصوصك المحلية",
       "tags": [
@@ -216,7 +216,7 @@
       "privacyUrl": "https://github.com/lla8ll/3bot-salary/blob/main/README.md#الخصوصية-والبيانات-المحلية",
       "releasesUrl": "https://github.com/lla8ll/3bot-salary/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-salary",
-      "siteUrl": "https://3bot-salary.vercel.app",
+      "siteUrl": "https://salary.3bot.dev",
       "slug": "3bot-salary",
       "tagline": "راتبك والتزاماتك ونصيب كل يوم من المتبقي",
       "tags": [
@@ -236,6 +236,6 @@
     "instagram": "https://www.instagram.com/lla8ll",
     "name": "3bot AI",
     "repoUrl": "https://github.com/lla8ll/3bot",
-    "url": "https://3bot-ai.vercel.app"
+    "url": "https://3bot.dev"
   }
 }
