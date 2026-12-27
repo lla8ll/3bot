@@ -145,7 +145,9 @@ test('Android download page is discoverable, respects CSP, and links only the fi
   assert.ok(readFileSync(join(root,'dist/sitemap.xml'),'utf8').includes('https://3bot.dev/android/'));
   assert.ok(existsSync(join(root,'dist/android/page.css')));
   assert.doesNotMatch(page,/\sstyle=|<style\b/i);
-  for(const id of ['1rC9pB6kZ2isfbAQAaVZ8n35jfr4qC3P5','1a6g9V7nSqmwwJ3f_OPtbQ9y7sFaMAScz','1WZUdccemp7V_zz3BTyZq07pk-M9PrMsS','1gjyZiTNxnqGIW-pQGJSHtLMvhuZkzjz9']) assert.ok(page.includes('/file/d/'+id+'/'));
+  assert.doesNotMatch(page, /drive\.google|googleusercontent|Google Drive|درايف/i);
+  const downloads = [...page.matchAll(/href="([^"]+\.apk)"/g)].map(m => m[1]);
+  assert.deepEqual(downloads.sort(), apps.map(a => a.android.apk).sort());
   assert.ok(salary.android?.apk,'Salary requires an official APK before the fifth download card is published');
   assert.ok(page.includes(salary.android.apk));
   assert.ok(page.includes(salary.android.version));
