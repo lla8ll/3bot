@@ -10,6 +10,20 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(join(root, 'public'), dist, { recursive: true });
+// Keep a complete static download page for offline use and GitHub outages.
+const template = readFileSync(join(root,'public/android/index.html'),'utf8');
+let totalBytes = 0;
+const androidPage = template.replace(/<(?:article|aside) data-app="([^"]+)"[\s\S]*?<\/(?:article|aside)>/g, (card, slug) => {
+  const item = apps.find(a => a.slug === slug)?.android;
+  if (!item?.apk || !Number.isSafeInteger(item.apkBytes) || item.apkBytes <= 0)
+    throw new Error('Missing APK metadata: ' + slug);
+  totalBytes += item.apkBytes;
+  return card.replace('{{url}}',item.apk).replace('{{version}}',item.version)
+    .replace('{{name}}',item.apk.split('/').pop()).replace('{{bytes}}',String(item.apkBytes))
+    .replace('{{size}}',(item.apkBytes / 1048576).toFixed(2));
+});
+writeFileSync(join(dist,'android/index.html'), androidPage.replace('{{total}}',
+  (totalBytes / 1048576).toLocaleString('ar-SA-u-nu-arab',{minimumFractionDigits:2,maximumFractionDigits:2})));
 const accentCSS = apps.map(a => `.accent-${a.slug}{--accent:${a.accentColor}}`).join('\n');
 writeFileSync(join(dist, 'styles.css'), readFileSync(join(root,'public/styles.css'),'utf8')+'\n'+accentCSS+'\n');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

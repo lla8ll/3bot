@@ -72,6 +72,10 @@ export function androidData(app, manifest, release) {
     const expected = app.repoUrl + '/releases/download/' + release.tag_name + '/' + asset.name;
     check(asset.browser_download_url === expected && !android[kind], 'Untrusted or ambiguous asset');
     android[kind] = expected;
+    if (kind === 'apk') {
+      check(Number.isSafeInteger(asset.size), 'Invalid APK size');
+      android.apkBytes = asset.size;
+    }
     android.publishedAt = day(release.published_at);
   }
   return android;
@@ -116,6 +120,8 @@ export async function refresh(app, get = github) {
     updatedAt: day(head.commit.committer.date),
     version: pkg === null && slug === 'hafizati' ? null : version(JSON.parse(pkg).version),
     android: app.android === null ? null : androidData(app, JSON.parse(twa), release) };
+  // The manifest may advance before the signed APK finishes uploading.
+  if (app.android?.apk && app.android.apkBytes && !next.android?.apk) next.android = app.android;
   if (slug === 'rafeqi') {
     const sections = ['حساباتي','عاداتي','مناسباتي','مهامي','صحتي','مشاهداتي'].filter(x => features.includes(x));
     next.description = 'منظّم حياة يومي عربي يعمل دون اتصال، بمزامنة اختيارية ونسخ احتياطية مشفّرة.'
