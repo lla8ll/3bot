@@ -19,6 +19,14 @@ const rules = {
   '3bot-salary': ['الميزات', 'إعدادات الراتب', 'الالتزامات الشهرية', 'الديون والأقساط', 'المصاريف اليومية', 'الحساب التلقائي الفوري', 'بدء شهر جديد']
 };
 
+// Android TWA hosts stay on their published hosts; the public site URLs use 3bot.dev subdomains.
+const androidHosts = {
+  rafeqi: 'rafeqi.vercel.app',
+  '3bot-blog': '3bot-blog.vercel.app',
+  '3bot-notes': '3bot-notes.vercel.app',
+  hafizati: 'hafizati.vercel.app'
+};
+
 function check(ok, message) {
   if (!ok) throw new Error(message);
 }
@@ -53,7 +61,7 @@ export function androidData(app, manifest, release) {
   check(manifest.appVersionName === undefined || manifest.appVersion === undefined
     || manifest.appVersionName === manifest.appVersion, 'Conflicting Android versions');
   const current = version(manifest.appVersionName ?? manifest.appVersion);
-  check(manifest.host === new URL(app.siteUrl).hostname, 'Unexpected Android host');
+  check(manifest.host === (androidHosts[app.slug] ?? new URL(app.siteUrl).hostname), 'Unexpected Android host');
   const android = { version: current, publishedAt: null, apk: null, aab: null };
   check(release.draft === false && release.prerelease === false && Array.isArray(release.assets), 'Invalid release');
   if (![current, current.slice(1)].includes(release.tag_name)) return android;
