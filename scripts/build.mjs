@@ -47,6 +47,7 @@ ${jsonLd ? `<script type="application/ld+json">${jsonLdText(jsonLd)}</script>` :
   <a class="brand" href="/"><img src="/icons/brand-logo.webp" alt="شعار ${esc(site.name)}" width="384" height="384"></a>
   <nav aria-label="التنقل الرئيسي">
     <a href="/#apps">التطبيقات</a>
+    <a href="/android/">تحميل أندرويد</a>
     <a href="/about/">عن 3bot AI</a>
     <a href="${esc(site.github)}" ${ext}>GitHub</a>
     <a href="mailto:${esc(site.email)}">تواصل</a>
@@ -221,7 +222,7 @@ writeFileSync(join(dist, '404.html'), layout({
   <h1>404</h1><p class="lead">هذه الصفحة غير موجودة… لكن تطبيقات 3bot موجودة:</p>
   <div class="grid">${apps.map(card).join('')}</div>
 </section>` }));
-const urls = ['/', '/about/', '/privacy/', ...apps.map(a => `/apps/${a.slug}/`)];
+const urls = ['/', '/about/', '/privacy/', '/android/', ...apps.map(a => `/apps/${a.slug}/`)];
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${site.url}${u}</loc></url>`).join('')}</urlset>\n`);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log('built', urls.length, 'pages');

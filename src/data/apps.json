@@ -222,13 +222,19 @@
       "tagline": "راتبك والتزاماتك ونصيب كل يوم من المتبقي",
       "tags": [
         "PWA",
+        "أندرويد",
         "يعمل دون اتصال",
         "بيانات محلية",
         "مفتوح المصدر"
       ],
       "updatedAt": "2026-12-27",
       "version": "v1.1.0",
-      "android": null
+      "android": {
+        "version": "v1.1.0",
+        "publishedAt": "2026-12-27",
+        "apk": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.0/3bot-Salary-v1.1.0.apk",
+        "aab": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.0/3bot-Salary-v1.1.0.aab"
+      }
     }
   ],
   "site": {

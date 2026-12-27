@@ -135,3 +135,19 @@ test('app pages show current desktop and mobile screenshots with Arabic alt text
   assert.match(css,/\.screenshots\{display:grid;grid-template-columns:2fr 1fr/);
   assert.match(css,/@media\(max-width:640px\)\{\.screenshots\{grid-template-columns:1fr\}\}/);
 });
+
+test('Android download page is discoverable, respects CSP, and links only the five intended files', () => {
+  const {apps}=JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  const salary=apps.find(a=>a.slug==='3bot-salary');
+  const page=readFileSync(join(root,'dist/android/index.html'),'utf8');
+  const homepage=readFileSync(join(root,'dist/index.html'),'utf8');
+  assert.ok(homepage.includes('href="/android/"'));
+  assert.ok(readFileSync(join(root,'dist/sitemap.xml'),'utf8').includes('https://3bot.dev/android/'));
+  assert.ok(existsSync(join(root,'dist/android/page.css')));
+  assert.doesNotMatch(page,/\sstyle=|<style\b/i);
+  for(const id of ['1rC9pB6kZ2isfbAQAaVZ8n35jfr4qC3P5','1a6g9V7nSqmwwJ3f_OPtbQ9y7sFaMAScz','1WZUdccemp7V_zz3BTyZq07pk-M9PrMsS','1gjyZiTNxnqGIW-pQGJSHtLMvhuZkzjz9']) assert.ok(page.includes('/file/d/'+id+'/'));
+  assert.ok(salary.android?.apk,'Salary requires an official APK before the fifth download card is published');
+  assert.ok(page.includes(salary.android.apk));
+  assert.ok(page.includes(salary.android.version));
+  assert.equal((page.match(/تحميل APK/g)||[]).length,5);
+});
