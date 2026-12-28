@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3BOT HQ | مركز المشاريع</title><link rel="stylesheet" href="/style.css">
+<header><b dir="ltr">3BOT <em>HQ</em></b><span>مركز المشاريع الخاص</span><button hidden id="exit">قفل</button></header>
+<main><form id="login"><small>مساحة خاصة</small><h1>أهلًا عبدالله</h1><p>افتح سجل المشاريع لمتابعة آخر نقطة عمل.</p>
+<label>مفتاح الدخول<input dir="ltr" id="key" type="password" required autocomplete="current-password"></label><button>دخول</button></form>
+<p role="status" id="msg"></p>
+<div hidden id="panel"><section><small>متابعة الإنتاج</small><h1 id="title"></h1><p id="dates"></p><button id="refresh">فحص المواقع والإصدارات</button> <button id="export">تنزيل سجل الاستئناف</button></section>
+<div id="cards"></div>
+<h2>ذاكرة العمل</h2><form id="note"><label>المشروع<select id="repo"></select></label><label>ما أُنجز والدليل<textarea required id="done" maxlength="1500"></textarea></label><label>الخطوة التالية أو العائق<textarea required id="next" maxlength="1500"></textarea></label><button>إضافة إلى السجل</button></form>
+<div id="history"></div></div></main><script src="/app.js"></script></html>
