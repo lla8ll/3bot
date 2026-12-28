@@ -151,7 +151,7 @@ const homeBody = `
 <section class="section">
   <h2>لماذا 3bot AI؟</h2>
   <div class="grid values">
-    <article class="card"><h3>عربي أولًا</h3><p>واجهات عربية كاملة باتجاه RTL، مصممة للعربية لا مترجمة إليها.</p></article>
+    <article class="card"><h3>عربي أولًا</h3><p>تطبيقات تراعي العربية وتدعم اتجاه RTL حيث ينطبق؛ يدعم 3bot Notes الكتابة بالعربية والإنجليزية.</p></article>
     <article class="card"><h3>خصوصية واضحة</h3><p>رفيقي و3bot-notes وحافظتي وحاسبة الراتب والالتزامات تحفظ بياناتها محليًا أساسًا، مع مزامنة اختيارية في رفيقي. المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم.</p></article>
     <article class="card"><h3>مفتوح المصدر</h3><p>كل تطبيقات 3bot مفتوحة المصدر بترخيص MIT، والكود على GitHub.</p></article>
   </div>

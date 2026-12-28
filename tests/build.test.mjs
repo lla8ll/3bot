@@ -153,3 +153,27 @@ test('Android download page is discoverable, respects CSP, and links only the fi
   assert.ok(page.includes(salary.android.version));
   assert.equal((page.match(/تحميل APK/g)||[]).length,5);
 });
+
+test('Hafizati web version is shown as unannounced independently of the Android release', () => {
+  const {apps}=JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  const app=apps.find(a=>a.slug==='hafizati');
+  const detail=readFileSync(join(root,'dist/apps/hafizati/index.html'),'utf8');
+  assert.equal(app.version,null);
+  assert.ok(detail.includes('الويب <bdi>غير معلن</bdi>'));
+  assert.ok(detail.includes('أندرويد <bdi>'+app.android.version+'</bdi>'));
+});
+
+test('Notes description reflects its paper and selectable cover, without claiming full Arabic UI', () => {
+  const {apps}=JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
+  const notes=apps.find(a=>a.slug==='3bot-notes');
+  assert.equal(notes.tagline,'دفتر ملاحظات كلاسيكي بهوية 3bot');
+  assert.match(notes.description,/ورق أصفر مسطّر بغلاف داكن أو فاتح/);
+  assert.doesNotMatch(readFileSync(join(root,'dist/index.html'),'utf8'),/واجهات عربية كاملة/);
+  assert.match(readFileSync(join(root,'dist/index.html'),'utf8'),/يدعم 3bot Notes الكتابة بالعربية والإنجليزية/);
+});
+
+test('the README no longer describes released Salary as web only', () => {
+  const readme=readFileSync(join(root,'README.md'),'utf8');
+  assert.doesNotMatch(readme,/3bot Salary تطبيق ويب PWA دون إصدار أندرويد بعد/);
+  assert.match(readme,/3bot Salary تطبيق ويب PWA وأندرويد TWA مع ملف APK منشور/);
+});
