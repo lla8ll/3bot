@@ -56,3 +56,39 @@ test('open page refresh updates four fields and total, ignores stale responses',
   await poll();
   assert.equal(nodes['.data bdi, small'].textContent,'v2.10.0');
 });
+
+test('browser keeps ambiguous/stale cached links, hides confirmed withdrawals and remembers them on revisit',async t=>{
+ const slug='3bot-salary',newer=select(slug,[release(slug,'v2.0.0')]),older=select(slug,[release(slug,'v1.0.0')]);
+ const names=['document','window','localStorage','setInterval','fetch'];const originals=Object.fromEntries(names.map(k=>[k,globalThis[k]]));t.after(()=>{for(const k of names){if(originals[k]===undefined)delete globalThis[k];else globalThis[k]=originals[k];}});
+ let i=0;
+ for(const mode of ['withdrawal','newer','stale','empty','partial','403','429','offline','revisit','revisit-empty']){
+  const storage={};let data={[slug]:newer},proof={},online=true,poll;
+  async function launch(base){const nodes={a:{href:base.url,removeAttribute(k){if(k==='href')delete this.href;},setAttribute(){}},'.data bdi, small':{textContent:base.tag},code:{textContent:base.name}};
+   const card={dataset:{app:slug,bytes:String(base.bytes)},querySelector:k=>nodes[k]??={}};
+   Object.assign(globalThis,{document:{querySelectorAll:()=>[card],getElementById:()=>({}),addEventListener(){}},window:{addEventListener(){}},localStorage:{getItem:k=>storage[k]??null,setItem:(k,v)=>storage[k]=v},setInterval:fn=>{poll=fn;},fetch:async url=>({ok:url.includes('?')?!['403','429'].includes(mode):online,json:async()=>url.includes('?')?proof:data})});
+   await import('../public/android/update.js?case='+(++i));await new Promise(resolve=>setImmediate(resolve));return nodes;
+  }
+  let nodes=await launch(older);data=mode==='partial'?{}:{[slug]:mode==='newer'?newer:older};
+  if(['withdrawal','revisit'].includes(mode))proof={withdrawn:newer,fallback:older};if(['empty','revisit-empty'].includes(mode))proof={withdrawn:newer,fallback:null};
+  if(mode==='offline')online=false;
+  await poll();if(mode.startsWith('revisit')){online=false;nodes=await launch(newer);}
+  const expected=['withdrawal','revisit'].includes(mode)?older.url:['empty','revisit-empty'].includes(mode)?undefined:newer.url;assert.equal(nodes.a.href,expected,mode);
+ }
+});
+
+test('withdrawal verification requires fresh exact evidence and live fallback',async()=>{
+ const {verify}=await import('../api/android.js');
+ const slug='3bot-salary',old=release(slug,'v2.0.0'),fallback=release(slug,'v1.0.0'),item=old.assets[0];
+ for(const mode of ['withdrawal','no-fallback','403-list','429-exact','partial','still-present','unsafe','missing-asset','asset-pagination','404-no-proof']){
+  const result=await verify(slug,old.tag_name,item.name,async url=>{
+   if(url.includes('?per_page=15'))return {ok:mode!=='403-list',json:async()=>mode==='partial'?[{}]:mode==='no-fallback'?[]:[fallback]};
+   if(url.includes('/tags/'))return mode==='429-exact'?{ok:false,status:429}:['missing-asset','asset-pagination','still-present'].includes(mode)?{ok:true,status:200,json:async()=>({...old,id:4})}:{ok:false,status:404};
+   if(url.includes('/assets?'))return {ok:true,headers:{get:()=>mode==='asset-pagination'?'<next>; rel="next"':null},json:async()=>mode==='still-present'?[{name:item.name,state:'uploaded'}]:[]};
+   if(url===item.browser_download_url)return {status:mode==='404-no-proof'?302:404};
+   if(url===fallback.assets[0].browser_download_url)return {status:mode==='unsafe'?403:302};throw Error(url);
+  });
+  assert.equal(!!result,['withdrawal','no-fallback','unsafe','missing-asset'].includes(mode),mode);
+  if(result){assert.equal(result.withdrawn.url,item.browser_download_url);assert.equal(result.fallback?.url,['withdrawal','missing-asset'].includes(mode)?fallback.assets[0].browser_download_url:undefined,mode);}
+ }
+ assert.equal(await verify('not-a-repo','v1.0.0','file.apk',()=>{throw new Error('must not fetch')}),null);
+});
