@@ -65,3 +65,5 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:17px 0}
   h2{font-size:19px}
   nav{padding:12px 3px}
 }
+
+.card a[hidden]{display:none!important}
