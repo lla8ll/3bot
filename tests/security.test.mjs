@@ -41,7 +41,8 @@ test('deployment CSP forbids inline scripts/styles and framing; CI token read-on
     {source:'/apps/pocket-notes/',destination:'/apps/3bot-notes/',permanent:true},
     {source:'/icons/pocket-notes.webp',destination:'/icons/3bot-notes.webp',permanent:true},
     {source:'/screenshots/pocket-notes-desktop.webp',destination:'/screenshots/3bot-notes-desktop.webp',permanent:true},
-    {source:'/screenshots/pocket-notes-mobile.webp',destination:'/screenshots/3bot-notes-mobile.webp',permanent:true}
+    {source:'/screenshots/pocket-notes-mobile.webp',destination:'/screenshots/3bot-notes-mobile.webp',permanent:true},
+    {source:'/player',destination:'https://github.com/lla8ll/3bot-player/releases/download/v0.1.0/3bot-player-v0.1.0.apk',permanent:false}
   ]);
   const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
   assert.match(ci,/permissions:\s*contents: read/);
