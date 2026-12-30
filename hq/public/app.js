@@ -39,7 +39,7 @@ async function request(action){
  try{
  let res=await fetch('/api/hq',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action,repo:$('repo').value,done:$('done').value,next:$('next').value})})
  if(!res.ok)throw Error(res.status===401?'تحقق من مفتاح الدخول.':'تعذّر إتمام الطلب. لم يُؤكد الحفظ.')
- render(await res.json());$('key').value='';$('msg').textContent=action==='note'?'حُفظت نقطة المتابعة':''
+ render(await res.json());refreshMemory();$('key').value='';$('msg').textContent=action==='note'?'حُفظت نقطة المتابعة':''
  if(action==='note')$('note').reset()
  }catch(e){$('msg').textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}
 }
@@ -48,3 +48,30 @@ $('note').onsubmit=e=>{e.preventDefault();request('note')}
 $('refresh').onclick=()=>request('scan')
 $('exit').onclick=()=>location.reload()
 $('export').onclick=()=>{const a=document.createElement('a');a.download='3BOT-STATE.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+
+let timer,busy=false
+async function refreshMemory(){
+ clearTimeout(timer)
+ if(!key||document.hidden||busy||$('panel').hidden)return
+ busy=true
+ try{
+ const r=await fetch('/api/hq',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action:'memory'}),signal:AbortSignal.timeout(10000)})
+ if(!r.ok)throw Error()
+ const state=await r.json()
+ if(!state){$('sync').textContent='بانتظار أول تحديث من GitHub';return}
+ snapshot.memory=state
+ if($('locks').dataset.at!==state.at){
+ $('locks').replaceChildren()
+ for(const [id,name] of Object.entries({...projects,'3bot-player':'مشغّل التلفزيون',markabati:'مركباتي',hq:'لوحة HQ'})){
+ const x=state.projects[id],row=add($('locks'),'div','')
+ const link=add(row,'a',name);link.href='https://github.com/lla8ll/3bot-memory/blob/main/projects/'+id+'.json'
+ add(row,x.holder?'strong':'small',x.holder?'محجوز · '+x.holder:'متاح')
+ add(row,'span','مراجعة '+x.revision)
+ }
+ $('locks').dataset.at=state.at
+ }
+ $('sync').textContent='آخر تغيير وصل للوحة • '+stamp(state.at)+' بتوقيت الرياض'
+ }catch{$('sync').textContent='تعذّر تحديث الحجوزات. قد تكون البيانات المعروضة قديمة.'}
+ finally{busy=false;if(!document.hidden)timer=setTimeout(refreshMemory,10000)}
+}
+document.addEventListener('visibilitychange',refreshMemory)
