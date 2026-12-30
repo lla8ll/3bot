@@ -24,13 +24,52 @@ async function scan(){
  }))
  return Object.fromEntries(rows)
 }
+import {createPublicKey,verify} from 'node:crypto'
+const issuer='https://token.actions.githubusercontent.com'
+const names=['3bot','rafeqi','3bot-blog','3bot-notes','hafizati','3bot-salary','3bot-player','markabati','hq']
+async function authorized(jwt,data){
+ if(!jwt||jwt.length>16000)return false
+ const [h,p,s,...rest]=jwt.split('.')
+ const decode=v=>JSON.parse(Buffer.from(v,'base64url'))
+ const {alg,kid}=decode(h),c=decode(p),now=Date.now()/1000
+ if(rest.length||!s||alg!=='RS256'||!kid||c.iss!==issuer||c.repository_id!=='1517177373'||c.repository!=='lla8ll/3bot-memory'||
+ c.repository_visibility!=='private'||c.ref!=='refs/heads/main'||c.workflow_ref!=='lla8ll/3bot-memory/.github/workflows/hq-sync.yml@refs/heads/main'||
+ !['push','workflow_dispatch','schedule'].includes(c.event_name)||!(c.exp>now&&c.nbf<=now+15&&c.iat>now-600&&c.iat<=now+15)||
+ c.aud!=='3bot-hq-'+digest(JSON.stringify(data)).toString('hex'))return false
+ const r=await fetch(issuer+'/.well-known/jwks',{signal:AbortSignal.timeout(6000),redirect:'error'})
+ if(!r.ok)throw Error()
+ const key=(await r.json()).keys.find(k=>k.kid===kid&&k.kty==='RSA')
+ return !!key&&verify('RSA-SHA256',Buffer.from(h+'.'+p),createPublicKey({key,format:'jwk'}),Buffer.from(s,'base64url'))
+}
+async function memory(data=null){
+ const r=await fetch(env.SB_URL+'/rest/v1/rpc/bot_hq_memory',{method:'POST',headers:{apikey:env.SB_PUBLIC,'Content-Type':'application/json'},body:JSON.stringify({token:env.HQ_DB,data}),signal:AbortSignal.timeout(7000)})
+ if(!r.ok)throw Error()
+ return r.json()
+}
+async function receive(req,res){
+ const data=req.body?.projects
+ if(!data||Object.keys(data).length!==names.length||!names.every(n=>{
+ const x=data[n];return x&&Object.keys(x).length===2&&Number.isSafeInteger(x.revision)&&x.revision>=0&&x.revision<1e12&&[null,'Muse','ChatGPT'].includes(x.holder)
+ }))return res.status(400).end()
+ let valid=false
+ try{valid=await authorized(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1],data)}catch{}
+ if(!valid)return res.status(401).end()
+ try{
+ await memory(data)
+ const read=await memory()
+ if(!names.every(n=>read.projects[n].revision===data[n].revision&&read.projects[n].holder===data[n].holder))return res.status(409).end()
+ return res.status(200).json({verified:true})
+ }catch{return res.status(503).end()}
+}
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
+ if(req.method==='POST'&&req.body?.action==='sync')return receive(req,res)
  const cron=req.method==='GET'&&env.CRON_SECRET&&req.headers.authorization==='Bearer '+env.CRON_SECRET
  const token=req.headers.authorization?.slice(7)||''
  if(!cron&&!(req.method==='POST'&&req.headers.authorization?.startsWith('Bearer ')&&env.HQ_HASH?.length===64&&timingSafeEqual(digest(token),Buffer.from(env.HQ_HASH,'hex'))))return res.status(401).end()
  try{
  const action=cron?'scan':req.body?.action
+ if(action==='memory')return res.status(200).json(await memory())
  let data={}
  if(action==='note'){
  const {repo,done,next}=req.body
