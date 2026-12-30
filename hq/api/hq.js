@@ -32,11 +32,21 @@ async function authorized(jwt,data){
  const [h,p,s,...rest]=jwt.split('.')
  const decode=v=>JSON.parse(Buffer.from(v,'base64url'))
  const {alg,kid}=decode(h),c=decode(p),now=Date.now()/1000
- if(rest.length||!s||alg!=='RS256'||!kid||c.iss!==issuer||c.repository_id!=='1517177373'||c.repository!=='lla8ll/3bot-memory'||
+ let jwks=issuer+'/.well-known/jwks'
+ if(c.iss==='https://oidc.vercel.com/3bot-ai'){
+ if(rest.length||!s||alg!=='RS256'||!kid||c.aud!=='https://vercel.com/3bot-ai'||c.sub!=='owner:3bot-ai:project:3bot-memory-relay:environment:production'||
+ c.project_id!=='prj_59pImogE96OhWfyCEMGeBDiFyUr8'||c.owner_id!=='team_xsgLsODmVin30bwwCwsg5XAW'||c.environment!=='production'||!c.deployment_id||
+ !(c.exp>now&&c.iat>now-600&&c.iat<=now+15)||c.nbf>now+15)return false
+ const config=await fetch('https://oidc.vercel.com/3bot-ai/.well-known/openid-configuration',{signal:AbortSignal.timeout(4500),redirect:'error'})
+ if(!config.ok)return false
+ const info=await config.json()
+ if(info.issuer!==c.iss||new URL(info.jwks_uri).origin!=='https://oidc.vercel.com')return false
+ jwks=info.jwks_uri
+ }else if(rest.length||!s||alg!=='RS256'||!kid||c.iss!==issuer||c.repository_id!=='1517177373'||c.repository!=='lla8ll/3bot-memory'||
  c.repository_visibility!=='private'||c.ref!=='refs/heads/main'||c.workflow_ref!=='lla8ll/3bot-memory/.github/workflows/hq-sync.yml@refs/heads/main'||
  !['push','workflow_dispatch','schedule'].includes(c.event_name)||!(c.exp>now&&c.nbf<=now+15&&c.iat>now-600&&c.iat<=now+15)||
  c.aud!=='3bot-hq-'+digest(JSON.stringify(data)).toString('hex'))return false
- const r=await fetch(issuer+'/.well-known/jwks',{signal:AbortSignal.timeout(6000),redirect:'error'})
+ const r=await fetch(jwks,{signal:AbortSignal.timeout(6000),redirect:'error'})
  if(!r.ok)throw Error()
  const key=(await r.json()).keys.find(k=>k.kid===kid&&k.kty==='RSA')
  return !!key&&verify('RSA-SHA256',Buffer.from(h+'.'+p),createPublicKey({key,format:'jwk'}),Buffer.from(s,'base64url'))
