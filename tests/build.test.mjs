@@ -8,14 +8,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync('node', ['scripts/build.mjs'], { cwd: root });
 test('home page generated with all apps', () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
-  for (const name of ['رفيقي','مدونة 3bot','3bot-notes','حافظتي','حاسبة الراتب والالتزامات','3bot Salary']) assert.ok(html.includes(name), name);
+  for (const name of ['مدونة 3bot','3bot-notes','حافظتي','حاسبة الراتب والالتزامات','3bot Salary','عائلتي','أهدافي','مركباتي']) assert.ok(html.includes(name), name);
   assert.ok(html.includes('a.8@mail.com'));
   assert.match(html,/<h1><bdi>3bot AI<\/bdi><\/h1>/);
   assert.match(html,/<title>3bot AI —/);
   assert.match(html,/property="og:site_name" content="3bot AI"/);
 });
 test('app, about, privacy, 404 pages generated', () => {
-  for (const p of ['apps/rafeqi/index.html','apps/3bot-blog/index.html','apps/3bot-notes/index.html','apps/hafizati/index.html','apps/3bot-salary/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
+  for (const p of ['apps/family/index.html','apps/goals/index.html','apps/markabati/index.html','apps/3bot-blog/index.html','apps/3bot-notes/index.html','apps/hafizati/index.html','apps/3bot-salary/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
     assert.ok(existsSync(join(root, 'dist', p)), p);
 });
 
@@ -73,7 +73,7 @@ test('family privacy copy distinguishes the server-based blog from local applica
 
 test('shared layout offers keyboard skip link and named landmarks; card links identify the app', () => {
   const home = readFileSync(join(root,'dist/index.html'),'utf8');
-  const detail = readFileSync(join(root,'dist/apps/rafeqi/index.html'),'utf8');
+  const detail = readFileSync(join(root,'dist/apps/family/index.html'),'utf8');
   for(const html of [home,detail]) {
     assert.match(html,/class="skip-link" href="#main"/);
     assert.match(html,/<main id="main" tabindex="-1">/);
@@ -106,7 +106,7 @@ test('header and hero use approved logo and wide cover; visual metadata points t
   assert.match(home,/href="\/icons\/favicon-32\.png"/);
   assert.match(home,/href="\/icons\/icon-180\.png"/);
   assert.ok(!existsSync(join(root,'dist','assets','brand','originals')));
-  for (const slug of ['rafeqi','3bot-blog','3bot-notes','hafizati','3bot-salary']) {
+  for (const slug of ['3bot-blog','3bot-notes','hafizati','3bot-salary','family','goals','markabati']) {
     const detail=readFileSync(join(root,'dist/apps',slug,'index.html'),'utf8');
     assert.ok(detail.includes('/icons/'+slug+'-512.png'));
     assert.match(detail,/property="og:image:width" content="512"/);
@@ -116,7 +116,8 @@ test('header and hero use approved logo and wide cover; visual metadata points t
 
 test('app pages show current desktop and mobile screenshots with Arabic alt text', () => {
   const {apps} = JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
-  for (const app of apps) {
+  const shotSlugs = ['3bot-blog','3bot-notes','hafizati','3bot-salary'];
+  for (const app of apps.filter(a => shotSlugs.includes(a.slug))) {
     const html = readFileSync(join(root,'dist/apps',app.slug,'index.html'),'utf8');
     assert.ok(html.includes('<h2>لقطات من التطبيق</h2>'), app.slug);
     assert.ok(html.includes('لقطتان حديثتان من الموقع الحي'), app.slug);
@@ -131,12 +132,16 @@ test('app pages show current desktop and mobile screenshots with Arabic alt text
       assert.ok(file.length > 5000 && file.length < 200000, src + ' size ' + file.length);
     }
   }
+  for (const app of apps.filter(a => !shotSlugs.includes(a.slug))) {
+    const html = readFileSync(join(root,'dist/apps',app.slug,'index.html'),'utf8');
+    assert.ok(!html.includes('<h2>لقطات من التطبيق</h2>'), app.slug + ' has no screenshots section');
+  }
   const css = readFileSync(join(root,'dist/styles.css'),'utf8');
   assert.match(css,/\.screenshots\{display:grid;grid-template-columns:2fr 1fr/);
   assert.match(css,/@media\(max-width:640px\)\{\.screenshots\{grid-template-columns:1fr\}\}/);
 });
 
-test('Android download page is discoverable, respects CSP, and links only the five intended files', () => {
+test('Android download page is discoverable, respects CSP, and links only the four intended files', () => {
   const {apps}=JSON.parse(readFileSync(join(root,'src/data/apps.json'),'utf8'));
   const salary=apps.find(a=>a.slug==='3bot-salary');
   const page=readFileSync(join(root,'dist/android/index.html'),'utf8');
@@ -147,11 +152,11 @@ test('Android download page is discoverable, respects CSP, and links only the fi
   assert.doesNotMatch(page,/\sstyle=|<style\b/i);
   assert.doesNotMatch(page, /drive\.google|googleusercontent|Google Drive|درايف/i);
   const downloads = [...page.matchAll(/href="([^"]+\.apk)"/g)].map(m => m[1]);
-  assert.deepEqual(downloads.sort(), apps.map(a => a.android.apk).sort());
-  assert.ok(salary.android?.apk,'Salary requires an official APK before the fifth download card is published');
+  assert.deepEqual(downloads.sort(), apps.filter(a => a.android).map(a => a.android.apk).sort());
+  assert.ok(salary.android?.apk,'Salary requires an official APK before the fourth download card is published');
   assert.ok(page.includes(salary.android.apk));
   assert.ok(page.includes(salary.android.version));
-  assert.equal((page.match(/تحميل APK/g)||[]).length,5);
+  assert.equal((page.match(/تحميل APK/g)||[]).length,4);
 });
 
 test('Hafizati web version is shown as unannounced independently of the Android release', () => {

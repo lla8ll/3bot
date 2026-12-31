@@ -1,10 +1,29 @@
 // Build-time trust boundary: only the reviewed family can produce pages or links.
 const sites = {
-  rafeqi: 'https://rafeqi.3bot.dev',
   '3bot-blog': 'https://blog.3bot.dev',
   '3bot-notes': 'https://notes.3bot.dev',
   hafizati: 'https://hafizati.3bot.dev',
-  '3bot-salary': 'https://salary.3bot.dev'
+  '3bot-salary': 'https://salary.3bot.dev',
+  family: 'https://rafeqi.3bot.dev/apps/family/',
+  goals: 'https://rafeqi.3bot.dev/apps/goals/',
+  markabati: 'https://3bot.dev/markabati/'
+};
+// The repository each app's code lives in. Family and Goals are sections of
+// Rafeqi; Markabati is hosted by this very repository.
+const repos = {
+  '3bot-blog': '3bot-blog',
+  '3bot-notes': '3bot-notes',
+  hafizati: 'hafizati',
+  '3bot-salary': '3bot-salary',
+  family: 'rafeqi',
+  goals: 'rafeqi',
+  markabati: '3bot'
+};
+// Apps whose privacy page lives on their parent app's site, not at their
+// own catalog URL.
+const privacySites = {
+  family: 'https://rafeqi.3bot.dev',
+  goals: 'https://rafeqi.3bot.dev'
 };
 const check = (ok, field) => { if (!ok) throw Error('Invalid catalog field: ' + field); };
 const text = value => typeof value === 'string' && value.length > 0;
@@ -24,7 +43,7 @@ export function validateCatalog(data) {
   for (const app of apps) {
     check(Object.hasOwn(sites, app.slug) && !seen.has(app.slug), 'slug');
     seen.add(app.slug);
-    const repo = 'https://github.com/lla8ll/' + app.slug;
+    const repo = 'https://github.com/lla8ll/' + repos[app.slug];
     check(app.siteUrl === sites[app.slug] && app.repoUrl === repo && app.releasesUrl === repo + '/releases', 'app links');
     check(app.icon === '/icons/' + app.slug + '.webp', 'icon');
     check(typeof app.accentColor === 'string' && /^#[\da-fA-F]{6}$/.test(app.accentColor), 'accentColor');
@@ -34,7 +53,7 @@ export function validateCatalog(data) {
     check(app.android === null || version(app.android?.version), 'android version');
     if (app.privacyUrl) {
       const privacy = app.privacyUrl;
-      check(privacy === sites[app.slug] + '/privacy.html' ||
+      check(privacy === (privacySites[app.slug] ?? sites[app.slug]) + '/privacy.html' ||
         privacy === repo + '/blob/main/README.md#الخصوصية-وحفظ-البيانات' ||
         privacy === repo + '/blob/main/README.md#الخصوصية-والبيانات-المحلية', 'privacyUrl');
     }

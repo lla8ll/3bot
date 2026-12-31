@@ -7,13 +7,13 @@ function release(slug,tag='v2.10.0',name='new-release.apk') {
   return {draft:false,prerelease:false,tag_name:tag,assets:[{name,state:'uploaded',size:5242880,
     browser_download_url:'https://github.com/lla8ll/'+slug+'/releases/download/'+tag+'/'+name}]};
 }
-test('all five repositories provide matching APK fields independently',async()=>{
+test('all four repositories provide matching APK fields independently',async()=>{
   const data=await latest(async url=>{
     const slug=new URL(url).pathname.split('/')[3];
     if(slug==='hafizati') throw new Error('offline');
     return {ok:true,json:async()=>[release(slug,'v2.9.0'),release(slug)]};
   });
-  assert.equal(Object.keys(data).length,4);
+  assert.equal(Object.keys(data).length,3);
   assert.ok(!data.hafizati);
   for(const slug of apps) {
     const r=release(slug);

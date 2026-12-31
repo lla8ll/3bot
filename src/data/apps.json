@@ -1,77 +1,6 @@
 {
   "apps": [
     {
-      "accentColor": "#FCC339",
-      "description": "منظّم حياة يومي عربي يعمل دون اتصال، بمزامنة اختيارية ونسخ احتياطية مشفّرة. يشمل حساباتي وعاداتي ومناسباتي ومهامي وصحتي ومشاهداتي.",
-      "features": [
-        "أجندتي",
-        "المطبخ",
-        "وثائقي",
-        "أماكني",
-        "قراءاتي",
-        "حساباتي",
-        "عاداتي",
-        "مناسباتي",
-        "مركباتي",
-        "روابطي",
-        "السفر",
-        "المواعيد",
-        "الرئيسية",
-        "سكينة",
-        "سيرتي",
-        "حقوقي",
-        "أدواتي",
-        "فواتيري",
-        "كلماتي",
-        "مواقيتي",
-        "اشتراكاتي",
-        "مهامي",
-        "أذكاري",
-        "صحتي",
-        "تركيزي",
-        "ديوني وأقساطي",
-        "صدقاتي وزكاتي",
-        "بيتي وصيانتي",
-        "أمنياتي",
-        "أهدافي",
-        "عائلتي",
-        "تجهيزاتي",
-        "مشاهداتي",
-        "حسابي",
-        "الإعدادات",
-        "وصفاتي (داخل المطبخ)",
-        "أدويتي (داخل صحتي)",
-        "قياساتي (داخل صحتي)",
-        "ملفي الصحي (داخل صحتي)",
-        "مواعيدي الطبية (داخل صحتي)",
-        "نومي ومزاجي (داخل صحتي)"
-      ],
-      "icon": "/icons/rafeqi.webp",
-      "nameAr": "رفيقي",
-      "nameEn": "Rafeqi",
-      "privacyUrl": "https://rafeqi.3bot.dev/privacy.html",
-      "releasesUrl": "https://github.com/lla8ll/rafeqi/releases",
-      "repoUrl": "https://github.com/lla8ll/rafeqi",
-      "siteUrl": "https://rafeqi.3bot.dev",
-      "slug": "rafeqi",
-      "tagline": "منظّم حياة يومي عربي",
-      "tags": [
-        "PWA",
-        "أندرويد",
-        "يعمل دون اتصال",
-        "مفتوح المصدر"
-      ],
-      "updatedAt": "2026-12-28",
-      "version": "v2.0.0",
-      "android": {
-        "version": "v2.0.0",
-        "publishedAt": "2026-12-25",
-        "apk": "https://github.com/lla8ll/rafeqi/releases/download/v2.0.0/rafeqi-2.0.0.apk",
-        "aab": "https://github.com/lla8ll/rafeqi/releases/download/v2.0.0/rafeqi-2.0.0.aab",
-        "apkBytes": 3905298
-      }
-    },
-    {
       "accentColor": "#0B98F9",
       "description": "مدونة اجتماعية عربية تعتمد على خادم للحسابات والمحتوى: منشورات وصور وفيديو واستطلاعات ومجتمعات ورسائل خاصة وصفحات شخصية.",
       "features": [
@@ -239,6 +168,97 @@
         "aab": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.0/3bot-Salary-v1.1.0.aab",
         "apkBytes": 3974930
       }
+    },
+    {
+      "accentColor": "#0FB5A8",
+      "description": "تطبيق العائلة داخل رفيقي: أفراد العائلة ومهام اليوم والمقاضي وميزانية البيت والأبناء والصحة والذكريات والوثائق والطوارئ — كل العائلة في مكان واحد، ببيانات محلية على جهازك.",
+      "features": [
+        "أفراد العائلة",
+        "مهام اليوم",
+        "المقاضي",
+        "ميزانية البيت",
+        "الأبناء",
+        "الصحة",
+        "الذكريات",
+        "الوثائق والطوارئ"
+      ],
+      "icon": "/icons/family.webp",
+      "nameAr": "عائلتي",
+      "nameEn": "Family",
+      "privacyUrl": "https://rafeqi.3bot.dev/privacy.html",
+      "releasesUrl": "https://github.com/lla8ll/rafeqi/releases",
+      "repoUrl": "https://github.com/lla8ll/rafeqi",
+      "siteUrl": "https://rafeqi.3bot.dev/apps/family/",
+      "slug": "family",
+      "tagline": "بيتنا — كل العائلة في مكان واحد",
+      "tags": [
+        "PWA",
+        "عائلة",
+        "يعمل دون اتصال",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-31",
+      "version": null,
+      "android": null
+    },
+    {
+      "accentColor": "#7C3AED",
+      "description": "تطبيق الأهداف داخل رفيقي: حدّد هدفك وتتبّع تقدّمك يومًا بيوم، مع قوالب جاهزة ومدرب وعجلة حياة ومراجعات دورية — بياناتك محلية على جهازك.",
+      "features": [
+        "قوالب الأهداف",
+        "المدرب",
+        "عجلة الحياة",
+        "المراجعات",
+        "تتبع التقدم اليومي"
+      ],
+      "icon": "/icons/goals.webp",
+      "nameAr": "أهدافي",
+      "nameEn": "Goals",
+      "privacyUrl": "https://rafeqi.3bot.dev/privacy.html",
+      "releasesUrl": "https://github.com/lla8ll/rafeqi/releases",
+      "repoUrl": "https://github.com/lla8ll/rafeqi",
+      "siteUrl": "https://rafeqi.3bot.dev/apps/goals/",
+      "slug": "goals",
+      "tagline": "رحلتي — يوم جديد، خطوة جديدة",
+      "tags": [
+        "PWA",
+        "أهداف",
+        "يعمل دون اتصال",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-31",
+      "version": null,
+      "android": null
+    },
+    {
+      "accentColor": "#05C1FB",
+      "description": "عدّاد سرعة GPS عربي يعمل من المتصفح: فعّل GPS وابدأ القيادة لتتبّع سرعتك ومسافة رحلتك ومدتها على الخريطة، مع سجل رحلات وإدارة لمركباتك وتكاليفها. بياناتك محلية على جهازك دون حساب.",
+      "features": [
+        "عدّاد سرعة GPS مباشر",
+        "تتبّع الرحلات وحفظ مساراتها",
+        "سجل الرحلات والخرائط",
+        "إدارة المركبات (الجراج)",
+        "تنبيه تجاوز حد السرعة",
+        "نسخة احتياطية واستعادة",
+        "بيانات محلية دون حساب"
+      ],
+      "icon": "/icons/markabati.webp",
+      "nameAr": "مركباتي",
+      "nameEn": "Markabati",
+      "releasesUrl": "https://github.com/lla8ll/3bot/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot",
+      "siteUrl": "https://3bot.dev/markabati/",
+      "slug": "markabati",
+      "tagline": "عدّاد سرعة GPS وتتبّع رحلات ومركبات",
+      "tags": [
+        "PWA",
+        "GPS",
+        "بيانات محلية",
+        "مفتوح المصدر"
+      ],
+      "updatedAt": "2026-12-31",
+      "version": null,
+      "android": null
     }
   ],
   "site": {

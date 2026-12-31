@@ -2,7 +2,7 @@
 
 # 3bot AI — الموقع الأم
 
-**3bot AI**، الموقع التعريفي لتطبيقات **3bot**: صفحة واحدة تجمع تطبيقات عبدالله عياش العربية بروابطها وأيقوناتها ومستودعات GitHub وإصدارات أندرويد. تختلف طريقة حفظ البيانات حسب التطبيق؛ المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم، وتطبيقات رفيقي و3bot-notes وحافظتي و3bot Salary محلية أولًا (مزامنة رفيقي اختيارية).
+**3bot AI**، الموقع التعريفي لتطبيقات **3bot**: صفحة واحدة تجمع تطبيقات عبدالله عياش العربية بروابطها وأيقوناتها ومستودعات GitHub وإصدارات أندرويد. تختلف طريقة حفظ البيانات حسب التطبيق؛ المدونة تعتمد على خادم لحسابات المستخدمين ومحتواهم، وتطبيقات 3bot-notes وحافظتي و3bot Salary وعائلتي وأهدافي ومركباتي محلية أولًا.
 
 **الموقع الحي:** https://3bot.dev
 
@@ -10,11 +10,13 @@
 
 | الأيقونة | التطبيق | الوصف | الموقع | المستودع |
 |:---:|---|---|---|---|
-| <img src="public/icons/rafeqi-192.png" width="48" height="48" alt="أيقونة رفيقي"> | رفيقي Rafeqi | منظّم حياة يومي عربي يعمل دون اتصال | https://rafeqi.3bot.dev | https://github.com/lla8ll/rafeqi |
 | <img src="public/icons/3bot-blog-192.png" width="48" height="48" alt="أيقونة مدونة 3bot"> | مدونة 3bot | مدونة اجتماعية عربية | https://blog.3bot.dev | https://github.com/lla8ll/3bot-blog |
 | <img src="public/icons/3bot-notes-192.png" width="48" height="48" alt="أيقونة 3bot-notes"> | 3bot-notes | دفتر ملاحظات داكن بهوية 3bot | https://notes.3bot.dev | https://github.com/lla8ll/3bot-notes |
 | <img src="public/icons/hafizati-192.png" width="48" height="48" alt="أيقونة حافظتي"> | حافظتي hafizati | حفظ النصوص ونسخها محليًا | https://hafizati.3bot.dev | https://github.com/lla8ll/hafizati |
 | <img src="public/icons/3bot-salary-192.png" width="48" height="48" alt="أيقونة 3bot Salary"> | حاسبة الراتب والالتزامات 3bot Salary | حاسبة الراتب والالتزامات والديون والمصاريف اليومية ببيانات محلية (ويب PWA وأندرويد TWA) | https://salary.3bot.dev | https://github.com/lla8ll/3bot-salary |
+| <img src="public/icons/family-192.png" width="48" height="48" alt="أيقونة عائلتي"> | عائلتي Family | بيتنا — كل العائلة في مكان واحد (قسم داخل رفيقي) | https://rafeqi.3bot.dev/apps/family/ | https://github.com/lla8ll/rafeqi |
+| <img src="public/icons/goals-192.png" width="48" height="48" alt="أيقونة أهدافي"> | أهدافي Goals | رحلتي — يوم جديد، خطوة جديدة (قسم داخل رفيقي) | https://rafeqi.3bot.dev/apps/goals/ | https://github.com/lla8ll/rafeqi |
+| <img src="public/icons/markabati-192.png" width="48" height="48" alt="أيقونة مركباتي"> | مركباتي Markabati | عدّاد سرعة GPS وتتبّع رحلات ومركبات ببيانات محلية | https://3bot.dev/markabati/ | https://github.com/lla8ll/3bot |
 
 ## لقطات الشاشة بعد إضافة 3bot Salary (26 ديسمبر 2026)
 

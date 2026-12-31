@@ -1,4 +1,4 @@
-export const apps = ['hafizati','3bot-notes','rafeqi','3bot-blog','3bot-salary'];
+export const apps = ['hafizati','3bot-notes','3bot-blog','3bot-salary'];
 
 export function valid(slug, item) {
   return apps.includes(slug) && typeof item?.tag === 'string' && /^v?\d+\.\d+\.\d+$/.test(item.tag)
