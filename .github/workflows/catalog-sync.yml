@@ -25,6 +25,7 @@ jobs:
       - run: npm run sync
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: npm ci
       - run: npm test
       - run: npm run build
       - name: Prepare changes for review

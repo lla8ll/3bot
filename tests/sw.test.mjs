@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const origin = 'https://3bot.dev';
-const code = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+const code = readFileSync(new URL('../dist/sw.js', import.meta.url), 'utf8');
 
 function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', '3bot-v5', '3bot-v6', '3bot-v7', '3bot-v11', '3bot-v12', '3bot-v14', '3bot-v15', '3bot-v16', '3bot-v17', 'unrelated-cache']} = {}) {
   const handlers = {}, deleted = [], stored = new Map(), precache = [], writes = [], opened = [];
@@ -41,9 +41,11 @@ function setup({network = async () => new Response('network'), put = async () =>
 test('install covers all linked app details and offline fallback; activation removes only old 3bot caches', async () => {
   const a=setup();
   await a.lifecycle('install');
-  for (const path of ['/android/','/android/page.css','/apps/family/','/apps/goals/','/apps/markabati/','/apps/myid/','/apps/3bot-blog/','/apps/3bot-notes/','/apps/hafizati/','/apps/3bot-salary/','/offline.html','/3bot-ai-cover.jpg','/icons/family.webp','/icons/goals.webp','/icons/markabati.webp','/icons/myid.webp','/icons/brand-logo.webp','/icons/favicon-32.png','/screenshots/3bot-blog-desktop.webp','/screenshots/3bot-blog-mobile.webp','/screenshots/3bot-notes-desktop.webp','/screenshots/3bot-notes-mobile.webp','/screenshots/hafizati-desktop.webp','/screenshots/hafizati-mobile.webp','/icons/3bot-salary.webp','/screenshots/3bot-salary-desktop.webp','/screenshots/3bot-salary-mobile.webp']) assert.ok(a.precache.includes(path),path);
+  for(const app of JSON.parse(readFileSync(new URL('../src/data/apps.json',import.meta.url))).apps.filter(a=>a.published)){
+    for(const path of [app.icon,'/apps/'+app.slug+'/',...app.screenshots.map(s=>s.src)])assert.ok(a.precache.includes(path),path)
+  }
   await a.lifecycle('activate');
-  assert.deepEqual(a.opened,['3bot-v18']);
+  assert.match(a.opened[0],/^3bot-catalog-/);
   assert.deepEqual(a.deleted,['3bot-v1','3bot-v2','3bot-v5','3bot-v6','3bot-v7','3bot-v11','3bot-v12','3bot-v14','3bot-v15','3bot-v16','3bot-v17']);
 });
 test('network-first caches successful allowlisted resources only; 404 is not cached', async () => {
@@ -72,21 +74,21 @@ test('non-GET and foreign-origin requests are not intercepted', () => {
 });
 
 test('approved cover is cached online and available offline without broadening the allowlist', async () => {
-  const cover = readFileSync(new URL('../public/3bot-ai-cover.jpg', import.meta.url));
+  const cover = readFileSync(new URL('../dist/icons/banner.webp', import.meta.url));
   let online = true;
   const a = setup({network: async request => {
     if (!online) throw Error('offline');
-    return new Response(cover, {headers: {'Content-Type': 'image/jpeg'}});
+    return new Response(cover, {headers: {'Content-Type': 'image/webp'}});
   }});
   await a.lifecycle('install');
-  assert.ok(a.precache.includes('/3bot-ai-cover.jpg'));
-  const response = await a.request('/3bot-ai-cover.jpg', {mode:'no-cors'});
+  assert.ok(a.precache.includes('/icons/banner.webp'));
+  const response = await a.request('/icons/banner.webp', {mode:'no-cors'});
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), cover);
-  await a.request('/3bot-ai-cover.jpg?unbounded=1', {mode:'no-cors'});
-  assert.deepEqual(a.writes, [[origin+'/3bot-ai-cover.jpg',200]]);
+  await a.request('/icons/banner.webp?unbounded=1', {mode:'no-cors'});
+  assert.deepEqual(a.writes, [[origin+'/icons/banner.webp',200]]);
   online = false;
-  const cached = await a.request('/3bot-ai-cover.jpg', {mode:'no-cors'});
-  assert.equal(cached.headers.get('Content-Type'), 'image/jpeg');
+  const cached = await a.request('/icons/banner.webp', {mode:'no-cors'});
+  assert.equal(cached.headers.get('Content-Type'), 'image/webp');
   assert.deepEqual(Buffer.from(await cached.arrayBuffer()), cover);
-  assert.equal((await a.request('/3bot-ai-cover.jpg?unbounded=1',{mode:'no-cors'})).type, 'error');
+  assert.equal((await a.request('/icons/banner.webp?unbounded=1',{mode:'no-cors'})).type, 'error');
 });

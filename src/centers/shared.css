@@ -1,0 +1,9 @@
+@font-face{font-family:SiteArabic;src:url(/fonts/regular.woff2);font-weight:100 599;font-display:swap}
+@font-face{font-family:SiteArabic;src:url(/fonts/bold.woff2);font-weight:600 900;font-display:swap}
+body{font-family:SiteArabic,Arial,sans-serif}
+.surface{height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;padding-top:env(safe-area-inset-top)}
+.syncbar,.syncbar a{display:flex;align-items:center;gap:6px}
+.syncbar{justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.syncbar a{color:var(--accent,var(--teal));font-weight:700;text-decoration:none;padding:6px 0}
+.syncbar img{border-radius:8px}
+.logo img,aside h2 img{border-radius:11px}

@@ -1,14 +1,22 @@
 {
-  "name": "3bot-ai",
+  "name": "3bot",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "3bot AI، الموقع الأم لتطبيقات 3bot — تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية",
+  "description": "3bot، الموقع الأم لتطبيقات 3bot — تطبيقات عربية صغيرة وسريعة وتحترم الخصوصية",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "sync": "node scripts/sync.mjs --write",
-    "sync:check": "node scripts/sync.mjs"
+    "sync:check": "node scripts/sync.mjs",
+    "pretest": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

@@ -1,71 +1,222 @@
-// Build-time trust boundary: only the reviewed family can produce pages or links.
-const sites = {
-  '3bot-blog': 'https://blog.3bot.dev',
-  '3bot-notes': 'https://notes.3bot.dev',
-  hafizati: 'https://hafizati.3bot.dev',
-  '3bot-salary': 'https://salary.3bot.dev',
-  family: 'https://rafeqi.3bot.dev/apps/family/',
-  goals: 'https://rafeqi.3bot.dev/apps/goals/',
-  markabati: 'https://3bot.dev/markabati/',
-  myid: 'https://3bot.dev/MyID',
+import { existsSync, realpathSync } from "node:fs";
+import { resolve, sep } from "node:path";
+const fail = (app, field, reason) => {
+  throw new Error(`Invalid catalog field: ${app}.${field}: ${reason}`);
 };
-// The repository each app's code lives in. Family and Goals are sections of
-// Rafeqi; Markabati and MyID are hosted by this very repository.
-const repos = {
-  '3bot-blog': '3bot-blog',
-  '3bot-notes': '3bot-notes',
-  hafizati: 'hafizati',
-  '3bot-salary': '3bot-salary',
-  family: 'rafeqi',
-  goals: 'rafeqi',
-  markabati: '3bot',
-  myid: '3bot'
-};
-// Apps whose privacy page lives on their parent app's site, not at their
-// own catalog URL.
-const privacySites = {
-  family: 'https://rafeqi.3bot.dev',
-  goals: 'https://rafeqi.3bot.dev'
-};
-const check = (ok, field) => { if (!ok) throw Error('Invalid catalog field: ' + field); };
-const text = value => typeof value === 'string' && value.length > 0;
-const texts = values => Array.isArray(values) && values.every(text);
-const version = value => typeof value === 'string' && /^v\d+\.\d+\.\d+$/.test(value);
-export function jsonLdText(value) {
-  return JSON.stringify(value).replaceAll('<', '\\u003c');
-}
-export function validateCatalog(data) {
-  const {site, apps} = data;
-  check(site?.url === 'https://3bot.dev' &&
-    site.github === 'https://github.com/lla8ll' &&
-    site.instagram === 'https://www.instagram.com/lla8ll' &&
-    typeof site.email === 'string' && /^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(site.email), 'site');
-  check(Array.isArray(apps) && apps.length === Object.keys(sites).length, 'apps');
-  const seen = new Set();
-  for (const app of apps) {
-    check(Object.hasOwn(sites, app.slug) && !seen.has(app.slug), 'slug');
-    seen.add(app.slug);
-    const repo = 'https://github.com/lla8ll/' + repos[app.slug];
-    check(app.siteUrl === sites[app.slug] && app.repoUrl === repo && app.releasesUrl === repo + '/releases', 'app links');
-    check(app.icon === '/icons/' + app.slug + '.webp', 'icon');
-    check(typeof app.accentColor === 'string' && /^#[\da-fA-F]{6}$/.test(app.accentColor), 'accentColor');
-    check([app.nameAr, app.nameEn, app.description, app.tagline].every(text) && texts(app.features) && texts(app.tags), 'app text');
-    check(app.version === null || version(app.version), 'web version');
-    // android: null means a web-only PWA with no published Android release yet.
-    check(app.android === null || version(app.android?.version), 'android version');
-    if (app.privacyUrl) {
-      const privacy = app.privacyUrl;
-      check(privacy === (privacySites[app.slug] ?? sites[app.slug]) + '/privacy.html' ||
-        privacy === repo + '/blob/main/README.md#الخصوصية-وحفظ-البيانات' ||
-        privacy === repo + '/blob/main/README.md#الخصوصية-والبيانات-المحلية', 'privacyUrl');
+const hasText = (x) => typeof x === "string" && x.trim().length > 0;
+export const jsonLdText = (value) =>
+  JSON.stringify(value).replaceAll("<", "\\u003c");
+export const publishedApps = (data) =>
+  data.apps
+    .filter((a) => a.published)
+    .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+export function validateCatalog(data, { root } = {}) {
+  const check = (ok, id, field, reason = "missing or invalid value") => {
+    if (!ok) fail(id, field, reason);
+  };
+  const https = (s, kind) => {
+    try {
+      const u = new URL(s);
+      return (
+        u.protocol === "https:" &&
+        !u.username &&
+        !u.password &&
+        !u.port &&
+        (kind === "repo"
+          ? u.hostname === "github.com" &&
+            /^\/lla8ll\/[\w.-]+(?:\/.*)?$/.test(u.pathname)
+          : u.hostname === "3bot.dev" ||
+            u.hostname.endsWith(".3bot.dev") ||
+            (u.hostname === "github.com" && u.pathname.startsWith("/lla8ll/")))
+      );
+    } catch {
+      return false;
     }
-    for (const kind of app.android === null ? [] : ['apk','aab']) {
-      const url = app.android[kind];
-      if (url === null) continue;
-      const prefixes = [app.android.version, app.android.version.slice(1)].map(tag => repo + '/releases/download/' + tag + '/');
-      check(typeof url === 'string' && prefixes.some(prefix =>
-        url.startsWith(prefix) && new RegExp('^[a-zA-Z0-9][a-zA-Z0-9._-]*\\.' + kind + '$').test(url.slice(prefix.length)) &&
-        !/debug|unsigned/i.test(url.slice(prefix.length))), 'android asset');
+  };
+  check(data?.site?.url === "https://3bot.dev", "site", "url");
+  check(
+    hasText(data.site.name) &&
+      /^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(data.site.email),
+    "site",
+    "name/email",
+  );
+  check(
+    data.site.github === "https://github.com/lla8ll" &&
+      data.site.instagram === "https://www.instagram.com/lla8ll",
+    "site",
+    "social",
+  );
+  check(Array.isArray(data.apps), "catalog", "apps");
+  const ids = new Set(),
+    slugs = new Set(),
+    orders = new Set();
+  const asset = (path, id, field) => {
+    check(
+      typeof path === "string" &&
+        /^\/(?:icons|screenshots)\/[a-zA-Z0-9_./-]+\.(?:svg|png|webp|jpg|avif)$/.test(
+          path,
+        ) &&
+        !path.includes("..") &&
+        !path.includes("//"),
+      id,
+      field,
+      "unsafe asset path",
+    );
+    if (root) {
+      const base = resolve(root, "public"),
+        file = resolve(base, "." + path);
+      check(existsSync(file), id, field, "file does not exist: " + path);
+      check(
+        realpathSync(file).startsWith(realpathSync(base) + sep),
+        id,
+        field,
+        "asset escapes public",
+      );
+    }
+  };
+  for (const a of data.apps) {
+    const id = a.id || "?";
+    for (const [key, set] of [
+      ["id", ids],
+      ["slug", slugs],
+    ]) {
+      check(
+        typeof a[key] === "string" &&
+          /^[a-z][a-z0-9-]*$/.test(a[key]) &&
+          !set.has(a[key]),
+        id,
+        key,
+        "invalid or duplicate",
+      );
+      set.add(a[key]);
+    }
+    check(typeof a.published === "boolean", id, "published");
+    check(
+      Number.isSafeInteger(a.order) && a.order >= 0 && !orders.has(a.order),
+      id,
+      "order",
+      "invalid or duplicate",
+    );
+    orders.add(a.order);
+    for (const key of [
+      "nameAr",
+      "nameEn",
+      "description",
+      "tagline",
+      "category",
+    ])
+      check(hasText(a[key]), id, key);
+    for (const key of ["features", "keywords", "tags"])
+      check(Array.isArray(a[key]) && a[key].every(hasText), id, key);
+    check(/^#[\da-fA-F]{6}$/.test(a.accentColor), id, "accentColor");
+    asset(a.icon, id, "icon");
+    for (const key of ["siteUrl", "repoUrl", "releasesUrl", "privacyUrl"])
+      if (a[key] != null)
+        check(
+          https(
+            a[key],
+            key === "repoUrl" || key === "releasesUrl" ? "repo" : "site",
+          ),
+          id,
+          key,
+          "expected approved HTTPS host",
+        );
+    if (a.previewUrl != null)
+      check(
+        ["/MyID/", "/markabati/", "/family/", "/objectives/"].includes(a.previewUrl) ||
+          /^http:\/\/localhost:31\d\d\/[\w/-]*$/.test(a.previewUrl),
+        id,
+        "previewUrl",
+      );
+    check(
+      a.version == null || /^v?\d+\.\d+\.\d+$/.test(a.version),
+      id,
+      "version",
+    );
+    check(
+      a.updatedAt == null ||
+        (/^\d{4}-\d{2}-\d{2}$/.test(a.updatedAt) &&
+          !Number.isNaN(Date.parse(a.updatedAt))),
+      id,
+      "updatedAt",
+    );
+    check(
+      a.web &&
+        ["pwa", "offline"].every(
+          (k) => a.web[k] === null || typeof a.web[k] === "boolean",
+        ),
+      id,
+      "web",
+    );
+    check(
+      a.privacy &&
+        ["local", "server", "hybrid", "unknown"].includes(a.privacy.storage) &&
+        [true, false, null].includes(a.privacy.accountRequired) &&
+        hasText(a.privacy.description),
+      id,
+      "privacy",
+    );
+    check(
+      a.platforms == null ||
+        (Array.isArray(a.platforms) && a.platforms.every(hasText)),
+      id,
+      "platforms",
+    );
+    check(Array.isArray(a.screenshots), id, "screenshots");
+    for (const [i, s] of a.screenshots.entries()) {
+      asset(s.src, id, `screenshots[${i}].src`);
+      check(
+        hasText(s.alt) &&
+          ["mobile", "desktop"].includes(s.kind) &&
+          Number.isInteger(s.width) &&
+          s.width > 0 &&
+          Number.isInteger(s.height) &&
+          s.height > 0,
+        id,
+        `screenshots[${i}]`,
+      );
+    }
+    if (a.android != null) {
+      const d = a.android;
+      check(
+        typeof d.available === "boolean" && /^v?\d+\.\d+\.\d+$/.test(d.version),
+        id,
+        "android",
+      );
+      for (const kind of ["apk", "aab"])
+        if (d[kind] != null) {
+          const prefixes = [d.version, d.version.replace(/^v/, "")].map(
+            (v) => a.repoUrl + "/releases/download/" + v + "/",
+          );
+          check(
+            typeof d[kind] === "string" &&
+              prefixes.some(
+                (p) =>
+                  d[kind].startsWith(p) &&
+                  new RegExp(
+                    "^[a-zA-Z0-9][a-zA-Z0-9._-]*\\." + kind + "$",
+                  ).test(d[kind].slice(p.length)),
+              ) &&
+              !/debug|unsigned/i.test(d[kind]),
+            id,
+            "android." + kind,
+            "untrusted release asset",
+          );
+        }
+      if (d.apk != null)
+        check(
+          Number.isSafeInteger(d.apkBytes) && d.apkBytes > 0,
+          id,
+          "android.apkBytes",
+        );
+      if (d.available)
+        check(
+          Boolean(d.apk) && a.releasesUrl === a.repoUrl + "/releases",
+          id,
+          "android.available",
+          "requires official APK and release link",
+        );
     }
   }
+  return true;
 }

@@ -1,1 +1,23 @@
-{"background_color":"#080c11","description":"عدّاد سرعة GPS عربي: تتبّع الرحلات والمركبات والتكاليف على الخريطة، ببيانات محلية على جهازك","display":"standalone","icons":[{"sizes":"192x192","src":"./icon-192.png","type":"image/png"},{"sizes":"512x512","src":"./icon-512.png","type":"image/png"}],"name":"مركباتي 3BOT","orientation":"any","scope":"./","short_name":"مركباتي","start_url":"./","theme_color":"#080c11"}
+{
+  "background_color": "#080c11",
+  "description": "عدّاد سرعة GPS عربي: تتبّع الرحلات والمركبات والتكاليف على الخريطة، ببيانات محلية على جهازك",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "./icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "./icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "مركبات",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "مركبات",
+  "start_url": "./",
+  "theme_color": "#080c11"
+}

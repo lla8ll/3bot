@@ -6,27 +6,27 @@
   "redirects": [
     {
       "source": "/apps/pocket-notes",
-      "destination": "/apps/3bot-notes/",
+      "destination": "/apps/notes/",
       "permanent": true
     },
     {
       "source": "/apps/pocket-notes/",
-      "destination": "/apps/3bot-notes/",
+      "destination": "/apps/notes/",
       "permanent": true
     },
     {
       "source": "/icons/pocket-notes.webp",
-      "destination": "/icons/3bot-notes.webp",
+      "destination": "/icons/notes.webp",
       "permanent": true
     },
     {
       "source": "/screenshots/pocket-notes-desktop.webp",
-      "destination": "/screenshots/3bot-notes-desktop.webp",
+      "destination": "/screenshots/notes-desktop.webp",
       "permanent": true
     },
     {
       "source": "/screenshots/pocket-notes-mobile.webp",
-      "destination": "/screenshots/3bot-notes-mobile.webp",
+      "destination": "/screenshots/notes-mobile.webp",
       "permanent": true
     }
   ],
@@ -147,7 +147,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "Strict-Transport-Security",

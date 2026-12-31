@@ -10,7 +10,7 @@ test('eight apps, unique slugs', () => {
   assert.equal(new Set(data.apps.map(a => a.slug)).size, 8);
 });
 test('all urls are https', () => {
-  for (const a of data.apps) for (const k of ['siteUrl','repoUrl','releasesUrl']) assert.ok(a[k].startsWith('https://'), `${a.slug} ${k}`);
+  for (const a of data.apps) for (const k of ['siteUrl','repoUrl','releasesUrl']) if(a[k]!=null)assert.ok(a[k].startsWith('https://'), `${a.slug} ${k}`);
 });
 test('icons exist in public', () => {
   for (const a of data.apps) assert.ok(existsSync(join(root, 'public', a.icon)), a.icon);
@@ -24,6 +24,6 @@ test('each app has features, tags, version', () => {
     if (a.android !== null) assert.match(a.android.version, /^v\d+\.\d+\.\d+$/);
   }
 });
-test('only 3bot-notes may contain note in its slug', () => {
-  assert.ok(!data.apps.some(a => a.slug.includes('note') && a.slug !== '3bot-notes'));
+test('only notes may contain note in its slug', () => {
+  assert.ok(!data.apps.some(a => a.slug.includes('note') && a.slug !== 'notes'));
 });

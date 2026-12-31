@@ -1,8 +1,8 @@
 {
   "apps": [
     {
-      "accentColor": "#00D8F5",
-      "description": "بطاقة 3bot الشخصية الذكية: كل حساباتك وطرق التواصل معك في صفحة واحدة أنيقة، برمز QR وحفظ جهة اتصال، وبياناتك محفوظة في متصفحك فقط.",
+      "accentColor": "#8B5CF6",
+      "description": "بطاقة شخصية الذكية: كل حساباتك وطرق التواصل معك في صفحة واحدة أنيقة، برمز QR وحفظ جهة اتصال، وبياناتك محفوظة في متصفحك فقط.",
       "features": [
         "بطاقة هوية بصورة شخصية ونبذة ومعرف",
         "ست حسابات اجتماعية بروابط مباشرة: واتساب وسناب شات وإنستغرام وإكس وتيليغرام وتيك توك",
@@ -11,26 +11,70 @@
         "إدخال ذكي يستخرج اسم المستخدم من رابط الحساب الكامل تلقائيًا",
         "بياناتك محفوظة في متصفحك فقط دون أي خادم"
       ],
-      "icon": "/icons/myid.webp",
-      "nameAr": "بطاقة 3bot",
-      "nameEn": "بطاقة 3bot",
+      "icon": "/icons/card.webp",
+      "nameAr": "بطاقة",
+      "nameEn": "3bot Card",
       "releasesUrl": "https://github.com/lla8ll/3bot/releases",
       "repoUrl": "https://github.com/lla8ll/3bot",
       "siteUrl": "https://3bot.dev/MyID",
-      "slug": "myid",
+      "slug": "card",
       "tagline": "كل حساباتك وطرق التواصل معك في صفحة واحدة أنيقة",
       "tags": [
         "تواصل",
         "بطاقة شخصية",
         "QR",
-        "روابط"
+        "روابط",
+        "مفتوح المصدر"
       ],
       "updatedAt": "2026-12-31",
       "version": "v1.0.0",
-      "android": null
+      "android": null,
+      "id": "card",
+      "category": "اجتماعي",
+      "published": true,
+      "order": 1,
+      "keywords": [
+        "تواصل",
+        "بطاقة شخصية",
+        "QR",
+        "روابط",
+        "3bot Card",
+        "بطاقة"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/card-desktop.webp",
+          "alt": "واجهة بطاقة على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/card-mobile.webp",
+          "alt": "واجهة بطاقة على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": false
+      },
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "privacy": {
+        "storage": "local",
+        "accountRequired": false,
+        "description": "تُحفظ البطاقة محليًا. يُنشأ رمز QR في المتصفح. يتضمن رابط المشاركة بيانات البطاقة، فراجعه قبل إرساله."
+      },
+      "license": "MIT",
+      "previewUrl": "/MyID/"
     },
     {
-      "accentColor": "#0B98F9",
+      "accentColor": "#3B82F6",
       "description": "مدونة اجتماعية عربية تعتمد على خادم للحسابات والمحتوى: منشورات وصور وفيديو واستطلاعات ومجتمعات ورسائل خاصة وصفحات شخصية.",
       "features": [
         "وسائط متعددة",
@@ -50,18 +94,17 @@
         "متابعة",
         "كتم وحظر وبلاغ حساب"
       ],
-      "icon": "/icons/3bot-blog.webp",
-      "nameAr": "مدونة 3bot",
+      "icon": "/icons/blog.webp",
+      "nameAr": "مدونة",
       "nameEn": "3bot Blog",
       "privacyUrl": "https://blog.3bot.dev/privacy.html",
       "releasesUrl": "https://github.com/lla8ll/3bot-blog/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-blog",
       "siteUrl": "https://blog.3bot.dev",
-      "slug": "3bot-blog",
+      "slug": "blog",
       "tagline": "مدونة اجتماعية عربية",
       "tags": [
         "PWA",
-        "أندرويد",
         "اجتماعي",
         "مفتوح المصدر"
       ],
@@ -72,11 +115,57 @@
         "publishedAt": "2026-12-25",
         "apk": "https://github.com/lla8ll/3bot-blog/releases/download/v2.17.0/app-release-signed.apk",
         "aab": "https://github.com/lla8ll/3bot-blog/releases/download/v2.17.0/app-release-bundle.aab",
-        "apkBytes": 3585814
-      }
+        "apkBytes": 3585814,
+        "available": true,
+        "status": "إصدار رسمي سابق لتجديد الهوية"
+      },
+      "id": "blog",
+      "category": "اجتماعي",
+      "published": true,
+      "order": 2,
+      "keywords": [
+        "PWA",
+        "أندرويد",
+        "اجتماعي",
+        "مفتوح المصدر",
+        "3bot Blog",
+        "مدونة"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/blog-desktop.webp",
+          "alt": "واجهة مدونة على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/blog-mobile.webp",
+          "alt": "واجهة مدونة على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": false
+      },
+      "platforms": [
+        "Web",
+        "PWA",
+        "Android"
+      ],
+      "privacy": {
+        "storage": "server",
+        "accountRequired": true,
+        "description": "المدونة تعتمد على خادم للحسابات والمحتوى والوسائط؛ راجع سياسة الخصوصية قبل النشر."
+      },
+      "license": "MIT",
+      "previewUrl": "http://localhost:3102/"
     },
     {
-      "accentColor": "#CB16FB",
+      "accentColor": "#FACC15",
       "description": "دفتر ملاحظات كلاسيكي على ورق أصفر مسطّر بغلاف داكن أو فاتح، ببيانات محفوظة على جهازك، مع حفظ تلقائي فوري وبحث فوري وتثبيت الملاحظات واستعادة المحذوفة ومشاركتها ونقل الدفتر بين الأجهزة.",
       "features": [
         "حفظ تلقائي فوري",
@@ -90,18 +179,17 @@
         "إنقاذ البيانات عند تلف التخزين",
         "ترحيل محافظ للبيانات"
       ],
-      "icon": "/icons/3bot-notes.webp",
-      "nameAr": "3bot-notes",
-      "nameEn": "3bot-notes",
+      "icon": "/icons/notes.webp",
+      "nameAr": "ملاحظة",
+      "nameEn": "3bot Notes",
       "privacyUrl": "https://notes.3bot.dev/privacy.html",
       "releasesUrl": "https://github.com/lla8ll/3bot-notes/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-notes",
       "siteUrl": "https://notes.3bot.dev",
-      "slug": "3bot-notes",
-      "tagline": "دفتر ملاحظات كلاسيكي بهوية 3bot",
+      "slug": "notes",
+      "tagline": "دوّن أفكارك وابحث فيها على ورق أصفر مسطّر",
       "tags": [
         "PWA",
-        "أندرويد",
         "يعمل دون اتصال",
         "مفتوح المصدر"
       ],
@@ -112,11 +200,57 @@
         "publishedAt": "2026-12-26",
         "apk": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.1/app-release-signed.apk",
         "aab": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.1/app-release-bundle.aab",
-        "apkBytes": 3884822
-      }
+        "apkBytes": 3884822,
+        "available": true,
+        "status": "إصدار رسمي سابق لتجديد الهوية"
+      },
+      "id": "notes",
+      "category": "الإنتاجية",
+      "published": true,
+      "order": 3,
+      "keywords": [
+        "PWA",
+        "أندرويد",
+        "يعمل دون اتصال",
+        "مفتوح المصدر",
+        "3bot Notes",
+        "ملاحظة"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/notes-desktop.webp",
+          "alt": "واجهة ملاحظة على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/notes-mobile.webp",
+          "alt": "واجهة ملاحظة على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": true
+      },
+      "platforms": [
+        "Web",
+        "PWA",
+        "Android"
+      ],
+      "privacy": {
+        "storage": "local",
+        "accountRequired": false,
+        "description": "تُحفظ البيانات في متصفحك. استخدم التصدير للاحتفاظ بنسخة احتياطية. توجد مزامنة اختيارية مع رفيقي عند إعداد الحساب وتفعيلها؛ لا يلزم حساب للاستخدام المحلي."
+      },
+      "license": "MIT",
+      "previewUrl": "http://localhost:3103/"
     },
     {
-      "accentColor": "#07F7F9",
+      "accentColor": "#00D9FF",
       "description": "حفظ النصوص ونسخها وتعديلها محليًا على جهازك دون حساب أو قاعدة بيانات خارجية، مع بحث فوري ونسخ احتياطي.",
       "features": [
         "إضافة سريعة",
@@ -135,18 +269,17 @@
         "تصدير نص منفرد",
         "توافق مع اختصارات آيفون"
       ],
-      "icon": "/icons/hafizati.webp",
-      "nameAr": "حافظتي",
-      "nameEn": "hafizati",
+      "icon": "/icons/clipboard.webp",
+      "nameAr": "حافظة",
+      "nameEn": "3bot Clipboard",
       "privacyUrl": "https://github.com/lla8ll/hafizati/blob/main/README.md#الخصوصية-وحفظ-البيانات",
       "releasesUrl": "https://github.com/lla8ll/hafizati/releases",
       "repoUrl": "https://github.com/lla8ll/hafizati",
       "siteUrl": "https://hafizati.3bot.dev",
-      "slug": "hafizati",
-      "tagline": "حافظة نصوصك المحلية",
+      "slug": "clipboard",
+      "tagline": "احفظ نصوصك المتكررة وانسخها بلمسة واحدة",
       "tags": [
         "PWA",
-        "أندرويد",
         "يعمل دون اتصال",
         "مفتوح المصدر"
       ],
@@ -157,11 +290,57 @@
         "publishedAt": "2026-12-28",
         "apk": "https://github.com/lla8ll/hafizati/releases/download/v1.0.3/hafizati-1.0.3.apk",
         "aab": "https://github.com/lla8ll/hafizati/releases/download/v1.0.3/hafizati-1.0.3.aab",
-        "apkBytes": 3532566
-      }
+        "apkBytes": 3532566,
+        "available": true,
+        "status": "إصدار رسمي سابق لتجديد الهوية"
+      },
+      "id": "clipboard",
+      "category": "الإنتاجية",
+      "published": true,
+      "order": 4,
+      "keywords": [
+        "PWA",
+        "أندرويد",
+        "يعمل دون اتصال",
+        "مفتوح المصدر",
+        "3bot Clipboard",
+        "حافظة"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/clipboard-desktop.webp",
+          "alt": "واجهة حافظة على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/clipboard-mobile.webp",
+          "alt": "واجهة حافظة على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": true
+      },
+      "platforms": [
+        "Web",
+        "PWA",
+        "Android"
+      ],
+      "privacy": {
+        "storage": "local",
+        "accountRequired": false,
+        "description": "تُحفظ البيانات في متصفحك. استخدم التصدير للاحتفاظ بنسخة احتياطية."
+      },
+      "license": "MIT",
+      "previewUrl": "http://localhost:3104/"
     },
     {
-      "accentColor": "#F5A623",
+      "accentColor": "#22C55E",
       "description": "حاسبة عربية للراتب والالتزامات الشهرية والديون والأقساط والمصاريف اليومية، تحسب المتبقي ونصيب اليوم حتى الراتب القادم. بياناتها محلية على الجهاز، وتعمل دون اتصال بعد أول زيارة، وقابلة للتثبيت كتطبيق PWA، مع نسخ احتياطي ونقل آمن للبيانات عبر ملف JSON.",
       "features": [
         "إعدادات الراتب",
@@ -172,18 +351,17 @@
         "بدء شهر جديد",
         "النسخ الاحتياطي ونقل البيانات"
       ],
-      "icon": "/icons/3bot-salary.webp",
-      "nameAr": "حاسبة الراتب والالتزامات",
-      "nameEn": "3bot Salary",
+      "icon": "/icons/budget.webp",
+      "nameAr": "ميزانية",
+      "nameEn": "3bot Budget",
       "privacyUrl": "https://github.com/lla8ll/3bot-salary/blob/main/README.md#الخصوصية-والبيانات-المحلية",
       "releasesUrl": "https://github.com/lla8ll/3bot-salary/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-salary",
       "siteUrl": "https://salary.3bot.dev",
-      "slug": "3bot-salary",
+      "slug": "budget",
       "tagline": "راتبك والتزاماتك ونصيب كل يوم من المتبقي",
       "tags": [
         "PWA",
-        "أندرويد",
         "يعمل دون اتصال",
         "بيانات محلية",
         "مفتوح المصدر"
@@ -195,12 +373,59 @@
         "publishedAt": "2026-12-27",
         "apk": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.0/3bot-Salary-v1.1.0.apk",
         "aab": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.0/3bot-Salary-v1.1.0.aab",
-        "apkBytes": 3974930
-      }
+        "apkBytes": 3974930,
+        "available": true,
+        "status": "إصدار رسمي سابق لتجديد الهوية"
+      },
+      "id": "budget",
+      "category": "المالية",
+      "published": true,
+      "order": 5,
+      "keywords": [
+        "PWA",
+        "أندرويد",
+        "يعمل دون اتصال",
+        "بيانات محلية",
+        "مفتوح المصدر",
+        "3bot Budget",
+        "ميزانية"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/budget-desktop.webp",
+          "alt": "واجهة ميزانية على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/budget-mobile.webp",
+          "alt": "واجهة ميزانية على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": true
+      },
+      "platforms": [
+        "Web",
+        "PWA",
+        "Android"
+      ],
+      "privacy": {
+        "storage": "local",
+        "accountRequired": false,
+        "description": "تُحفظ البيانات في متصفحك. استخدم التصدير للاحتفاظ بنسخة احتياطية. توجد مزامنة اختيارية مع رفيقي عند إعداد الحساب وتفعيلها؛ لا يلزم حساب للاستخدام المحلي."
+      },
+      "license": "MIT",
+      "previewUrl": "http://localhost:3105/"
     },
     {
-      "accentColor": "#0FB5A8",
-      "description": "تطبيق العائلة داخل رفيقي: أفراد العائلة ومهام اليوم والمقاضي وميزانية البيت والأبناء والصحة والذكريات والوثائق والطوارئ — كل العائلة في مكان واحد، ببيانات محلية على جهازك.",
+      "accentColor": "#EC4899",
+      "description": "أفراد العائلة ومهام اليوم والمقاضي وميزانية البيت والأبناء والصحة والذكريات والوثائق والطوارئ — كل العائلة في مكان واحد، ببيانات محلية على جهازك.",
       "features": [
         "أفراد العائلة",
         "مهام اليوم",
@@ -212,12 +437,12 @@
         "الوثائق والطوارئ"
       ],
       "icon": "/icons/family.webp",
-      "nameAr": "عائلتي",
-      "nameEn": "Family",
-      "privacyUrl": "https://rafeqi.3bot.dev/privacy.html",
-      "releasesUrl": "https://github.com/lla8ll/rafeqi/releases",
-      "repoUrl": "https://github.com/lla8ll/rafeqi",
-      "siteUrl": "https://rafeqi.3bot.dev/apps/family/",
+      "nameAr": "عائلة",
+      "nameEn": "3bot Family",
+      "privacyUrl": "https://3bot.dev/privacy/",
+      "releasesUrl": null,
+      "repoUrl": "https://github.com/lla8ll/3bot",
+      "siteUrl": "https://3bot.dev/family",
       "slug": "family",
       "tagline": "بيتنا — كل العائلة في مكان واحد",
       "tags": [
@@ -228,11 +453,54 @@
       ],
       "updatedAt": "2026-12-31",
       "version": null,
-      "android": null
+      "android": null,
+      "id": "family",
+      "category": "العائلة",
+      "published": true,
+      "order": 6,
+      "keywords": [
+        "PWA",
+        "عائلة",
+        "يعمل دون اتصال",
+        "مفتوح المصدر",
+        "3bot Family",
+        "عائلة"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/family-desktop.webp",
+          "alt": "واجهة عائلة على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/family-mobile.webp",
+          "alt": "واجهة عائلة على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": true
+      },
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "privacy": {
+        "storage": "local",
+        "accountRequired": false,
+        "description": "تُحفظ بياناتك في هذا المتصفح على جهازك. يمكنك تصدير نسخة مشفّرة واستعادتها في التطبيق نفسه."
+      },
+      "license": "MIT",
+      "previewUrl": "/family/"
     },
     {
-      "accentColor": "#7C3AED",
-      "description": "تطبيق الأهداف داخل رفيقي: حدّد هدفك وتتبّع تقدّمك يومًا بيوم، مع قوالب جاهزة ومدرب وعجلة حياة ومراجعات دورية — بياناتك محلية على جهازك.",
+      "accentColor": "#F97316",
+      "description": "حدّد هدفك وتتبّع تقدّمك يومًا بيوم، مع قوالب جاهزة ومدرب وعجلة حياة ومراجعات دورية — بياناتك محلية على جهازك.",
       "features": [
         "قوالب الأهداف",
         "المدرب",
@@ -241,12 +509,12 @@
         "تتبع التقدم اليومي"
       ],
       "icon": "/icons/goals.webp",
-      "nameAr": "أهدافي",
-      "nameEn": "Goals",
-      "privacyUrl": "https://rafeqi.3bot.dev/privacy.html",
-      "releasesUrl": "https://github.com/lla8ll/rafeqi/releases",
-      "repoUrl": "https://github.com/lla8ll/rafeqi",
-      "siteUrl": "https://rafeqi.3bot.dev/apps/goals/",
+      "nameAr": "أهداف",
+      "nameEn": "3bot Goals",
+      "privacyUrl": "https://3bot.dev/privacy/",
+      "releasesUrl": null,
+      "repoUrl": "https://github.com/lla8ll/3bot",
+      "siteUrl": "https://3bot.dev/objectives",
       "slug": "goals",
       "tagline": "رحلتي — يوم جديد، خطوة جديدة",
       "tags": [
@@ -257,10 +525,53 @@
       ],
       "updatedAt": "2026-12-31",
       "version": null,
-      "android": null
+      "android": null,
+      "id": "goals",
+      "category": "الإنتاجية",
+      "published": true,
+      "order": 7,
+      "keywords": [
+        "PWA",
+        "أهداف",
+        "يعمل دون اتصال",
+        "مفتوح المصدر",
+        "3bot Goals",
+        "أهداف"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/goals-desktop.webp",
+          "alt": "واجهة أهداف على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/goals-mobile.webp",
+          "alt": "واجهة أهداف على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": true
+      },
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "privacy": {
+        "storage": "local",
+        "accountRequired": false,
+        "description": "تُحفظ بياناتك في هذا المتصفح على جهازك. يمكنك تصدير نسخة مشفّرة واستعادتها في التطبيق نفسه."
+      },
+      "license": "MIT",
+      "previewUrl": "/objectives/"
     },
     {
-      "accentColor": "#05C1FB",
+      "accentColor": "#14B8A6",
       "description": "عدّاد سرعة GPS عربي يعمل من المتصفح: فعّل GPS وابدأ القيادة لتتبّع سرعتك ومسافة رحلتك ومدتها على الخريطة، مع سجل رحلات وإدارة لمركباتك وتكاليفها. بياناتك محلية على جهازك دون حساب.",
       "features": [
         "عدّاد سرعة GPS مباشر",
@@ -271,30 +582,72 @@
         "نسخة احتياطية واستعادة",
         "بيانات محلية دون حساب"
       ],
-      "icon": "/icons/markabati.webp",
-      "nameAr": "مركباتي",
-      "nameEn": "Markabati",
-      "releasesUrl": "https://github.com/lla8ll/3bot/releases",
-      "repoUrl": "https://github.com/lla8ll/3bot",
+      "icon": "/icons/vehicles.webp",
+      "nameAr": "مركبات",
+      "nameEn": "3bot Vehicles",
+      "releasesUrl": null,
+      "repoUrl": null,
       "siteUrl": "https://3bot.dev/markabati/",
-      "slug": "markabati",
+      "slug": "vehicles",
       "tagline": "عدّاد سرعة GPS وتتبّع رحلات ومركبات",
       "tags": [
         "PWA",
         "GPS",
-        "بيانات محلية",
-        "مفتوح المصدر"
+        "بيانات محلية"
       ],
       "updatedAt": "2026-12-31",
       "version": null,
-      "android": null
+      "android": null,
+      "id": "vehicles",
+      "category": "المركبات",
+      "published": true,
+      "order": 8,
+      "keywords": [
+        "PWA",
+        "GPS",
+        "بيانات محلية",
+        "مفتوح المصدر",
+        "3bot Vehicles",
+        "مركبات"
+      ],
+      "screenshots": [
+        {
+          "kind": "desktop",
+          "width": 1280,
+          "height": 800,
+          "src": "/screenshots/vehicles-desktop.webp",
+          "alt": "واجهة مركبات على الكمبيوتر"
+        },
+        {
+          "kind": "mobile",
+          "width": 390,
+          "height": 844,
+          "src": "/screenshots/vehicles-mobile.webp",
+          "alt": "واجهة مركبات على الجوال"
+        }
+      ],
+      "web": {
+        "pwa": true,
+        "offline": false
+      },
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "privacy": {
+        "storage": "local",
+        "accountRequired": false,
+        "description": "تُحفظ البيانات في متصفحك. استخدم التصدير للاحتفاظ بنسخة احتياطية. الخرائط تحتاج اتصالًا بخادم خرائط؛ الموقع الجغرافي يتطلب إذنك."
+      },
+      "license": null,
+      "previewUrl": "/markabati/"
     }
   ],
   "site": {
     "email": "a.8@mail.com",
     "github": "https://github.com/lla8ll",
     "instagram": "https://www.instagram.com/lla8ll",
-    "name": "3bot AI",
+    "name": "3bot",
     "repoUrl": "https://github.com/lla8ll/3bot",
     "url": "https://3bot.dev"
   }

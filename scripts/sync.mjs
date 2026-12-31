@@ -135,7 +135,22 @@ export async function sync(path = catalog, get = github, write = false) {
   const data = JSON.parse(original);
   // Catalog listings without their own repository (sub-apps such as family
   // and goals, and markabati, hosted by this repo) pass through unchanged.
-  const apps = await Promise.all(data.apps.map(app => Object.hasOwn(rules, app.slug) ? refresh(app, get) : app));
+  const apps = await Promise.all(data.apps.map(async app => {
+    if (!app.id) return Object.hasOwn(rules,app.slug) ? refresh(app,get) : app;
+    if (!app.android || !app.published) return app;
+    const slug=app.repoUrl.split('/').pop();
+    check(/^[a-zA-Z0-9-]+$/.test(slug) && app.repoUrl==='https://github.com/lla8ll/'+slug,'Invalid repository');
+    const release=await get(slug,'releases/latest');
+    const manifest=JSON.parse(await get(slug,'contents/twa-manifest.json'));
+    const android=androidData({...app,slug},manifest,release);
+    check(android.apk && android.apkBytes,slug+' missing APK');
+    if(android.version===app.android.version){
+      check(android.apk===app.android.apk && android.apkBytes===app.android.apkBytes,'Release mismatch');
+      return app;
+    }
+    check(android.version.localeCompare(app.android.version,'en',{numeric:true})>0,'Release regression');
+    return {...app,android:{...android,available:false,status:'بانتظار مراجعة الإصدار'}};
+  }));
   const changed = apps.filter((a,i) => JSON.stringify(a) !== JSON.stringify(data.apps[i])).map(a => a.slug);
   if (write && changed.length) {
     const tmp = path + '.' + randomUUID();

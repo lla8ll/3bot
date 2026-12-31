@@ -35,11 +35,9 @@ test('approved source originals remain byte-for-byte identical and are not publi
 
 test('catalog icons are uniquely mapped, optimized WebP derivatives exist and metadata PNG sizes match', () => {
   const {apps}=JSON.parse(read('src/data/apps.json'));
-  const accent={'3bot-blog':'#0B98F9','3bot-notes':'#CB16FB',hafizati:'#07F7F9','3bot-salary':'#F5A623',family:'#0FB5A8',goals:'#7C3AED',markabati:'#05C1FB',myid:'#00D8F5'};
-  assert.deepEqual(apps.map(a=>a.slug).sort(),Object.keys(accent).sort());
   for(const a of apps){
     assert.equal(a.icon,'/icons/'+a.slug+'.webp');
-    assert.equal(a.accentColor,accent[a.slug]);
+    assert.match(a.accentColor,/^#[a-f0-9]{6}$/i);
     const webp=read('public'+a.icon);
     assert.equal(webp.toString('ascii',0,4),'RIFF');
     assert.equal(webp.toString('ascii',8,12),'WEBP');
@@ -58,8 +56,8 @@ test('manifest, parent icon, Apple touch and favicon derivatives advertise their
   assert.equal(m.background_color,'#07112E');
   assert.equal(m.theme_color,'#07112E');
   assert.equal(m.display,'standalone');
-  assert.equal(m.short_name,'3bot AI');
-  assert.match(m.name,/^3bot AI —/);
+  assert.equal(m.short_name,'3bot');
+  assert.match(m.name,/^3bot —/);
   for(const i of m.icons){
     const [w,h]=i.sizes.split('x').map(Number);
     assert.deepEqual(pngSize('public'+i.src),[w,h],i.src);

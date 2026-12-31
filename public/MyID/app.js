@@ -154,12 +154,20 @@ $("saveBtn").addEventListener("click",function(){
 });
 $("shareBtn").addEventListener("click",function(){
   var url=shareUrl();
-  if(navigator.share){navigator.share({title:"بطاقة 3bot",url:url}).catch(function(){});}
+  if(navigator.share){navigator.share({title:"بطاقة",url:url}).catch(function(){});}
   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast("تم نسخ رابط بطاقتك");});}
 });
 $("qrBtn").addEventListener("click",function(){
   var url=shareUrl();
-  $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data="+encodeURIComponent(url);
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    $("qrImg").src = qr.createDataURL(5, 20);
+  } catch {
+    toast("الرابط طويل جدًا للرمز. استخدم زر المشاركة.");
+    return;
+  }
   $("qrLink").textContent=url;
   $("qrModal").hidden=false;
 });
@@ -171,7 +179,7 @@ $("copyLinkBtn").addEventListener("click",function(){
 $("visitorToggle").addEventListener("click",function(){setVisitor(!visitor);window.scrollTo({top:0,behavior:"smooth"});});
 $("vcardBtn").addEventListener("click",function(){
   var s=collect();
-  var lines=["BEGIN:VCARD","VERSION:3.0","FN:"+(s.name||"بطاقة 3bot")];
+  var lines=["BEGIN:VCARD","VERSION:3.0","FN:"+(s.name||"بطاقة")];
   if(s.phone) lines.push("TEL;TYPE=CELL:+"+intlPhone(s.phone));
   if(s.email) lines.push("EMAIL:"+s.email);
   PLATFORMS.forEach(function(p){if(s[p.key]) lines.push("URL:"+p.url(s[p.key]));});

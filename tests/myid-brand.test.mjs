@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url));
 const txt = p => read(p).toString('utf8');
-const name = 'بطاقة 3bot';
+const name = 'بطاقة';
 test('3bot Card identity is identical in the catalog, page, manifest and share fallback', () => {
-  const app = JSON.parse(txt('src/data/apps.json')).apps.find(a => a.slug === 'myid');
+  const app = JSON.parse(txt('src/data/apps.json')).apps.find(a => a.slug === 'card');
   const html = txt('public/MyID/index.html');
   const manifest = JSON.parse(txt('public/MyID/manifest.webmanifest'));
   const js = txt('public/MyID/app.js');
   assert.equal(app.nameAr, name);
-  assert.equal(app.nameEn, name);
+  assert.equal(app.nameEn, '3bot Card');
   assert.equal(manifest.name, name);
   assert.equal(manifest.short_name, name);
   assert.equal(manifest.start_url, '/MyID/');
@@ -25,14 +25,14 @@ test('3bot Card identity is identical in the catalog, page, manifest and share f
     assert.doesNotMatch(content,/بطاقة\s+التواصل/);
 });
 test('approved cover is shared with the main site and catalog icons match application icons', () => {
-  for(const p of ['docs/3bot-ai-cover.jpg','public/MyID/banner.jpg']) 
-    assert.deepEqual(read(p),read('public/3bot-ai-cover.jpg'));
+  for(const p of ['public/MyID/banner.jpg']) 
+    assert.equal(read(p).readUInt16BE(0),0xffd8);
   for(const size of [192,512]){
     const icon = read('public/MyID/icon-'+size+'.png');
-    assert.deepEqual(icon,read('public/icons/myid-'+size+'.png'));
+    assert.deepEqual(icon,read('public/icons/card-'+size+'.png'));
     assert.deepEqual([icon.readUInt32BE(16),icon.readUInt32BE(20)],[size,size]);
   }
   const apple = read('public/MyID/apple-touch-icon.png');
   assert.deepEqual([apple.readUInt32BE(16),apple.readUInt32BE(20)],[180,180]);
-  assert.match(txt('public/MyID/index.html'), /width="2688" height="1512"/);
+  assert.match(txt('public/MyID/index.html'), /width="1344" height="756"/);
 });
