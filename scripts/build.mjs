@@ -60,6 +60,8 @@ export function build({
     "favicon.ico",
   ])
     cpSync(join(root, "public", name), join(stage, name));
+  // Public Android Digital Asset Links; use the reviewed explicit file only.
+  write(".well-known/assetlinks.json", readFileSync(join(root, "public/.well-known/assetlinks.json"), "utf8"));
   for (const dir of [
     "fonts",
     ...apps
@@ -105,7 +107,7 @@ export function build({
   const badges = (a) =>
     `<div class="badges">${a.version ? `<span>الويب <bdi>${esc(a.version)}</bdi></span>` : ""}${a.web.pwa === true ? "<span>قابل للتثبيت</span>" : ""}${a.web.offline === true ? "<span>دون اتصال</span>" : ""}${a.privacy.storage === "local" ? "<span>بيانات محلية</span>" : ""}${a.privacy.accountRequired === false ? "<span>دون حساب إلزامي</span>" : ""}${apk(a) ? `<span>أندرويد <bdi>${esc(a.android.version)}</bdi></span>` : ""}</div>`;
   const actions = (a, detail = false) =>
-    `<div class="actions">${link(open(a), 'افتح التطبيق ', "btn primary", !preview)}${!detail ? link("/apps/" + a.slug + "/", "التفاصيل", "btn") : ""}${link(a.repoUrl, "GitHub", "text-link", true)}${apk(a) ? link(apk(a), "تنزيل APK السابق", "btn", true) : ""}</div>`;
+    `<div class="actions">${link(open(a), 'افتح التطبيق ', "btn primary", !preview)}${!detail ? link("/apps/" + a.slug + "/", "التفاصيل", "btn") : ""}${link(a.repoUrl, "GitHub", "text-link", true)}${apk(a) ? link(apk(a), "تنزيل APK", "btn", true) : ""}</div>`;
   const card = (a) =>
     `<article class="app-card accent-${a.slug}" data-app="${a.id}" data-category="${esc(a.category)}" data-search="${esc([a.nameAr, a.nameEn, a.tagline, a.description, ...a.keywords].join(" "))}" data-offline="${a.web.offline === true}" data-pwa="${a.web.pwa === true}" data-local="${a.privacy.storage === "local"}" data-account="${a.privacy.accountRequired === false}" data-android="${Boolean(apk(a))}"><div class="card-heading">${icon(a)}<div><span class="eyebrow">${esc(a.category)}</span><h3><a href="/apps/${a.slug}/"><bdi>${esc(a.nameAr)}</bdi></a></h3></div></div><p class="card-description">${esc(a.tagline)}</p>${badges(a)}${actions(a)}</article>`;
   const nav = (path) =>
@@ -214,7 +216,7 @@ export function build({
   }
   const downloads = apps.filter(apk),
     total = downloads.reduce((n, a) => n + a.android.apkBytes, 0);
-  const android = `<section class="section prose"><span class="eyebrow">أدواتك معك أينما كنت</span><h1>تحميل أندرويد</h1><p class="lead">حزم APK الرسمية السابقة لتجديد الهوية. قد تظهر الأسماء والأيقونات السابقة بعد التثبيت.</p>${downloads.length ? `<p>${downloads.length} تطبيقات · ${(total / 1048576).toFixed(2)} ميجابايت</p><div class="app-grid">${downloads.map((a) => `<article class="app-card">${icon(a)}<h2>${esc(a.nameAr)}</h2><p>${esc(a.tagline)}</p><p>أندرويد <bdi>${esc(a.android.version)}</bdi> · ${(a.android.apkBytes / 1048576).toFixed(2)} ميجابايت</p><code>${esc(a.android.apk.split("/").pop())}</code>${a.android.publishedAt ? `<time>${esc(a.android.publishedAt)}</time>` : ""}${link(apk(a), "تحميل APK", "btn primary", true)}${link(a.releasesUrl + "/tag/" + a.android.apk.split("/").at(-2), "صفحة الإصدار الرسمية", "text-link", true)}</article>`).join("")}</div>` : '<div class="empty-state"><h2>حزم الهوية الجديدة قيد التجهيز</h2><p>لا توجد حزم APK رسمية متاحة هنا حاليًا. يمكنك استخدام تطبيقات الويب إلى حين اكتمال البناء والتوقيع.</p><a class="btn primary" href="/#apps">استكشف تطبيقات الويب</a></div>'}<details><summary>كيفية تثبيت التطبيق على أندرويد</summary><ol><li>تحقّق من المستودع الرسمي واسم الملف وإصداره قبل التنزيل.</li><li>نزّل ملف APK على جهازك، ثم افتحه.</li><li>اسمح بالتثبيت من هذا المصدر عند الحاجة، وألغِ الإذن بعد التثبيت.</li><li>اقرأ الأذونات المطلوبة. تغيير معرّف التطبيق يعني تثبيتًا جديدًا؛ احتفظ بنسخة احتياطية من بياناتك.</li></ol></details></section>`;
+  const android = `<section class="section prose"><span class="eyebrow">أدواتك معك أينما كنت</span><h1>تحميل أندرويد</h1><p class="lead">حزم APK الرسمية الموقّعة لتطبيقات 3bot. تحقّق من المصدر والإصدار قبل التثبيت.</p>${downloads.length ? `<p>${downloads.length} تطبيقات · ${(total / 1048576).toFixed(2)} ميجابايت</p><div class="app-grid">${downloads.map((a) => `<article class="app-card">${icon(a)}<h2>${esc(a.nameAr)}</h2><p>${esc(a.tagline)}</p><p>أندرويد <bdi>${esc(a.android.version)}</bdi> · ${(a.android.apkBytes / 1048576).toFixed(2)} ميجابايت</p><code>${esc(a.android.apk.split("/").pop())}</code>${a.android.publishedAt ? `<time>${esc(a.android.publishedAt)}</time>` : ""}${link(apk(a), "تحميل APK", "btn primary", true)}${link(a.releasesUrl + "/tag/" + a.android.apk.split("/").at(-2), "صفحة الإصدار الرسمية", "text-link", true)}</article>`).join("")}</div>` : '<div class="empty-state"><h2>حزم الهوية الجديدة قيد التجهيز</h2><p>لا توجد حزم APK رسمية متاحة هنا حاليًا. يمكنك استخدام تطبيقات الويب إلى حين اكتمال البناء والتوقيع.</p><a class="btn primary" href="/#apps">استكشف تطبيقات الويب</a></div>'}<details><summary>كيفية تثبيت التطبيق على أندرويد</summary><ol><li>تحقّق من المستودع الرسمي واسم الملف وإصداره قبل التنزيل.</li><li>نزّل ملف APK على جهازك، ثم افتحه.</li><li>اسمح بالتثبيت من هذا المصدر عند الحاجة، وألغِ الإذن بعد التثبيت.</li><li>اقرأ الأذونات المطلوبة. تغيير معرّف التطبيق يعني تثبيتًا جديدًا؛ احتفظ بنسخة احتياطية من بياناتك.</li></ol></details></section>`;
   write(
     "android/index.html",
     layout({

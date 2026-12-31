@@ -1,0 +1,50 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.threebot.card",
+      "sha256_cert_fingerprints": [
+        "C8:41:F8:45:C2:16:EC:8E:B8:53:9F:E7:7E:5A:21:6C:01:43:7B:51:D2:92:32:C1:F8:1F:8B:67:D0:7B:B8:AC"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.threebot.family",
+      "sha256_cert_fingerprints": [
+        "9E:F8:69:98:DF:1E:AD:82:89:FA:52:96:C9:FE:61:7B:C2:61:25:66:B4:96:FC:3A:F6:75:25:8F:A3:80:B9:86"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.threebot.goals",
+      "sha256_cert_fingerprints": [
+        "3A:BB:D5:B1:9B:22:AE:7F:CF:DB:31:0F:F6:96:39:BF:4A:92:BD:53:BB:30:A8:10:88:24:66:9A:4C:D0:E0:1D"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.threebot.vehicles",
+      "sha256_cert_fingerprints": [
+        "AC:75:5A:6E:92:7E:4C:BE:14:D5:42:51:7D:C0:D6:92:F0:41:96:0C:FD:94:13:F4:E8:D7:6B:43:45:88:53:29"
+      ]
+    }
+  }
+]
