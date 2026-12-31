@@ -9,9 +9,9 @@ PUBLIC = ROOT / "public"
 ICONS = PUBLIC / "icons"
 NAVY = "#07112E"
 LANCZOS = Image.Resampling.LANCZOS
-APPS = ("rafeqi", "3bot-blog", "3bot-notes", "hafizati", "3bot-salary")
+APPS = ("rafeqi", "3bot-blog", "3bot-notes", "hafizati", "3bot-salary", "myid")
 # Approved originals keep their source format; Salary was approved as JPEG.
-EXT = {"3bot-salary": "jpg"}
+EXT = {"3bot-salary": "jpg", "myid": "jpg"}
 
 def source(name):
     with Image.open(SOURCE / name) as original:
@@ -63,9 +63,15 @@ for app in APPS:
     for size in (192, 512):
         png(square(icon, size).convert("RGB"), ICONS / f"{app}-{size}.png")
 
+myid = source("myid.jpg")
+for size in (192, 512):
+    png(square(myid, size).convert("RGB"), PUBLIC / "MyID" / f"icon-{size}.png")
+png(square(myid, 180).convert("RGB"), PUBLIC / "MyID" / "apple-touch-icon.png")
+square(myid, 1024).convert("RGB").save(PUBLIC / "MyID" / "icon.jpg", format="JPEG", quality=90, optimize=True)
+
 logo = parent
 webp(fit(logo, 384, 384), ICONS / "brand-logo.webp", quality=85)
-# Open Graph uses the approved five-app cover, centre-cropped to 1200x630.
+# Open Graph uses the approved 3bot ecosystem cover, centre-cropped to 1200x630.
 with Image.open(PUBLIC / "3bot-ai-cover.jpg") as cover:
     cover = cover.convert("RGB")
     target = 1200 / 630

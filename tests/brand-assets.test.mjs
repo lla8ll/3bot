@@ -20,6 +20,7 @@ const originals={
   '3bot-notes.png':'8fe4933a6d8fc4ed10087ee504ce97253102953034387adb59650364aa94b5c2',
   'hafizati.png':'9e69a3231012c9d438ebcae3b4e3e6e9e095ce856bb037072007be4ce11e7b0a',
   '3bot-salary.jpg':'74f6867e28801ae1c8adabd8d95de4790aa416fa1bf0663689234c3a3f58732e',
+  'myid.jpg':'ed493727a97a02d4d768f086a19fb23d7edb2bc5057c46cdeb869e3273829982',
   'references/3bot-logo.png':'bb6d8610a43ea478f7e1422a43a6fd0ccabf0fc71b3b97f0663bc5b0d241d09a'
 };
 
@@ -29,7 +30,7 @@ test('approved source originals remain byte-for-byte identical and are not publi
     assert.ok(!existsSync(new URL('public/assets/brand/originals/'+name,base)));
   }
   assert.ok(!existsSync(new URL('assets/brand/originals/references/3bot-note.png',base)));
-  assert.equal(Object.keys(originals).length,8);
+  assert.equal(Object.keys(originals).length,9);
 });
 
 test('catalog icons are uniquely mapped, optimized WebP derivatives exist and metadata PNG sizes match', () => {

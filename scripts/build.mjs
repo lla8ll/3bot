@@ -135,7 +135,7 @@ function card(a) {
 }
 const homeBody = `
 <section class="hero">
-  <img class="hero-cover" src="/3bot-ai-cover.jpg" alt="غلاف 3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك، مفتوح المصدر برخصة MIT" width="1242" height="699">
+  <img class="hero-cover" src="/3bot-ai-cover.jpg" alt="غلاف 3bot AI — تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك، مفتوح المصدر برخصة MIT" width="2688" height="1512">
   <h1><bdi>3bot AI</bdi></h1>
   <p class="lead">تطبيقات عربية صغيرة وسريعة وتحترم خصوصيتك</p>
   <div class="actions center">
