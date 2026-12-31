@@ -114,3 +114,12 @@ for (const [id, route] of [['family','family'], ['goals','objectives']]) {
       assert.ok(read('dist/sw.js').includes(JSON.stringify(url)))
   })
 }
+
+test('four independent Android associations are published exactly and current download copy is accurate', () => {
+  const expected = JSON.parse(read('public/.well-known/assetlinks.json'));
+  assert.deepEqual(JSON.parse(read('dist/.well-known/assetlinks.json')), expected);
+  assert.deepEqual(expected.map(a => a.target.package_name).sort(), ['dev.threebot.card','dev.threebot.family','dev.threebot.goals','dev.threebot.vehicles']);
+  assert.equal(new Set(expected.flatMap(a => a.target.sha256_cert_fingerprints)).size, 4);
+  assert.doesNotMatch(read('dist/android/index.html'), /حزم APK الرسمية السابقة لتجديد الهوية/);
+  assert.doesNotMatch(read('dist/index.html'), /تنزيل APK السابق/);
+});
