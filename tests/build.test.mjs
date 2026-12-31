@@ -8,14 +8,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync('node', ['scripts/build.mjs'], { cwd: root });
 test('home page generated with all apps', () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
-  for (const name of ['مدونة 3bot','3bot-notes','حافظتي','حاسبة الراتب والالتزامات','3bot Salary','عائلتي','أهدافي','مركباتي']) assert.ok(html.includes(name), name);
+  for (const name of ['مدونة 3bot','3bot-notes','حافظتي','حاسبة الراتب والالتزامات','3bot Salary','عائلتي','أهدافي','مركباتي','بطاقة التواصل']) assert.ok(html.includes(name), name);
   assert.ok(html.includes('a.8@mail.com'));
   assert.match(html,/<h1><bdi>3bot AI<\/bdi><\/h1>/);
   assert.match(html,/<title>3bot AI —/);
   assert.match(html,/property="og:site_name" content="3bot AI"/);
 });
 test('app, about, privacy, 404 pages generated', () => {
-  for (const p of ['apps/family/index.html','apps/goals/index.html','apps/markabati/index.html','apps/3bot-blog/index.html','apps/3bot-notes/index.html','apps/hafizati/index.html','apps/3bot-salary/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
+  for (const p of ['apps/family/index.html','apps/goals/index.html','apps/markabati/index.html','apps/myid/index.html','apps/3bot-blog/index.html','apps/3bot-notes/index.html','apps/hafizati/index.html','apps/3bot-salary/index.html','about/index.html','privacy/index.html','404.html','sitemap.xml','robots.txt','manifest.webmanifest','sw.js'])
     assert.ok(existsSync(join(root, 'dist', p)), p);
 });
 
@@ -106,7 +106,7 @@ test('header and hero use approved logo and wide cover; visual metadata points t
   assert.match(home,/href="\/icons\/favicon-32\.png"/);
   assert.match(home,/href="\/icons\/icon-180\.png"/);
   assert.ok(!existsSync(join(root,'dist','assets','brand','originals')));
-  for (const slug of ['3bot-blog','3bot-notes','hafizati','3bot-salary','family','goals','markabati']) {
+  for (const slug of ['3bot-blog','3bot-notes','hafizati','3bot-salary','family','goals','markabati','myid']) {
     const detail=readFileSync(join(root,'dist/apps',slug,'index.html'),'utf8');
     assert.ok(detail.includes('/icons/'+slug+'-512.png'));
     assert.match(detail,/property="og:image:width" content="512"/);

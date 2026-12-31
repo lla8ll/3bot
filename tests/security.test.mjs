@@ -8,7 +8,7 @@ const reject = (change, field) => {
   change(data);
   assert.throws(() => validateCatalog(data), {message:'Invalid catalog field: '+field});
 };
-test('catalog accepts the seven approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
+test('catalog accepts the eight approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
   assert.doesNotThrow(() => validateCatalog(catalog));
   reject(d=>d.apps[0].slug='../../outside','slug');
   reject(d=>d.apps[1].slug=d.apps[0].slug,'slug');
@@ -58,5 +58,16 @@ test('markabati app gets scoped headers for GPS and map tiles', () => {
   const headers = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
   assert.match(headers['Content-Security-Policy'], /tile\.openstreetmap\.org/);
   assert.equal(headers['Permissions-Policy'], 'geolocation=(self), microphone=(), camera=()');
+  assert.equal(headers['X-Frame-Options'], 'DENY');
+});
+
+test('myid app gets scoped headers for its QR image host', () => {
+  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+  const rule = config.headers.find(h => h.source === '/MyID/(.*)');
+  assert.ok(rule, 'missing the scoped /MyID header rule');
+  assert.ok(config.headers.indexOf(rule) > config.headers.findIndex(h => h.source === '/(.*)'),
+    'the scoped rule must come after the global rule: on Vercel the last matching rule wins per header key');
+  const headers = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
+  assert.match(headers['Content-Security-Policy'], /api\.qrserver\.com/);
   assert.equal(headers['X-Frame-Options'], 'DENY');
 });

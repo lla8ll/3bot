@@ -6,10 +6,11 @@ const sites = {
   '3bot-salary': 'https://salary.3bot.dev',
   family: 'https://rafeqi.3bot.dev/apps/family/',
   goals: 'https://rafeqi.3bot.dev/apps/goals/',
-  markabati: 'https://3bot.dev/markabati/'
+  markabati: 'https://3bot.dev/markabati/',
+  myid: 'https://3bot.dev/MyID',
 };
 // The repository each app's code lives in. Family and Goals are sections of
-// Rafeqi; Markabati is hosted by this very repository.
+// Rafeqi; Markabati and MyID are hosted by this very repository.
 const repos = {
   '3bot-blog': '3bot-blog',
   '3bot-notes': '3bot-notes',
@@ -17,7 +18,8 @@ const repos = {
   '3bot-salary': '3bot-salary',
   family: 'rafeqi',
   goals: 'rafeqi',
-  markabati: '3bot'
+  markabati: '3bot',
+  myid: '3bot'
 };
 // Apps whose privacy page lives on their parent app's site, not at their
 // own catalog URL.

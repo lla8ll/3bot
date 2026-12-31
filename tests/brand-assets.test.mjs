@@ -34,7 +34,7 @@ test('approved source originals remain byte-for-byte identical and are not publi
 
 test('catalog icons are uniquely mapped, optimized WebP derivatives exist and metadata PNG sizes match', () => {
   const {apps}=JSON.parse(read('src/data/apps.json'));
-  const accent={'3bot-blog':'#0B98F9','3bot-notes':'#CB16FB',hafizati:'#07F7F9','3bot-salary':'#F5A623',family:'#0FB5A8',goals:'#7C3AED',markabati:'#05C1FB'};
+  const accent={'3bot-blog':'#0B98F9','3bot-notes':'#CB16FB',hafizati:'#07F7F9','3bot-salary':'#F5A623',family:'#0FB5A8',goals:'#7C3AED',markabati:'#05C1FB',myid:'#00D8F5'};
   assert.deepEqual(apps.map(a=>a.slug).sort(),Object.keys(accent).sort());
   for(const a of apps){
     assert.equal(a.icon,'/icons/'+a.slug+'.webp');
