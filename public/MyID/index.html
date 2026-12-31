@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقة التواصل — 3bot</title>
+<meta name="description" content="بطاقة التواصل الشخصية من 3bot: كل حساباتك وطرق التواصل معك في صفحة واحدة أنيقة.">
+<link rel="canonical" href="https://3bot.dev/MyID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="بطاقة التواصل — 3bot">
+<meta property="og:description" content="كل حساباتك وطرق التواصل معك في صفحة واحدة.">
+<meta property="og:url" content="https://3bot.dev/MyID">
+<meta property="og:image" content="https://3bot.dev/MyID/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بطاقة التواصل — 3bot">
+<meta name="twitter:description" content="كل حساباتك وطرق التواصل معك في صفحة واحدة.">
+<meta name="twitter:image" content="https://3bot.dev/MyID/banner.jpg">
+<meta name="theme-color" content="#07112E">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-icon" src="icon-512.png" alt="بطاقة التواصل">
+    <span class="brand-title">بطاقة التواصل</span>
+  </div>
+  <div class="top-actions">
+    <button id="visitorToggle" class="btn btn-ghost" type="button">معاينة كزائر</button>
+    <button id="qrBtn" class="btn btn-ghost" type="button">رمز QR</button>
+    <button id="shareBtn" class="btn btn-grad" type="button">مشاركة</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- بطاقة الهوية -->
+  <section class="card identity">
+    <button id="photoFrame" class="photo-frame" type="button" title="اضغط لرفع صورة">
+      <img id="photoImg" alt="" hidden>
+      <span id="photoHint" class="photo-hint">اضغط لرفع صورة</span>
+    </button>
+    <div class="identity-text">
+      <p class="identity-label">بطاقتي الشخصية</p>
+      <h1 id="viewName">اسمك هنا</h1>
+      <p id="viewHandle" class="handle" dir="ltr">@username</p>
+      <p id="viewBio" class="bio">نبذة قصيرة عنك تظهر هنا.</p>
+    </div>
+  </section>
+
+  <!-- الحسابات الاجتماعية -->
+  <section id="socialSection">
+    <h2 class="section-title">حساباتي الاجتماعية</h2>
+    <div id="socialGrid" class="grid"></div>
+  </section>
+
+  <!-- تواصل معي -->
+  <section id="contactSection">
+    <h2 class="section-title">تواصل معي</h2>
+    <div class="grid grid-2">
+      <div class="mini-card" data-contact="phone">
+        <div class="mini-head"><span class="mini-title">اتصل بي</span><span class="mini-sub" dir="ltr">Phone</span></div>
+        <span class="mini-value" id="viewPhone" dir="ltr">لم يُضَف بعد</span>
+      </div>
+      <div class="mini-card" data-contact="email">
+        <div class="mini-head"><span class="mini-title">البريد الإلكتروني</span><span class="mini-sub" dir="ltr">Email</span></div>
+        <span class="mini-value" id="viewEmail" dir="ltr">لم يُضَف بعد</span>
+      </div>
+    </div>
+    <button id="vcardBtn" class="btn btn-grad btn-wide" type="button">حفظ جهة الاتصال</button>
+  </section>
+
+  <!-- بانر المنظومة -->
+  <section class="banner-box">
+    <img class="banner-img" src="banner.jpg" alt="منظومة تطبيقات 3bot AI" width="1242" height="699">
+  </section>
+
+  <!-- نموذج التعبئة -->
+  <section id="editForm" class="card form-card">
+    <h2 class="section-title">تعبئة بيانات البطاقة</h2>
+    <p class="form-note">هذا قالب فارغ — عبّئ بياناتك وستظهر في البطاقة بالأعلى فورًا، ثم احفظها. بياناتك محفوظة في متصفحك فقط.</p>
+    <div class="fields">
+      <label>الاسم<input id="f-name" type="text" placeholder="اسمك الكريم" autocomplete="name"></label>
+      <label>اسم المستخدم<input id="f-username" type="text" placeholder="username" dir="ltr"></label>
+      <label class="full">النبذة<textarea id="f-bio" rows="2" placeholder="نبذة قصيرة عنك"></textarea></label>
+      <label class="full">رابط الصورة الشخصية<input id="f-photoUrl" type="url" placeholder="https://…" dir="ltr"></label>
+      <div class="photo-actions full">
+        <button id="uploadBtn" class="btn btn-ghost" type="button">رفع صورة</button>
+        <button id="removePhotoBtn" class="btn btn-ghost" type="button" hidden>حذف الصورة</button>
+        <input id="photoFile" type="file" accept="image/*" hidden>
+      </div>
+      <label>واتساب<input id="f-whatsapp" type="tel" placeholder="9665XXXXXXXX" dir="ltr"><small class="hint">بالصيغة الدولية: 9665XXXXXXXX</small></label>
+      <label>سناب شات<input id="f-snapchat" type="text" placeholder="username أو رابط الحساب" dir="ltr"></label>
+      <label>إنستغرام<input id="f-instagram" type="text" placeholder="username أو رابط الحساب" dir="ltr"></label>
+      <label>إكس<input id="f-x" type="text" placeholder="username أو رابط الحساب" dir="ltr"></label>
+      <label>تيليغرام<input id="f-telegram" type="text" placeholder="username أو رابط الحساب" dir="ltr"></label>
+      <label>تيك توك<input id="f-tiktok" type="text" placeholder="username أو رابط الحساب" dir="ltr"></label>
+      <label>رقم الهاتف<input id="f-phone" type="tel" placeholder="9665XXXXXXXX" dir="ltr"></label>
+      <label>البريد الإلكتروني<input id="f-email" type="email" placeholder="name@mail.com" dir="ltr"></label>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img class="footer-icon" src="icon-192.png" alt="">
+  <span>بطاقة التواصل الشخصية</span>
+</footer>
+
+<!-- شريط الحفظ اللاصق -->
+<div id="stickyBar" class="sticky-bar" hidden>
+  <span id="stickyText">توجد تعديلات غير محفوظة</span>
+  <button id="saveBtn" class="btn btn-grad" type="button">حفظ البطاقة</button>
+</div>
+
+<!-- نافذة QR -->
+<div id="qrModal" class="modal" hidden>
+  <div class="modal-card">
+    <img class="modal-icon" src="icon-192.png" alt="">
+    <h3>رمز QR لبطاقتك</h3>
+    <img id="qrImg" class="qr-img" alt="رمز QR" width="260" height="260">
+    <p id="qrLink" class="qr-link" dir="ltr"></p>
+    <div class="modal-actions">
+      <button id="copyLinkBtn" class="btn btn-grad" type="button">نسخ الرابط</button>
+      <button id="qrClose" class="btn btn-ghost" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
