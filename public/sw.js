@@ -1,13 +1,12 @@
-const CACHE = '3bot-v13';
+const CACHE = '3bot-v14';
 const OFFLINE = '/offline.html';
 const CORE = [
   '/', '/about/', '/privacy/', '/android/', '/android/page.css', '/android/update.js', '/android/releases.js',
-  '/apps/rafeqi/', '/apps/3bot-blog/', '/apps/3bot-notes/', '/apps/hafizati/', '/apps/3bot-salary/',
+  '/apps/3bot-blog/', '/apps/3bot-notes/', '/apps/hafizati/', '/apps/3bot-salary/', '/apps/family/', '/apps/goals/', '/apps/markabati/',
   OFFLINE, '/3bot-ai-cover.jpg', '/styles.css', '/app.js', '/manifest.webmanifest', '/favicon.ico',
-  '/icons/logo.webp', '/icons/brand-logo.webp', '/icons/favicon-16.png', '/icons/favicon-32.png', '/icons/rafeqi.webp', '/icons/3bot-blog.webp',
-  '/icons/3bot-notes.webp', '/icons/hafizati.webp', '/icons/3bot-salary.webp', '/icons/icon-180.png',
+  '/icons/logo.webp', '/icons/brand-logo.webp', '/icons/favicon-16.png', '/icons/favicon-32.png', '/icons/3bot-blog.webp',
+  '/icons/3bot-notes.webp', '/icons/hafizati.webp', '/icons/3bot-salary.webp', '/icons/family.webp', '/icons/goals.webp', '/icons/markabati.webp', '/icons/icon-180.png',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png',
-  '/screenshots/rafeqi-desktop.webp', '/screenshots/rafeqi-mobile.webp',
   '/screenshots/3bot-blog-desktop.webp', '/screenshots/3bot-blog-mobile.webp',
   '/screenshots/3bot-notes-desktop.webp', '/screenshots/3bot-notes-mobile.webp',
   '/screenshots/hafizati-desktop.webp', '/screenshots/hafizati-mobile.webp',

@@ -133,7 +133,9 @@ export async function refresh(app, get = github) {
 export async function sync(path = catalog, get = github, write = false) {
   const original = await readFile(path,'utf8');
   const data = JSON.parse(original);
-  const apps = await Promise.all(data.apps.map(app => refresh(app, get)));
+  // Catalog listings without their own repository (sub-apps such as family
+  // and goals, and markabati, hosted by this repo) pass through unchanged.
+  const apps = await Promise.all(data.apps.map(app => Object.hasOwn(rules, app.slug) ? refresh(app, get) : app));
   const changed = apps.filter((a,i) => JSON.stringify(a) !== JSON.stringify(data.apps[i])).map(a => a.slug);
   if (write && changed.length) {
     const tmp = path + '.' + randomUUID();

@@ -34,7 +34,7 @@ section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
   background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),var(--surface-2);
   border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.30)}
 .card::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--tone,var(--sky))}
-.tone-hafizati{--tone:#7554de}.tone-notes{--tone:#c6780b}.tone-rafeqi{--tone:#078575}.tone-blog{--tone:#3761ce}.tone-salary{--tone:#F5A623}
+.tone-hafizati{--tone:#7554de}.tone-notes{--tone:#c6780b}.tone-blog{--tone:#3761ce}.tone-salary{--tone:#F5A623}
 .app-icon{width:58px;height:58px;flex:none;border-radius:17px;box-shadow:0 0 0 1px rgba(255,255,255,.10),0 8px 20px rgba(0,0,0,.40)}
 h2{font-size:21px;text-align:right;color:#fff}
 .row p,aside p{color:var(--muted);font-size:14px}

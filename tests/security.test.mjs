@@ -8,7 +8,7 @@ const reject = (change, field) => {
   change(data);
   assert.throws(() => validateCatalog(data), {message:'Invalid catalog field: '+field});
 };
-test('catalog accepts the five approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
+test('catalog accepts the seven approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
   assert.doesNotThrow(() => validateCatalog(catalog));
   reject(d=>d.apps[0].slug='../../outside','slug');
   reject(d=>d.apps[1].slug=d.apps[0].slug,'slug');
@@ -17,7 +17,7 @@ test('catalog accepts the five approved apps and rejects traversal, duplicates a
 });
 test('catalog rejects executable links, lookalike hosts, foreign assets and malformed mail addresses', () => {
   reject(d=>d.apps[0].siteUrl='javascript:alert(1)','app links');
-  reject(d=>d.apps[0].privacyUrl='https://rafeqi.3bot.dev.example.invalid/privacy.html','privacyUrl');
+  reject(d=>d.apps[0].privacyUrl='https://blog.3bot.dev.example.invalid/privacy.html','privacyUrl');
   reject(d=>d.apps[0].android.apk='https://example.invalid/test.apk','android asset');
   reject(d=>d.apps[0].android.apk=d.apps[0].repoUrl+'/releases/download/'+d.apps[0].android.version+'/debug.apk','android asset');
   reject(d=>d.site.email='a@example.invalid" onclick="alert(1)','site');
