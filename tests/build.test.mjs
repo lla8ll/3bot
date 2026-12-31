@@ -123,3 +123,15 @@ test('four independent Android associations are published exactly and current do
   assert.doesNotMatch(read('dist/android/index.html'), /حزم APK الرسمية السابقة لتجديد الهوية/);
   assert.doesNotMatch(read('dist/index.html'), /تنزيل APK السابق/);
 });
+
+test('generated Android catalog loads the safe release updater for all displayed APK cards', () => {
+  const html = read('dist/android/index.html');
+  assert.match(html, /<script type="module" src="\/android\/update.js"><\/script>/);
+  assert.match(html, /id="total"/);
+  assert.ok(existsSync('dist/android/update.js'));
+  assert.ok(existsSync('dist/android/releases.js'));
+  for (const a of apps.filter(a=>a.android?.available)) {
+    const slug = a.repoUrl.split('/').pop();
+    assert.ok(html.includes(`data-app="${slug}" data-bytes="${a.android.apkBytes}"`));
+  }
+});
