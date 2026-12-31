@@ -53,8 +53,8 @@ test('markabati app gets scoped headers for GPS and map tiles', () => {
   const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
   const rule = config.headers.find(h => h.source === '/markabati/(.*)');
   assert.ok(rule, 'missing the scoped /markabati header rule');
-  assert.ok(config.headers.indexOf(rule) < config.headers.findIndex(h => h.source === '/(.*)'),
-    'the scoped rule must precede the global rule so its values win for /markabati');
+  assert.ok(config.headers.indexOf(rule) > config.headers.findIndex(h => h.source === '/(.*)'),
+    'the scoped rule must come after the global rule: on Vercel the last matching rule wins per header key');
   const headers = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
   assert.match(headers['Content-Security-Policy'], /tile\.openstreetmap\.org/);
   assert.equal(headers['Permissions-Policy'], 'geolocation=(self), microphone=(), camera=()');
