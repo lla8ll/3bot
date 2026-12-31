@@ -93,3 +93,18 @@ test('withdrawal verification requires fresh exact evidence and live fallback',a
  }
  assert.equal(await verify('not-a-repo','v1.0.0','file.apk',()=>{throw new Error('must not fetch')}),null);
 });
+
+test('detail and home cards update only their APK link and preserve other cached app evidence',async t=>{
+  const slug='3bot-card',other='3bot-goals';
+  const old=select(slug,[release(slug,'v1.0.0')]),next=select(slug,[release(slug,'v1.1.0')]);
+  const otherOld=select(other,[release(other,'v1.0.0')]);
+  const external={href:'https://3bot.dev/MyID/'};
+  const apk={href:old.url,removeAttribute(){},setAttribute(){}};
+  const nodes={'a':external,'a[data-apk]':apk,'.data bdi, small':{textContent:old.tag},code:{textContent:old.name},'.data span, .salary-file span':{textContent:'old'}};
+  const store={'3bot.android.withdrawn.v1':JSON.stringify({[other]:[otherOld.url]}),'3bot.android.downloads.v1':JSON.stringify({[other]:null})};
+  const globals={document:{querySelectorAll:selector=>{assert.equal(selector,'[data-release-app]');return [{dataset:{app:'card',releaseApp:slug,bytes:String(old.bytes)},querySelector:k=>nodes[k]}]},getElementById:()=>null,addEventListener(){}},window:{addEventListener(){}},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},setInterval:()=>{},fetch:async()=>({ok:true,json:async()=>({[slug]:next})})};
+  for(const [key,value] of Object.entries(globals)){const previous=globalThis[key];t.after(()=>{if(previous===undefined)delete globalThis[key];else globalThis[key]=previous});globalThis[key]=value;}
+  await import('../public/android/update.js?detail-page'); await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(external.href,'https://3bot.dev/MyID/');assert.equal(apk.href,next.url);
+  assert.equal(nodes['.data bdi, small'].textContent,'v1.1.0');assert.deepEqual(JSON.parse(store['3bot.android.withdrawn.v1'])[other],[otherOld.url]);assert.equal(JSON.parse(store['3bot.android.downloads.v1'])[other],null);
+});
