@@ -30,7 +30,7 @@ test('JSON-LD keeps literal script terminators inert and preserves original data
 });
 test('deployment CSP forbids inline scripts/styles and framing; CI token read-only and checkout not persisted', () => {
   const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
-  const headers=Object.fromEntries(config.headers[0].headers.map(h=>[h.key,h.value]));
+  const headers=Object.fromEntries(config.headers.find(h=>h.source==='/(.*)').headers.map(h=>[h.key,h.value]));
   assert.match(headers['Content-Security-Policy'],/script-src 'self'; style-src 'self';/);
   assert.doesNotMatch(headers['Content-Security-Policy'],/unsafe-inline|unsafe-eval/);
   assert.match(headers['Content-Security-Policy'],/frame-ancestors 'none'/);
@@ -47,4 +47,16 @@ test('deployment CSP forbids inline scripts/styles and framing; CI token read-on
   const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
   assert.match(ci,/permissions:\s*contents: read/);
   assert.match(ci,/persist-credentials: false/);
+});
+
+test('markabati app gets scoped headers for GPS and map tiles', () => {
+  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+  const rule = config.headers.find(h => h.source === '/markabati/:path*');
+  assert.ok(rule, 'missing the scoped /markabati header rule');
+  assert.ok(config.headers.indexOf(rule) < config.headers.findIndex(h => h.source === '/(.*)'),
+    'the scoped rule must precede the global rule so its values win for /markabati');
+  const headers = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
+  assert.match(headers['Content-Security-Policy'], /tile\.openstreetmap\.org/);
+  assert.equal(headers['Permissions-Policy'], 'geolocation=(self), microphone=(), camera=()');
+  assert.equal(headers['X-Frame-Options'], 'DENY');
 });
