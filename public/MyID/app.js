@@ -154,7 +154,7 @@ $("saveBtn").addEventListener("click",function(){
 });
 $("shareBtn").addEventListener("click",function(){
   var url=shareUrl();
-  if(navigator.share){navigator.share({title:"بطاقة التواصل",url:url}).catch(function(){});}
+  if(navigator.share){navigator.share({title:"بطاقة 3bot",url:url}).catch(function(){});}
   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast("تم نسخ رابط بطاقتك");});}
 });
 $("qrBtn").addEventListener("click",function(){
@@ -171,7 +171,7 @@ $("copyLinkBtn").addEventListener("click",function(){
 $("visitorToggle").addEventListener("click",function(){setVisitor(!visitor);window.scrollTo({top:0,behavior:"smooth"});});
 $("vcardBtn").addEventListener("click",function(){
   var s=collect();
-  var lines=["BEGIN:VCARD","VERSION:3.0","FN:"+(s.name||"بطاقة التواصل")];
+  var lines=["BEGIN:VCARD","VERSION:3.0","FN:"+(s.name||"بطاقة 3bot")];
   if(s.phone) lines.push("TEL;TYPE=CELL:+"+intlPhone(s.phone));
   if(s.email) lines.push("EMAIL:"+s.email);
   PLATFORMS.forEach(function(p){if(s[p.key]) lines.push("URL:"+p.url(s[p.key]));});

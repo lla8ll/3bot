@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync('node', ['scripts/build.mjs'], { cwd: root });
 test('home page generated with all apps', () => {
   const html = readFileSync(join(root, 'dist/index.html'), 'utf8');
-  for (const name of ['مدونة 3bot','3bot-notes','حافظتي','حاسبة الراتب والالتزامات','3bot Salary','عائلتي','أهدافي','مركباتي','بطاقة التواصل']) assert.ok(html.includes(name), name);
+  for (const name of ['مدونة 3bot','3bot-notes','حافظتي','حاسبة الراتب والالتزامات','3bot Salary','عائلتي','أهدافي','مركباتي','بطاقة 3bot']) assert.ok(html.includes(name), name);
   assert.ok(html.includes('a.8@mail.com'));
   assert.match(html,/<h1><bdi>3bot AI<\/bdi><\/h1>/);
   assert.match(html,/<title>3bot AI —/);
@@ -94,7 +94,7 @@ test('header and hero use approved logo and wide cover; visual metadata points t
   assert.match(home,/<a class="brand" href="\/">\s*<img src="\/icons\/brand-logo\.webp"/);
   const hero = home.match(/<section class="hero">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(hero, 'hero section');
-  assert.match(hero,/<img class="hero-cover" src="\/3bot-ai-cover\.jpg" alt="غلاف 3bot AI[^"]+" width="1242" height="699">/);
+  assert.match(hero,/<img class="hero-cover" src="\/3bot-ai-cover\.jpg" alt="غلاف 3bot AI[^"]+" width="2688" height="1512">/);
   assert.doesNotMatch(hero, /class="hero-logo"/);
   const cover = readFileSync(join(root,'dist/3bot-ai-cover.jpg'));
   assert.deepEqual(cover, readFileSync(join(root,'docs/3bot-ai-cover.jpg')), 'approved cover is deployed unchanged');
