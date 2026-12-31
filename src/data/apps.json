@@ -108,16 +108,16 @@
         "اجتماعي",
         "مفتوح المصدر"
       ],
-      "updatedAt": "2026-12-27",
-      "version": "v2.17.0",
+      "updatedAt": "2026-12-31",
+      "version": "v2.17.1",
       "android": {
-        "version": "v2.17.0",
-        "publishedAt": "2026-12-25",
-        "apk": "https://github.com/lla8ll/3bot-blog/releases/download/v2.17.0/app-release-signed.apk",
-        "aab": "https://github.com/lla8ll/3bot-blog/releases/download/v2.17.0/app-release-bundle.aab",
-        "apkBytes": 3585814,
+        "version": "v2.17.1",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/3bot-blog/releases/download/v2.17.1/3bot-blog-v2.17.1.apk",
+        "aab": "https://github.com/lla8ll/3bot-blog/releases/download/v2.17.1/3bot-blog-v2.17.1.aab",
+        "apkBytes": 3827478,
         "available": true,
-        "status": "إصدار رسمي سابق لتجديد الهوية"
+        "status": "إصدار رسمي بالهوية الجديدة"
       },
       "id": "blog",
       "category": "اجتماعي",
@@ -193,16 +193,16 @@
         "يعمل دون اتصال",
         "مفتوح المصدر"
       ],
-      "updatedAt": "2026-12-27",
-      "version": "v1.1.1",
+      "updatedAt": "2026-12-31",
+      "version": "v1.1.2",
       "android": {
-        "version": "v1.1.1",
-        "publishedAt": "2026-12-26",
-        "apk": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.1/app-release-signed.apk",
-        "aab": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.1/app-release-bundle.aab",
-        "apkBytes": 3884822,
+        "version": "v1.1.2",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.2/3bot-notes-v1.1.2.apk",
+        "aab": "https://github.com/lla8ll/3bot-notes/releases/download/v1.1.2/3bot-notes-v1.1.2.aab",
+        "apkBytes": 3634966,
         "available": true,
-        "status": "إصدار رسمي سابق لتجديد الهوية"
+        "status": "إصدار رسمي بالهوية الجديدة"
       },
       "id": "notes",
       "category": "الإنتاجية",
@@ -283,16 +283,16 @@
         "يعمل دون اتصال",
         "مفتوح المصدر"
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-31",
       "version": null,
       "android": {
-        "version": "v1.0.3",
-        "publishedAt": "2026-12-28",
-        "apk": "https://github.com/lla8ll/hafizati/releases/download/v1.0.3/hafizati-1.0.3.apk",
-        "aab": "https://github.com/lla8ll/hafizati/releases/download/v1.0.3/hafizati-1.0.3.aab",
-        "apkBytes": 3532566,
+        "version": "v1.0.4",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/hafizati/releases/download/v1.0.4/3bot-clipboard-v1.0.4.apk",
+        "aab": "https://github.com/lla8ll/hafizati/releases/download/v1.0.4/3bot-clipboard-v1.0.4.aab",
+        "apkBytes": 3716886,
         "available": true,
-        "status": "إصدار رسمي سابق لتجديد الهوية"
+        "status": "إصدار رسمي بالهوية الجديدة"
       },
       "id": "clipboard",
       "category": "الإنتاجية",
@@ -366,16 +366,16 @@
         "بيانات محلية",
         "مفتوح المصدر"
       ],
-      "updatedAt": "2026-12-27",
-      "version": "v1.1.0",
+      "updatedAt": "2026-12-31",
+      "version": "v1.1.1",
       "android": {
-        "version": "v1.1.0",
-        "publishedAt": "2026-12-27",
-        "apk": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.0/3bot-Salary-v1.1.0.apk",
-        "aab": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.0/3bot-Salary-v1.1.0.aab",
-        "apkBytes": 3974930,
+        "version": "v1.1.1",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.1/3bot-budget-v1.1.1.apk",
+        "aab": "https://github.com/lla8ll/3bot-salary/releases/download/v1.1.1/3bot-budget-v1.1.1.aab",
+        "apkBytes": 3516178,
         "available": true,
-        "status": "إصدار رسمي سابق لتجديد الهوية"
+        "status": "إصدار رسمي بالهوية الجديدة"
       },
       "id": "budget",
       "category": "المالية",
