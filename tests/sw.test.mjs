@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 const origin = 'https://3bot.dev';
 const code = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 
-function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', '3bot-v5', '3bot-v6', '3bot-v7', '3bot-v11', '3bot-v12', '3bot-v14', '3bot-v15', 'unrelated-cache']} = {}) {
+function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', '3bot-v5', '3bot-v6', '3bot-v7', '3bot-v11', '3bot-v12', '3bot-v14', '3bot-v15', '3bot-v16', 'unrelated-cache']} = {}) {
   const handlers = {}, deleted = [], stored = new Map(), precache = [], writes = [], opened = [];
   const key = value => typeof value === 'string' ? new URL(value, origin).href : value.url;
   const cache = {
@@ -43,8 +43,8 @@ test('install covers all linked app details and offline fallback; activation rem
   await a.lifecycle('install');
   for (const path of ['/android/','/android/page.css','/apps/family/','/apps/goals/','/apps/markabati/','/apps/myid/','/apps/3bot-blog/','/apps/3bot-notes/','/apps/hafizati/','/apps/3bot-salary/','/offline.html','/3bot-ai-cover.jpg','/icons/family.webp','/icons/goals.webp','/icons/markabati.webp','/icons/myid.webp','/icons/brand-logo.webp','/icons/favicon-32.png','/screenshots/3bot-blog-desktop.webp','/screenshots/3bot-blog-mobile.webp','/screenshots/3bot-notes-desktop.webp','/screenshots/3bot-notes-mobile.webp','/screenshots/hafizati-desktop.webp','/screenshots/hafizati-mobile.webp','/icons/3bot-salary.webp','/screenshots/3bot-salary-desktop.webp','/screenshots/3bot-salary-mobile.webp']) assert.ok(a.precache.includes(path),path);
   await a.lifecycle('activate');
-  assert.deepEqual(a.opened,['3bot-v16']);
-  assert.deepEqual(a.deleted,['3bot-v1','3bot-v2','3bot-v5','3bot-v6','3bot-v7','3bot-v11','3bot-v12','3bot-v14','3bot-v15']);
+  assert.deepEqual(a.opened,['3bot-v17']);
+  assert.deepEqual(a.deleted,['3bot-v1','3bot-v2','3bot-v5','3bot-v6','3bot-v7','3bot-v11','3bot-v12','3bot-v14','3bot-v15','3bot-v16']);
 });
 test('network-first caches successful allowlisted resources only; 404 is not cached', async () => {
   const a=setup({network:async request=>new Response('network',{status:request.url.endsWith('/privacy/')?404:200})});
