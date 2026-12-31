@@ -60,6 +60,8 @@ export function build({
     "favicon.ico",
   ])
     cpSync(join(root, "public", name), join(stage, name));
+  for (const name of ["update.js", "releases.js"])
+    write("android/" + name, readFileSync(join(root, "public/android", name), "utf8"));
   // Public Android Digital Asset Links; use the reviewed explicit file only.
   write(".well-known/assetlinks.json", readFileSync(join(root, "public/.well-known/assetlinks.json"), "utf8"));
   for (const dir of [
@@ -216,7 +218,7 @@ export function build({
   }
   const downloads = apps.filter(apk),
     total = downloads.reduce((n, a) => n + a.android.apkBytes, 0);
-  const android = `<section class="section prose"><span class="eyebrow">أدواتك معك أينما كنت</span><h1>تحميل أندرويد</h1><p class="lead">حزم APK الرسمية الموقّعة لتطبيقات 3bot. تحقّق من المصدر والإصدار قبل التثبيت.</p>${downloads.length ? `<p>${downloads.length} تطبيقات · ${(total / 1048576).toFixed(2)} ميجابايت</p><div class="app-grid">${downloads.map((a) => `<article class="app-card">${icon(a)}<h2>${esc(a.nameAr)}</h2><p>${esc(a.tagline)}</p><p>أندرويد <bdi>${esc(a.android.version)}</bdi> · ${(a.android.apkBytes / 1048576).toFixed(2)} ميجابايت</p><code>${esc(a.android.apk.split("/").pop())}</code>${a.android.publishedAt ? `<time>${esc(a.android.publishedAt)}</time>` : ""}${link(apk(a), "تحميل APK", "btn primary", true)}${link(a.releasesUrl + "/tag/" + a.android.apk.split("/").at(-2), "صفحة الإصدار الرسمية", "text-link", true)}</article>`).join("")}</div>` : '<div class="empty-state"><h2>حزم الهوية الجديدة قيد التجهيز</h2><p>لا توجد حزم APK رسمية متاحة هنا حاليًا. يمكنك استخدام تطبيقات الويب إلى حين اكتمال البناء والتوقيع.</p><a class="btn primary" href="/#apps">استكشف تطبيقات الويب</a></div>'}<details><summary>كيفية تثبيت التطبيق على أندرويد</summary><ol><li>تحقّق من المستودع الرسمي واسم الملف وإصداره قبل التنزيل.</li><li>نزّل ملف APK على جهازك، ثم افتحه.</li><li>اسمح بالتثبيت من هذا المصدر عند الحاجة، وألغِ الإذن بعد التثبيت.</li><li>اقرأ الأذونات المطلوبة. تغيير معرّف التطبيق يعني تثبيتًا جديدًا؛ احتفظ بنسخة احتياطية من بياناتك.</li></ol></details></section>`;
+  const android = `<section class="section prose"><span class="eyebrow">أدواتك معك أينما كنت</span><h1>تحميل أندرويد</h1><p class="lead">حزم APK الرسمية الموقّعة لتطبيقات 3bot. تحقّق من المصدر والإصدار قبل التثبيت.</p>${downloads.length ? `<p>${downloads.length} تطبيقات · <span id="total">${(total / 1048576).toFixed(2)}</span> ميجابايت</p><div class="app-grid">${downloads.map((a) => `<article class="app-card" data-app="${esc(a.repoUrl.split("/").pop())}" data-bytes="${a.android.apkBytes}">${icon(a)}<h2>${esc(a.nameAr)}</h2><p>${esc(a.tagline)}</p><p class="data">أندرويد <bdi>${esc(a.android.version)}</bdi> · <span>${(a.android.apkBytes / 1048576).toFixed(2)} ميجابايت</span></p><code>${esc(a.android.apk.split("/").pop())}</code>${link(apk(a), "تحميل APK", "btn primary", true)}${link(a.releasesUrl, "الإصدارات الرسمية", "text-link", true)}</article>`).join("")}</div>` : '<div class="empty-state"><h2>حزم الهوية الجديدة قيد التجهيز</h2><p>لا توجد حزم APK رسمية متاحة هنا حاليًا. يمكنك استخدام تطبيقات الويب إلى حين اكتمال البناء والتوقيع.</p><a class="btn primary" href="/#apps">استكشف تطبيقات الويب</a></div>'}<details><summary>كيفية تثبيت التطبيق على أندرويد</summary><ol><li>تحقّق من المستودع الرسمي واسم الملف وإصداره قبل التنزيل.</li><li>نزّل ملف APK على جهازك، ثم افتحه.</li><li>اسمح بالتثبيت من هذا المصدر عند الحاجة، وألغِ الإذن بعد التثبيت.</li><li>اقرأ الأذونات المطلوبة. تغيير معرّف التطبيق يعني تثبيتًا جديدًا؛ احتفظ بنسخة احتياطية من بياناتك.</li></ol></details>${downloads.length ? '<script type="module" src="/android/update.js"></script>' : ""}</section>`;
   write(
     "android/index.html",
     layout({
@@ -289,6 +291,8 @@ export function build({
     "/styles.css",
     "/app.js",
     "/theme.js",
+    "/android/update.js",
+    "/android/releases.js",
     "/manifest.webmanifest",
     ...assets,
   ];
@@ -302,6 +306,9 @@ export function build({
     .update(readFileSync(join(stage, "styles.css")))
     .update(readFileSync(join(stage, "app.js")))
     .update(readFileSync(join(stage, "index.html")))
+    .update(readFileSync(join(stage, "android/index.html")))
+    .update(readFileSync(join(stage, "android/update.js")))
+    .update(readFileSync(join(stage, "android/releases.js")))
     .digest("hex")
     .slice(0, 12);
   write(

@@ -14,8 +14,8 @@
       "icon": "/icons/card.webp",
       "nameAr": "بطاقة",
       "nameEn": "3bot Card",
-      "releasesUrl": "https://github.com/lla8ll/3bot/releases",
-      "repoUrl": "https://github.com/lla8ll/3bot",
+      "releasesUrl": "https://github.com/lla8ll/3bot-card/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot-card",
       "siteUrl": "https://3bot.dev/MyID",
       "slug": "card",
       "tagline": "كل حساباتك وطرق التواصل معك في صفحة واحدة أنيقة",
@@ -28,7 +28,15 @@
       ],
       "updatedAt": "2026-12-31",
       "version": "v1.0.0",
-      "android": null,
+      "android": {
+        "version": "v1.0.0",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/3bot-card/releases/download/v1.0.0/3bot-card-v1.0.0.apk",
+        "aab": "https://github.com/lla8ll/3bot-card/releases/download/v1.0.0/3bot-card-v1.0.0.aab",
+        "apkBytes": 3815182,
+        "available": true,
+        "status": "إصدار رسمي بالهوية الجديدة"
+      },
       "id": "card",
       "category": "اجتماعي",
       "published": true,
@@ -63,7 +71,8 @@
       },
       "platforms": [
         "Web",
-        "PWA"
+        "PWA",
+        "Android"
       ],
       "privacy": {
         "storage": "local",
@@ -440,8 +449,8 @@
       "nameAr": "عائلة",
       "nameEn": "3bot Family",
       "privacyUrl": "https://3bot.dev/privacy/",
-      "releasesUrl": null,
-      "repoUrl": "https://github.com/lla8ll/3bot",
+      "releasesUrl": "https://github.com/lla8ll/3bot-family/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot-family",
       "siteUrl": "https://3bot.dev/family",
       "slug": "family",
       "tagline": "بيتنا — كل العائلة في مكان واحد",
@@ -453,7 +462,15 @@
       ],
       "updatedAt": "2026-12-31",
       "version": null,
-      "android": null,
+      "android": {
+        "version": "v1.0.0",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/3bot-family/releases/download/v1.0.0/3bot-family-v1.0.0.apk",
+        "aab": "https://github.com/lla8ll/3bot-family/releases/download/v1.0.0/3bot-family-v1.0.0.aab",
+        "apkBytes": 3876626,
+        "available": true,
+        "status": "إصدار رسمي بالهوية الجديدة"
+      },
       "id": "family",
       "category": "العائلة",
       "published": true,
@@ -488,7 +505,8 @@
       },
       "platforms": [
         "Web",
-        "PWA"
+        "PWA",
+        "Android"
       ],
       "privacy": {
         "storage": "local",
@@ -512,8 +530,8 @@
       "nameAr": "أهداف",
       "nameEn": "3bot Goals",
       "privacyUrl": "https://3bot.dev/privacy/",
-      "releasesUrl": null,
-      "repoUrl": "https://github.com/lla8ll/3bot",
+      "releasesUrl": "https://github.com/lla8ll/3bot-goals/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot-goals",
       "siteUrl": "https://3bot.dev/objectives",
       "slug": "goals",
       "tagline": "رحلتي — يوم جديد، خطوة جديدة",
@@ -525,7 +543,15 @@
       ],
       "updatedAt": "2026-12-31",
       "version": null,
-      "android": null,
+      "android": {
+        "version": "v1.0.0",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/3bot-goals/releases/download/v1.0.0/3bot-goals-v1.0.0.apk",
+        "aab": "https://github.com/lla8ll/3bot-goals/releases/download/v1.0.0/3bot-goals-v1.0.0.aab",
+        "apkBytes": 3868432,
+        "available": true,
+        "status": "إصدار رسمي بالهوية الجديدة"
+      },
       "id": "goals",
       "category": "الإنتاجية",
       "published": true,
@@ -560,7 +586,8 @@
       },
       "platforms": [
         "Web",
-        "PWA"
+        "PWA",
+        "Android"
       ],
       "privacy": {
         "storage": "local",
@@ -585,8 +612,8 @@
       "icon": "/icons/vehicles.webp",
       "nameAr": "مركبات",
       "nameEn": "3bot Vehicles",
-      "releasesUrl": null,
-      "repoUrl": null,
+      "releasesUrl": "https://github.com/lla8ll/3bot-vehicles/releases",
+      "repoUrl": "https://github.com/lla8ll/3bot-vehicles",
       "siteUrl": "https://3bot.dev/markabati/",
       "slug": "vehicles",
       "tagline": "عدّاد سرعة GPS وتتبّع رحلات ومركبات",
@@ -597,7 +624,15 @@
       ],
       "updatedAt": "2026-12-31",
       "version": null,
-      "android": null,
+      "android": {
+        "version": "v1.0.0",
+        "publishedAt": "2026-12-31",
+        "apk": "https://github.com/lla8ll/3bot-vehicles/releases/download/v1.0.0/3bot-vehicles-v1.0.0.apk",
+        "aab": "https://github.com/lla8ll/3bot-vehicles/releases/download/v1.0.0/3bot-vehicles-v1.0.0.aab",
+        "apkBytes": 4305473,
+        "available": true,
+        "status": "إصدار رسمي بالهوية الجديدة"
+      },
       "id": "vehicles",
       "category": "المركبات",
       "published": true,
@@ -632,7 +667,8 @@
       },
       "platforms": [
         "Web",
-        "PWA"
+        "PWA",
+        "Android"
       ],
       "privacy": {
         "storage": "local",

@@ -92,3 +92,13 @@ test('approved cover is cached online and available offline without broadening t
   assert.deepEqual(Buffer.from(await cached.arrayBuffer()), cover);
   assert.equal((await a.request('/icons/banner.webp?unbounded=1',{mode:'no-cors'})).type, 'error');
 });
+
+test('Android release updater is available offline but release API is never cached', async () => {
+  const a=setup({network:async()=>{throw Error('offline')}});
+  await a.lifecycle('install');
+  for(const path of ['/android/update.js','/android/releases.js']) {
+    assert.ok(a.precache.includes(path),path);
+    assert.equal(await (await a.request(path,{mode:'cors'})).text(),'cached '+path);
+  }
+  assert.ok(!a.precache.includes('/api/android'));
+});
