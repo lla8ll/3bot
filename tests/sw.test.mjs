@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 const origin = 'https://3bot.dev';
 const code = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 
-function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', '3bot-v5', '3bot-v6', '3bot-v7', '3bot-v11', '3bot-v12', '3bot-v14', 'unrelated-cache']} = {}) {
+function setup({network = async () => new Response('network'), put = async () => {}, names = ['3bot-v1', '3bot-v2', '3bot-v5', '3bot-v6', '3bot-v7', '3bot-v11', '3bot-v12', '3bot-v14', '3bot-v15', 'unrelated-cache']} = {}) {
   const handlers = {}, deleted = [], stored = new Map(), precache = [], writes = [], opened = [];
   const key = value => typeof value === 'string' ? new URL(value, origin).href : value.url;
   const cache = {

@@ -18,8 +18,8 @@ test('catalog accepts the eight approved apps and rejects traversal, duplicates 
 test('catalog rejects executable links, lookalike hosts, foreign assets and malformed mail addresses', () => {
   reject(d=>d.apps[0].siteUrl='javascript:alert(1)','app links');
   reject(d=>d.apps[0].privacyUrl='https://blog.3bot.dev.example.invalid/privacy.html','privacyUrl');
-  reject(d=>d.apps[0].android.apk='https://example.invalid/test.apk','android asset');
-  reject(d=>d.apps[0].android.apk=d.apps[0].repoUrl+'/releases/download/'+d.apps[0].android.version+'/debug.apk','android asset');
+  reject(d=>{const a=d.apps.find(x=>x.slug==='3bot-blog');a.android.apk='https://example.invalid/test.apk';},'android asset');
+  reject(d=>{const a=d.apps.find(x=>x.slug==='3bot-blog');a.android.apk=a.repoUrl+'/releases/download/'+a.android.version+'/debug.apk';},'android asset');
   reject(d=>d.site.email='a@example.invalid" onclick="alert(1)','site');
 });
 test('JSON-LD keeps literal script terminators inert and preserves original data', () => {
