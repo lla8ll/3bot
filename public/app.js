@@ -27,6 +27,11 @@ document.addEventListener("keydown", (e) => {
 const form = el("filters");
 if (form) {
   const cards = [...document.querySelectorAll("[data-app]")];
+  const categories = [...form.querySelectorAll("[data-category-value]")];
+  for (const button of categories) button.onclick = () => {
+    el("category").value = button.dataset.categoryValue;
+    filter();
+  };
   const normalize = (s) =>
     s.toLowerCase().replace(/[أإآ]/g, "ا").replace(/[ً-ْـ]/g, "").trim();
   function filter() {
@@ -42,10 +47,12 @@ if (form) {
       );
       if (!card.hidden) n++;
     }
-    el("resultCount").textContent = "عدد النتائج " + n;
+    for(const button of categories) button.setAttribute("aria-pressed",button.dataset.categoryValue===category);
+    el("resultCount").textContent = n;
     el("emptyResults").hidden = n !== 0;
   }
   form.oninput = filter;
+  document.addEventListener("keydown",e=>{if(e.key==="Escape") form.querySelector(".feature-pop")?.removeAttribute("open");});
   form.onsubmit = (e) => e.preventDefault();
   form.onreset = () => queueMicrotask(filter);
   el("resetFilters").onclick = () => {

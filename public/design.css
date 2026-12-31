@@ -1,0 +1,132 @@
+/* 3BOT approved responsive design. All fonts and artwork are local. */
+@font-face{font-family:Alexandria;src:url('/fonts/alexandria-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Alexandria;src:url('/fonts/alexandria-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Alexandria;src:url('/fonts/alexandria-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:IBM;src:url('/fonts/ibm-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:IBM;src:url('/fonts/ibm-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:IBM;src:url('/fonts/ibm-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope-800.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#080e20;--paper:#10192e;--ink:#f2f6ff;--sub:#aebcd3;--line:#27354e;--blue:#39d7f5;--mist:#142e46;--head:Alexandria,Tajawal,Arial,sans-serif;--grad:linear-gradient(270deg,#24ddf5 3%,#649aff 49%,#dd7cf6 100%);--shine:linear-gradient(120deg,#3de2ed,#70b8fa);--hot:#071b32;--hero-bg:radial-gradient(ellipse at 2% 55%,#04437132,transparent 53%),radial-gradient(ellipse at 57% 80%,#41145c22,transparent 48%),linear-gradient(105deg,#06112a,#0b112b 52%,#080e20 92%);--bar:#0a1122f5;--dim:#9aabc4;--tint:#102c42}
+html[data-theme=light]{--bg:#f3f6fc;--paper:#fff;--ink:#101937;--sub:#455777;--line:#d3dcf0;--blue:#165ccb;--mist:#e9f3ff;--grad:linear-gradient(270deg,#007db8,#2758de 50%,#9a25b0);--shine:linear-gradient(120deg,#3457eb,#1d73df);--hot:#fff;--hero-bg:radial-gradient(ellipse at 60% 90%,#f4dcfe66,transparent 60%),linear-gradient(118deg,#ecf7ff,#f2f3ff 45%,#f8fbff);--bar:#ffffffed;--dim:#506384;--tint:#e9f3ff}
+body{font:400 17px/1.75 IBM,Tajawal,Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,.eyebrow,.btn,nav{font-family:var(--head);font-weight:600;line-height:1.5}
+h2{font-size:clamp(23px,2.2vw,31px)}h3{font-size:clamp(17px,1.5vw,20px)}
+.header-inner,main,.footer-inner,.copyright{width:min(86%,1224px)}
+.header-inner{min-height:78px;gap:18px}
+.topbar{background:var(--bar);z-index:25;backdrop-filter:blur(18px)}
+.brand{gap:10px;color:var(--ink);font:800 29px/1 Manrope,Arial,sans-serif;letter-spacing:-.045em}
+.brand img{width:48px;height:48px;border-radius:24%}
+.topbar nav{font-size:14px;gap:clamp(15px,2.65vw,40px);color:var(--sub);font-weight:500;align-self:stretch;flex-wrap:nowrap}
+.topbar nav>a{position:relative;display:flex;align-items:center;white-space:nowrap}
+.topbar nav>a[aria-current]::after{content:'';position:absolute;inset-inline:18%;bottom:0;height:3px;background:var(--blue);border-radius:5px 5px 0 0}
+.header-controls{flex-wrap:nowrap;gap:12px}
+.theme-switch{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);border-radius:12px;color:var(--ink)}
+.theme-switch svg{width:21px;height:21px}.theme-switch select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.theme-switch:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+[data-theme=dark] .theme-moon,[data-theme=light] .theme-sun{display:none}
+.nav-github{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font:800 15px/1 Manrope,Arial,sans-serif;white-space:nowrap;background:var(--paper)}
+.nav-github svg,.repo-icon svg{width:19px;height:19px;flex-shrink:0}
+.menu-toggle{min-width:44px;height:44px;border-radius:12px;padding:8px;font-size:23px;line-height:1}
+main:has(>.hero){width:100%}
+main:has(>.hero)>:not(.hero){width:min(86%,1224px);margin-inline:auto}
+.hero{position:relative;display:block;isolation:isolate;padding:0;background:var(--hero-bg);border-bottom:1px solid var(--line);overflow:hidden}
+.hero::before,.droidhead::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#8699ec32 .8px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(90deg,#000,transparent 92%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:46% 54%;width:min(86%,1224px);margin-inline:auto;min-height:455px;align-items:center;gap:0}
+.hero-copy{position:relative;z-index:2;padding:42px 0 45px}
+.eyebrow{color:var(--blue);font-size:14px;letter-spacing:0;display:inline-flex;align-items:center;gap:7px}
+.hero-copy .eyebrow::before,.droidhead .eyebrow::before,.player-card .eyebrow::before{content:'';width:28px;height:2px;border-radius:6px;background:linear-gradient(90deg,#c85eed,var(--blue))}
+.hero h1{font:700 clamp(43px,4.1vw,62px)/1.43 var(--head);letter-spacing:-.025em;max-width:none;color:var(--ink);background:none;width:auto;text-align:right;margin:12px 0 14px}
+.hero h1 .gradient,.gradient{color:transparent;background:var(--grad);background-clip:text;-webkit-background-clip:text;display:inline-block}
+.hero-copy p{font-size:clamp(18px,1.4vw,21px);max-width:515px;line-height:1.78;margin:10px 0}
+.hero .actions{margin-top:26px;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-size:14px;min-height:46px;white-space:nowrap;background:var(--paper);color:var(--ink);border:1px solid var(--line);text-align:center}
+.btn.primary{background:var(--shine);color:var(--hot);border-color:transparent;font-weight:600;box-shadow:0 5px 24px #3ecbfe15}
+.btn.primary:hover{color:var(--hot);filter:brightness(1.06)}
+.hero .btn{min-height:51px;padding-inline:22px;font-size:15px}
+.hero-orbit{position:relative;direction:ltr;aspect-ratio:640/460;width:100%;transform:translateX(-3%);align-self:center}
+.orbit-haze,.orbit-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.orbit-haze{background:radial-gradient(ellipse at 30% 44%,#0d8aff2b,transparent 45%),radial-gradient(ellipse at 69% 53%,#8023dd35,transparent 45%),radial-gradient(ellipse at center,#195dff1b,transparent 68%)}
+[data-theme=light] .orbit-haze{opacity:.6}[data-theme=light] .orbit-lines{filter:saturate(1.25) brightness(.9)}
+.orbit-item,.orbit-center{position:absolute;top:var(--y,50%);left:var(--x,50%);width:var(--sz,24%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24%;display:block}
+.orbit-item img,.orbit-center img{display:block;width:100%;height:100%;border-radius:24%;object-fit:contain;box-shadow:0 0 0 1px #bed6ff31,0 7px 15px #0005,0 0 22px color-mix(in srgb,var(--lamp,#5144fb) 29%,transparent)}
+.orbit-center{box-shadow:0 0 35px #3d8fff6b,0 0 55px #5511fb75,-16px 2px 60px #05dfff4d,16px -2px 60px #ea3ffd59}
+.orbit-item:hover{transform:translate(-50%,-50%) scale(1.07)}
+.catalog{padding-block:38px 48px}
+.catalog .section-heading{margin-bottom:14px;align-items:center}
+.catalog .section-heading h2{display:flex;align-items:center;gap:12px}
+.result-count{background:var(--tint);color:var(--blue);font:800 16px/1 Manrope,IBM,sans-serif;padding:9px 12px;border-radius:10px;min-width:36px;text-align:center}
+.filters{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:12px;align-items:center;margin:0 0 25px}
+.search-field{position:relative;min-width:0}
+.search-field input{border-radius:12px;padding:11px 43px 11px 14px;background:var(--paper);font-size:16px;min-height:48px}
+.search-field::before{content:'⌕';font:30px/1 Arial;position:absolute;top:8px;right:15px;color:var(--dim);pointer-events:none}
+.filters .category-field{grid-column:1/-1;grid-row:2}
+.category-field select{position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;margin:0;opacity:0;pointer-events:none}
+.category-pills{display:flex;align-items:center;gap:9px;overflow:auto;scrollbar-width:thin;padding-block:3px}
+.category-pills button{flex-shrink:0;padding:9px 18px;min-height:40px;font-weight:500;border:1px solid var(--line);border-radius:30px;color:var(--sub);background:var(--paper)}
+.category-pills button[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
+.feature-pop{position:relative}
+.feature-pop summary{display:flex;align-items:center;gap:7px;min-height:48px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);list-style:none;cursor:pointer;color:var(--mut,var(--sub));white-space:nowrap}
+.feature-pop summary::-webkit-details-marker{display:none}
+.feature-pop[open] summary{border-color:var(--blue);color:var(--blue)}
+.feature-pop .feature-panel{position:absolute;left:0;top:calc(100% + 8px);z-index:8;width:min(250px,80vw);padding:12px;box-shadow:0 12px 36px #0004;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.feature-panel fieldset{display:grid;gap:5px}.feature-panel .filter-chip{border:0;border-radius:8px;padding:7px;min-height:36px}
+.feature-panel .text-link{width:100%;margin-top:8px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.feature-pop{margin:0;padding:0;border:0;background:none}
+.app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.app-card{position:relative;border-radius:21px;padding:20px;gap:14px;min-width:0;border-color:var(--line);background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--accent,var(--blue)) 10%,transparent),transparent 62%),var(--paper)}
+.app-card:hover{transform:none;border-color:color-mix(in srgb,var(--blue) 28%,var(--line))}
+.card-heading{display:flex;gap:12px;align-items:center;flex-wrap:nowrap;padding-left:21px;min-width:0}
+.card-heading img{width:64px;height:64px;border-radius:24%;flex-shrink:0}
+.card-heading h3{font-size:clamp(17px,1.4vw,20px);line-height:1.55;font-weight:600}
+.card-heading .eyebrow{font:400 14px/1.5 IBM;color:var(--sub);gap:5px}
+.card-heading .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent,var(--blue))}
+.repo-icon{position:absolute;top:25px;left:18px;color:var(--dim);display:grid;place-items:center;min-width:26px;min-height:30px}
+.card-description{font-size:16px;line-height:1.75;min-height:3.5em}
+.app-card .badges{gap:5px}.app-card .badges span{font-size:12px;padding:3px 6px;background:var(--mist);color:var(--sub);border-radius:7px}
+.app-card .actions{display:grid;grid-template-columns:1.25fr .85fr;gap:10px;margin-top:auto}
+.app-card .actions .btn{width:100%;min-width:0;padding:9px 8px;font-size:13px}
+.app-card .actions .primary{background:var(--tint);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 25%,var(--line));box-shadow:none}
+.apk-metadata{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--sub);font-size:12px;flex-wrap:wrap}
+.apk-metadata .apk-bytes{white-space:nowrap}
+.apk-download{background:var(--tint);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 32%,var(--line));font-weight:600}
+.app-card .actions .apk-download{grid-column:1/-1;justify-content:center;min-height:44px;background:var(--tint);color:var(--blue)}
+.app-card .actions .apk-download:hover,.download-row .apk-download:hover{background:color-mix(in srgb,var(--blue) 16%,var(--paper));color:var(--blue)}
+.app-card .actions .text-link{grid-column:1/-1}
+.player-card,.droidhead{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,42px);border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 4% 0%,#0e84ad25,transparent 60%),radial-gradient(ellipse at 95% 95%,#7b26a627,transparent 60%),var(--paper)}
+.player-card{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-block:28px 48px}
+.player-card h2{font-family:Manrope,IBM,sans-serif;font-weight:800;letter-spacing:-.045em;font-size:clamp(25px,3.2vw,44px);direction:ltr;text-align:right}
+.player-card p{margin:12px 0}.player-card img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:18px;border:1px solid var(--line)}
+.player-code{display:inline-flex;align-items:center;gap:12px;font-size:14px;margin:12px 0;flex-wrap:wrap}
+.player-code code{font:800 19px/1 Manrope,monospace;direction:ltr;padding:9px 14px;border-radius:10px;border:1px solid var(--line);color:var(--blue);background:var(--tint)}
+.droidhead h1{font-size:clamp(30px,4vw,48px);margin-top:10px}.droidhead p{font-size:18px;margin:10px 0}.droidhead{margin-bottom:28px}
+.download-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:20px 0}.download-heading p{margin:0}
+.download-heading h2{display:flex;align-items:center;gap:10px}
+.download-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.download-row{display:flex;align-items:center;gap:13px;justify-content:space-between;border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--paper);min-width:0}
+.download-row .download-main{display:flex;align-items:center;min-width:0;gap:12px}
+.download-row img{height:54px;width:54px;object-fit:contain;border-radius:24%;flex-shrink:0}
+.download-row h3{font-size:clamp(15px,1.4vw,18px);line-height:1.6}
+.download-row p{margin:2px 0;font-size:13px;color:var(--sub);white-space:nowrap}
+.download-row .download-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.download-row .apk-download{padding:8px 12px;font-size:13px;min-width:0}
+.download-row .text-link{font-size:13px;display:inline-grid;place-items:center;padding:10px;min-width:44px;min-height:44px}
+.download-row .text-link svg{width:22px;height:22px}
+.download-row .apk-file{display:block;font-size:11px;color:var(--dim);max-width:100%;overflow-wrap:anywhere;direction:ltr;text-align:right}
+.detail .detail-heading{padding:24px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--accent,var(--blue)) 17%,transparent),transparent 65%),var(--paper)}
+.detail h1{font-size:clamp(31px,4vw,48px)}.detail .description{max-width:100ch}.detail .actions{gap:10px}
+.footer-inner{gap:30px}.copyright{color:var(--sub);font-size:14px}
+@media(max-width:1260px){.app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar nav{gap:20px}.header-inner{width:min(92%,1224px)}}
+@media(max-width:970px){.topbar nav.show{display:grid;gap:8px;align-items:start}.topbar nav.show>a{padding:10px 12px}.topbar nav>a[aria-current]::after{display:none}.nav-github{display:none}.header-inner{min-height:68px}.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{width:min(90%,740px);grid-template-columns:1fr;text-align:center;min-height:0}.hero-copy{padding:40px 0 0}.hero h1{text-align:center;font-size:clamp(37px,6.4vw,52px)}.hero-copy .eyebrow{justify-content:center}.hero-copy p{margin-inline:auto}.hero .actions{justify-content:center}.hero-orbit{width:min(100%,600px);justify-self:center;transform:none;margin-top:20px;margin-bottom:20px}.download-list{grid-template-columns:1fr}.player-card{gap:20px}.card-heading h3{font-size:19px}}
+@media(max-width:620px){.header-inner,main,.footer-inner,.copyright,main:has(>.hero)>:not(.hero){width:calc(100% - 32px)}.hero-grid{width:calc(100% - 22px)}.header-inner{min-height:66px}.brand{font-size:26px}.brand img{width:41px;height:41px}.hero-copy{padding:27px 5px 0}.hero h1{font-size:clamp(30px,7.8vw,43px);line-height:1.52}.hero-copy p{font-size:17px;max-width:34ch}.hero .btn{font-size:13px;padding:9px 14px;min-height:44px}.hero .actions{gap:7px;margin-top:20px}.hero-orbit{margin-top:12px;margin-bottom:18px;width:100%;max-width:none}.catalog{padding-block:28px}.catalog .section-heading{margin-bottom:15px}.catalog .section-heading h2{font-size:22px}.filters{grid-template-columns:minmax(0,1fr) auto}.filters .search-field{min-width:0}.feature-pop summary{padding:9px 12px}.category-pills{margin-inline:-2px;gap:7px}.category-pills button{font-size:14px;padding:7px 13px}.app-grid{grid-template-columns:1fr;gap:15px}.app-card{padding:16px;gap:12px}.card-heading img{width:60px;height:60px}.card-description{min-height:auto}.app-card .actions{grid-template-columns:1fr 1fr}.player-card{grid-template-columns:1fr;gap:18px;padding:20px}.player-card img{grid-row:1}.player-card h2{text-align:center}.player-card .actions{flex-wrap:wrap}.download-row{padding:13px 12px;gap:8px}.download-row .download-main{gap:9px}.download-row img{width:43px;height:43px}.download-row .download-actions{gap:4px}.download-row .apk-download{font-size:12px;padding:8px 10px}.download-row .text-link{padding:7px;min-width:32px}.download-row .apk-file{font-size:10px}.download-heading{gap:8px}.download-heading h2{font-size:20px}.download-heading p{font-size:13px}.droidhead{padding:24px 20px}.footer-inner{gap:24px}.section{padding-block:25px}}
+@media(max-width:360px){.hero h1{font-size:28px}.hero .btn{padding-inline:10px;font-size:12px}.hero-copy p{font-size:16px}.download-row .download-actions{flex-direction:column}.download-row .download-main{flex:1}.download-row .apk-file{overflow-wrap:anywhere}.download-row h3{font-size:14px}.card-heading h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(forced-colors:active){.hero h1 .gradient,.gradient{color:CanvasText;background:none}.btn,.category-pills button{border:1px solid ButtonText}}
+/* Finish the layout against the supplied desktop/mobile references. */
+.player-card img{height:auto;align-self:center;max-height:none}
+.brand-suffix{font-family:Manrope,IBM,sans-serif;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.download-row .download-main>div{min-width:0}
+.download-row .data{font-size:13px;line-height:1.6;display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--sub)}
+.download-row .data bdi,.download-row .data span{white-space:nowrap}
+.download-row .data span{font-size:12px}
+@media(min-width:971px){.catalog .section-heading{min-height:48px;margin-bottom:16px}.catalog .filters{grid-template-columns:1fr minmax(220px,305px) auto;margin-top:-64px;row-gap:14px;column-gap:10px}.catalog .search-field{grid-column:2;grid-row:1}.catalog .feature-pop{grid-column:3;grid-row:1}.catalog .feature-pop summary{width:48px;justify-content:center;font-size:22px;padding:0}.catalog .feature-pop summary span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.catalog .category-field{grid-row:2}}
+@media(max-width:620px){.player-card img{width:100%;height:auto;grid-row:1;aspect-ratio:16/9}.download-row .download-main{align-items:center}.download-row .data{font-size:12px;gap:3px}.download-row .data span{font-size:11px}.download-row h3{font-size:15px}.download-row .apk-file{font-size:10px;line-height:1.4}}
