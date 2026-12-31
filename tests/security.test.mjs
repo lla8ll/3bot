@@ -51,7 +51,7 @@ test('deployment CSP forbids inline scripts/styles and framing; CI token read-on
 
 test('markabati app gets scoped headers for GPS and map tiles', () => {
   const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
-  const rule = config.headers.find(h => h.source === '/markabati/:path*');
+  const rule = config.headers.find(h => h.source === '/markabati/(.*)');
   assert.ok(rule, 'missing the scoped /markabati header rule');
   assert.ok(config.headers.indexOf(rule) < config.headers.findIndex(h => h.source === '/(.*)'),
     'the scoped rule must precede the global rule so its values win for /markabati');
