@@ -5,9 +5,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(readFileSync(join(root, 'src/data/apps.json'), 'utf8'));
-test('seven apps, unique slugs', () => {
-  assert.equal(data.apps.length, 7);
-  assert.equal(new Set(data.apps.map(a => a.slug)).size, 7);
+test('eight apps, unique slugs', () => {
+  assert.equal(data.apps.length, 8);
+  assert.equal(new Set(data.apps.map(a => a.slug)).size, 8);
 });
 test('all urls are https', () => {
   for (const a of data.apps) for (const k of ['siteUrl','repoUrl','releasesUrl']) assert.ok(a[k].startsWith('https://'), `${a.slug} ${k}`);

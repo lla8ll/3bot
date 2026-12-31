@@ -8,7 +8,7 @@ const reject = (change, field) => {
   change(data);
   assert.throws(() => validateCatalog(data), {message:'Invalid catalog field: '+field});
 };
-test('catalog accepts the seven approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
+test('catalog accepts the eight approved apps and rejects traversal, duplicates and CSS/attribute injection', () => {
   assert.doesNotThrow(() => validateCatalog(catalog));
   reject(d=>d.apps[0].slug='../../outside','slug');
   reject(d=>d.apps[1].slug=d.apps[0].slug,'slug');
@@ -18,8 +18,8 @@ test('catalog accepts the seven approved apps and rejects traversal, duplicates 
 test('catalog rejects executable links, lookalike hosts, foreign assets and malformed mail addresses', () => {
   reject(d=>d.apps[0].siteUrl='javascript:alert(1)','app links');
   reject(d=>d.apps[0].privacyUrl='https://blog.3bot.dev.example.invalid/privacy.html','privacyUrl');
-  reject(d=>d.apps[0].android.apk='https://example.invalid/test.apk','android asset');
-  reject(d=>d.apps[0].android.apk=d.apps[0].repoUrl+'/releases/download/'+d.apps[0].android.version+'/debug.apk','android asset');
+  reject(d=>{const a=d.apps.find(x=>x.slug==='3bot-blog');a.android.apk='https://example.invalid/test.apk';},'android asset');
+  reject(d=>{const a=d.apps.find(x=>x.slug==='3bot-blog');a.android.apk=a.repoUrl+'/releases/download/'+a.android.version+'/debug.apk';},'android asset');
   reject(d=>d.site.email='a@example.invalid" onclick="alert(1)','site');
 });
 test('JSON-LD keeps literal script terminators inert and preserves original data', () => {
@@ -58,5 +58,16 @@ test('markabati app gets scoped headers for GPS and map tiles', () => {
   const headers = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
   assert.match(headers['Content-Security-Policy'], /tile\.openstreetmap\.org/);
   assert.equal(headers['Permissions-Policy'], 'geolocation=(self), microphone=(), camera=()');
+  assert.equal(headers['X-Frame-Options'], 'DENY');
+});
+
+test('myid app gets scoped headers for its QR image host', () => {
+  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+  const rule = config.headers.find(h => h.source === '/MyID/(.*)');
+  assert.ok(rule, 'missing the scoped /MyID header rule');
+  assert.ok(config.headers.indexOf(rule) > config.headers.findIndex(h => h.source === '/(.*)'),
+    'the scoped rule must come after the global rule: on Vercel the last matching rule wins per header key');
+  const headers = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
+  assert.match(headers['Content-Security-Policy'], /api\.qrserver\.com/);
   assert.equal(headers['X-Frame-Options'], 'DENY');
 });
