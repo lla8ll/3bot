@@ -123,7 +123,6 @@ main:has(>.hero)>:not(.hero){width:min(86%,1224px);margin-inline:auto}
 @media(forced-colors:active){.hero h1 .gradient,.gradient{color:CanvasText;background:none}.btn,.category-pills button{border:1px solid ButtonText}}
 /* Finish the layout against the supplied desktop/mobile references. */
 .player-card img{height:auto;align-self:center;max-height:none}
-.brand-suffix{font-family:Manrope,IBM,sans-serif;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
 .download-row .download-main>div{min-width:0}
 .download-row .data{font-size:13px;line-height:1.6;display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--sub)}
 .download-row .data bdi,.download-row .data span{white-space:nowrap}
