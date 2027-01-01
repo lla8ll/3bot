@@ -47,6 +47,8 @@ def checkout(name, root, full=False):
     if not full: args+=["--depth","1","--branch","main"]
     args += ["https://github.com/lla8ll/"+name+".git", str(path)]
     run(args,timeout=180)
+    if not full:
+        run(["git","fetch","--quiet","--depth","1","origin",PINNED[name]],path,timeout=180)
     run(["git","checkout","--quiet","--detach",PINNED[name]],path)
     assert run(["git","rev-parse","HEAD"],path).stdout.strip() == PINNED[name]
     return path
@@ -243,13 +245,23 @@ def scan_twa(name,root):
     version=next(iter(versions))
     tool=root/"bubblewrap"
     tool.mkdir()
-    (tool/"package.json").write_text(json.dumps({"name":"twa-audit-fixture","private":True,"dependencies":{"@bubblewrap/cli":version}}))
-    run(["npm","install","--ignore-scripts","--no-audit","--no-fund"],tool,timeout=300)
+    if os.environ.get("GUARDED_BUBBLEWRAP")=="1":
+        fixture=pathlib.Path(__file__).resolve().parent/"bubblewrap-fixture"
+        for filename in ("package.json","package-lock.json","guarded-bubblewrap.cjs"):
+            shutil.copyfile(fixture/filename,tool/filename)
+        assert hashlib.sha256((tool/"package-lock.json").read_bytes()).hexdigest()=="b7e2aac36035ff109cf3dd312e206d5b8dc2e0978566dbee18efb1aa86e87b01"
+        run(["npm","ci","--ignore-scripts","--no-audit","--no-fund"],tool,timeout=300)
+        run(["node",str(tool/"guarded-bubblewrap.cjs"),"--self-test"],tool)
+        emit("bubblewrap-guard-tests",repo=name,status="4-fail-closed-checks-passed")
+        npm_audit(tool,"@bubblewrap/cli@"+version,kind="guarded-build-tool-npm",historical_lock=True)
+    else:
+        (tool/"package.json").write_text(json.dumps({"name":"twa-audit-fixture","private":True,"dependencies":{"@bubblewrap/cli":version}}))
+        run(["npm","install","--ignore-scripts","--no-audit","--no-fund"],tool,timeout=300)
     config=pathlib.Path.home()/".bubblewrap"
     config.mkdir(exist_ok=True)
     (config/"config.json").write_text(json.dumps({"jdkPath":os.environ["JAVA_HOME"],"androidSdkPath":os.environ["ANDROID_HOME"]}))
     # Generate only in a disposable checkout, with no release key or publishing.
-    update=[str(tool/"node_modules/.bin/bubblewrap"),"update","--skipVersionUpgrade","--fetchEngine=node-fetch"]
+    update= (["node",str(tool/"guarded-bubblewrap.cjs")] if os.environ.get("GUARDED_BUBBLEWRAP")=="1" else [str(tool/"node_modules/.bin/bubblewrap")])+["update","--skipVersionUpgrade","--fetchEngine=node-fetch"]
     if name=="3bot-salary":
         # Match the actual release generator: WebP catalog art is not the
         # approved PNG input used by Bubblewrap.
@@ -280,6 +292,7 @@ def scan_twa(name,root):
         run(["python3","scripts/install-private-share.py"],path)
     for f in [path/"build.gradle",path/"app/build.gradle"]:
         if f.exists(): f.write_text(f.read_text().replace("jcenter()","mavenCentral()"))
+    if os.environ.get("GUARDED_BUBBLEWRAP")=="1": emit("guarded-generation",repo=name,status="actual-update-succeeded")
     gradle_scan(path,name,root,"fresh-generated-twa")
     
 
