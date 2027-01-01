@@ -238,7 +238,31 @@ def scan_twa(name,root):
     config.mkdir(exist_ok=True)
     (config/"config.json").write_text(json.dumps({"jdkPath":os.environ["JAVA_HOME"],"androidSdkPath":os.environ["ANDROID_HOME"]}))
     # Generate only in a disposable checkout, with no release key or publishing.
-    run([str(tool/"node_modules/.bin/bubblewrap"),"update","--skipVersionUpgrade","--fetchEngine=node-fetch"],path,timeout=240)
+    update=[str(tool/"node_modules/.bin/bubblewrap"),"update","--skipVersionUpgrade","--fetchEngine=node-fetch"]
+    if name=="3bot-salary":
+        # Match the actual release generator: WebP catalog art is not the
+        # approved PNG input used by Bubblewrap.
+        run(["node","scripts/build.mjs"],path)
+        manifest=path/"twa-manifest.json"
+        data=json.loads(manifest.read_text())
+        for field,file in [("iconUrl","icon-512.png"),("maskableIconUrl","icon-maskable-512.png")]:
+            assert (path/"dist"/"icons"/file).is_file()
+            data[field]="http://127.0.0.1:4173/icons/"+file
+        manifest.write_text(json.dumps(data))
+        server=subprocess.Popen(["python3","-m","http.server","4173","--bind","127.0.0.1","--directory",str(path/"dist")],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        try:
+            for i in range(20):
+                try:
+                    urllib.request.urlopen(data["iconUrl"],timeout=2).close()
+                    break
+                except Exception: time.sleep(.5)
+            else: raise RuntimeError("local approved icon fixture unavailable")
+            run(update,path,timeout=240)
+        finally:
+            server.terminate()
+            server.wait(timeout=10)
+    else:
+        run(update,path,timeout=240)
     if (path/"scripts/install-private-share.py").exists():
         run(["python3","scripts/install-private-share.py"],path)
     for f in [path/"build.gradle",path/"app/build.gradle"]:
