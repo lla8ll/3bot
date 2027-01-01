@@ -1,7 +1,7 @@
 # Temporary, credential-free security audit. Do not merge into production.
 PINNED = {
   "3bot": "7a269836eea590197901248f5428284aa4a58553",
-  "rafeqi": "5cd259adf0c46e3a2252be93205e1e1290f88cc4",
+  "rafeqi": "56762a3ca858384bde0a69bf9e36fb2d9cec5900",
   "3bot-blog": "7f99ea58dc2ae28a0397fb713878c0781d1abd94",
   "3bot-notes": "928ac3dcbd1841f85acd113aeba33b9c9c18ae5b",
   "hafizati": "b0f356f6e10ab5d6fa302a53795ff5f40edd2cd7",
@@ -34,6 +34,10 @@ def run(args, cwd=None, timeout=600, ok=(0,)):
     result = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT":"0"})
     if result.returncode not in ok:
         # Never print arbitrary subprocess output; may contain a credential.
+        if args[0] in ("gradle","bash"):
+            for line in (result.stdout+"\n"+result.stderr).splitlines():
+                if re.search(r"Minimum supported Gradle version|Could not find or load main class|No signature of method|Could not get unknown property|Unresolved security inventory configuration|No Maven dependencies resolved|Could not resolve all|SDK location not found|Unsupported class file major version",line):
+                    print("GRADLE_DIAGNOSTIC "+re.sub(r"[^A-Za-z0-9 .:_()/-]","?",line)[:220],flush=True)
         raise RuntimeError(f"{args[0]} returned {result.returncode}")
     return result
 
@@ -163,7 +167,7 @@ gradle.projectsEvaluated {
                     }
                 }
             }
-            allprojects.each { p ->
+            rootProject.allprojects.each { p ->
                 def cp = p.buildscript.configurations.findByName('classpath')
                 if(cp != null && cp.canBeResolved) scan(cp)
                 p.configurations.findAll { c ->
@@ -179,7 +183,7 @@ def gradle_scan(path,name,root,scope):
     init=root/"security.init.gradle"
     init.write_text(INIT)
     wrapper=path/"gradlew"
-    cmd=["bash",str(wrapper)] if wrapper.exists() else ["gradle"]
+    cmd=["gradle"]
     result=run(cmd+["--no-daemon","--console=plain","-I",str(init),"securityResolvedGraph"],path,timeout=600)
     coords=[]
     for line in result.stdout.splitlines():
@@ -238,10 +242,50 @@ def scan_twa(name,root):
         if f.exists(): f.write_text(f.read_text().replace("jcenter()","mavenCentral()"))
     gradle_scan(path,name,root,"fresh-generated-twa")
     
+
+def candidate_lock(root):
+    name="rafeqi"
+    path=checkout(name,root)
+    pkg=path/"package.json";lock=path/"package-lock.json"
+    old=json.loads(lock.read_text())
+    p=json.loads(pkg.read_text())
+    p["overrides"]["workbox-build"]["glob"]="15.0.20"
+    p["overrides"]["glob@15.0.20"]={"minimatch":"11.0.31"}
+    p["overrides"]["minimatch@11.0.31"]={"@isaacs/nonrecursive-glob-match":"1.1.15"}
+    pkg.write_text(json.dumps(p,indent=2)+"\n")
+    run(["npm","install","--package-lock-only","--ignore-scripts","--no-fund","--no-audit"],path,timeout=240)
+    npm_audit(path,name,kind="candidate-npm")
+    audit=json.loads(run(["npm","audit","--package-lock-only","--ignore-scripts","--json"],path,ok=(0,1),timeout=180).stdout)
+    assert audit["metadata"]["vulnerabilities"]["total"]==0,"candidate still vulnerable"
+    new=json.loads(lock.read_text())
+    assert all(old[k]==new[k] for k in old.keys()-{"packages"}),"unexpected lock metadata change"
+    emit("candidate-overrides",repo=name,base=PINNED[name],overrides=p["overrides"])
+    for k in sorted(set(old["packages"])|set(new["packages"])):
+        if old["packages"].get(k)!=new["packages"].get(k):
+            emit("candidate-entry",repo=name,key=k,old=old["packages"].get(k),new=new["packages"].get(k))
+    emit("candidate-digest",repo=name,sha256=hashlib.sha256(lock.read_bytes()).hexdigest())
+    origin="https://rafeqi.3bot.dev"
+    url="https://api.pwnedpasswords.com/range/5BAA6"
+    def allows(response):
+        assert response.headers.get("Access-Control-Allow-Origin") in ("*",origin)
+    req=urllib.request.Request(url,method="OPTIONS",headers={"Origin":origin,"Access-Control-Request-Method":"GET","Access-Control-Request-Headers":"add-padding"})
+    with urllib.request.urlopen(req,timeout=20) as response:
+        allows(response)
+        assert "add-padding" in response.headers.get("Access-Control-Allow-Headers","").lower() or response.headers.get("Access-Control-Allow-Headers")=="*"
+    req=urllib.request.Request(url,headers={"Origin":origin,"Add-Padding":"true"})
+    with urllib.request.urlopen(req,timeout=20) as response:
+        allows(response)
+        assert response.status==200
+        rows=response.read(512*1024).decode()
+        match=re.search(r"(?im)^1E4C9B93F3F0682250B6CF8331B7EE68FD8:([0-9]+)\r?$",rows)
+        assert match and int(match[1])>0
+    emit("pwned-passwords-live",repo=name,status="CORS-and-public-demo-positive-match",real_accounts=False)
+
 with tempfile.TemporaryDirectory(prefix="threebot-security-") as tmp:
     root=pathlib.Path(tmp)
     mode=sys.argv[1]
     if mode=="public": scan_public(root)
+    elif mode=="candidate": candidate_lock(root)
     elif mode=="player": gradle_scan(checkout("3bot-player",root),"3bot-player",root,"resolved-native")
     elif mode=="twa": scan_twa(sys.argv[2],root)
     else: raise RuntimeError("unknown audit mode")
