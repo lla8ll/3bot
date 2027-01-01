@@ -180,6 +180,11 @@ gradle.projectsEvaluated {
 }
 """
 def gradle_scan(path,name,root,scope):
+    if os.environ.get("SECURITY_GUAVA_CANDIDATE")=="1":
+        candidates=[path/"app"/"build.gradle.kts", path/"app"/"build.gradle"]
+        app=next(f for f in candidates if f.is_file())
+        app.write_text(app.read_text()+'\ndependencies { implementation("com.google.guava:guava:33.7.2-android") }\n')
+        emit("guava-candidate",repo=name,version="33.7.2-android",unsigned=True)
     init=root/"security.init.gradle"
     init.write_text(INIT)
     wrapper=path/"gradlew"
@@ -195,6 +200,12 @@ def gradle_scan(path,name,root,scope):
     assert groups.get("release-runtime"), "release-runtime inventory missing"
     for group,coords in sorted(groups.items()):
         query_osv(coords,name,scope+":"+group)
+    if os.environ.get("SECURITY_GUAVA_CANDIDATE")=="1":
+        selected=[v for g,a,v in groups["release-runtime"] if g=="com.google.guava" and a=="guava"]
+        assert selected and set(selected)=={"33.7.2-android"}, "candidate not selected"
+        run(["gradle","--no-daemon","--console=plain",":app:assembleRelease"],path,timeout=600)
+        if name=="3bot-player": run(["gradle","--no-daemon","--console=plain",":app:testDebugUnitTest"],path,timeout=600)
+        emit("candidate-build",repo=name,status="unsigned-build-success",selected=sorted(set(selected)))
 
 def scan_public(root):
     binary=gitleaks_install(root)
