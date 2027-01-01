@@ -1,5 +1,10 @@
 {
-  "git": { "deploymentEnabled": { "**": false, "main": true } },
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  },
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
@@ -28,6 +33,21 @@
       "source": "/screenshots/pocket-notes-mobile.webp",
       "destination": "/screenshots/notes-mobile.webp",
       "permanent": true
+    },
+    {
+      "source": "/goals",
+      "destination": "/objectives/",
+      "permanent": false
+    },
+    {
+      "source": "/goals/",
+      "destination": "/objectives/",
+      "permanent": false
+    },
+    {
+      "source": "/markabati",
+      "destination": "/markabati/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -163,7 +183,40 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "geolocation=(), microphone=(), camera()"
+          "value": "geolocation=(), microphone=(), camera=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/MyID",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
         },
         {
           "key": "X-Frame-Options",
