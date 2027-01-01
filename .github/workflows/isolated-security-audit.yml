@@ -1,0 +1,58 @@
+name: Isolated 3BOT supply chain audit
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public-source:
+    if: github.head_ref == 'audit/security-dependencies-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - run: python3 scripts/isolated-security-audit.py public
+  android:
+    if: github.head_ref == 'audit/security-dependencies-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [3bot-player, 3bot-card, 3bot-family, 3bot-goals, 3bot-vehicles, 3bot-blog, 3bot-notes, rafeqi, hafizati, 3bot-salary]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          gradle-version: '8.7'
+          cache-disabled: true
+      - name: Prepare isolated SDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          sudo ln -sfn "$ANDROID_HOME/cmdline-tools/latest" "$ANDROID_HOME/tools"
+          sudo ln -sfn "$ANDROID_HOME/cmdline-tools/latest/bin" "$ANDROID_HOME/bin"
+      - name: Resolve actual Maven graphs and query OSV
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          if [ "$TARGET" = 3bot-player ]; then
+            python3 scripts/isolated-security-audit.py player
+          else
+            python3 scripts/isolated-security-audit.py twa "$TARGET"
+          fi
