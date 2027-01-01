@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [3bot-salary]
+        target: [3bot-salary, 3bot-player, hafizati]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -38,6 +38,7 @@ jobs:
       - name: Resolve actual Maven graphs and query OSV
         env:
           TARGET: ${{ matrix.target }}
+          SECURITY_GUAVA_CANDIDATE: '1'
         run: |
           if [ "$TARGET" = 3bot-player ]; then
             python3 scripts/isolated-security-audit.py player
