@@ -294,6 +294,26 @@ def scan_twa(name,root):
         if f.exists(): f.write_text(f.read_text().replace("jcenter()","mavenCentral()"))
     if os.environ.get("GUARDED_BUBBLEWRAP")=="1": emit("guarded-generation",repo=name,status="actual-update-succeeded")
     gradle_scan(path,name,root,"fresh-generated-twa")
+    if os.environ.get("GUARDED_BUBBLEWRAP")=="1":
+        # The isolated runner has an explicitly installed Gradle version;
+        # bypass the generated wrapper's remote distribution download.
+        gradle_path=shutil.which("gradle")
+        assert gradle_path and re.fullmatch(r"/[A-Za-z0-9_./-]+",gradle_path)
+        gradlew=path/"gradlew"
+        gradlew.write_text("#!/bin/sh\\nexec '"+gradle_path+"' \"$@\"\\n")
+        gradlew.chmod(0o700)
+        denied=run(["node",str(tool/"guarded-bubblewrap.cjs"),"build"],path,ok=(1,))
+        assert "unsigned build only" in denied.stderr
+        run(["node",str(tool/"guarded-bubblewrap.cjs"),"build","--skipSigning","--skipPwaValidation"],path,timeout=720)
+        apk=path/"app-release-unsigned-aligned.apk"
+        aab=path/"app/build/outputs/bundle/release/app-release.aab"
+        assert apk.is_file() and aab.is_file()
+        assert not (path/"app-release-signed.apk").exists() and not (path/"app-release-bundle.aab").exists()
+        apksigner=pathlib.Path(os.environ["ANDROID_HOME"])/"build-tools/36.1.0/apksigner"
+        check=run([str(apksigner),"verify",str(apk)],path,ok=(1,))
+        assert "not signed" in (check.stdout+check.stderr).lower() or "no signatures" in (check.stdout+check.stderr).lower() or "does not verify" in (check.stdout+check.stderr).lower()
+        emit("guarded-cli-unsigned-build",repo=name,status="actual-build-succeeded",apk_unsigned=True,aab_present=True)
+
     
 
 def candidate_lock(root):

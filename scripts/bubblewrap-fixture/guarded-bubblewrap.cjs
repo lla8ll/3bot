@@ -33,6 +33,10 @@ async function main() {
     return;
   }
   assert.ok(["update", "build"].includes(process.argv[2]), "unsupported CI command");
+  if (process.argv[2] === "build") {
+    assert.deepEqual(process.argv.slice(2), ["build", "--skipSigning", "--skipPwaValidation"], "unsigned build only");
+  }
+
   const config = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".bubblewrap/config.json"), "utf8"));
   assert.equal(fs.realpathSync(config.jdkPath), fs.realpathSync(process.env.JAVA_HOME));
   assert.equal(fs.realpathSync(config.androidSdkPath), fs.realpathSync(process.env.ANDROID_HOME));
