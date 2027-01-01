@@ -1,0 +1,247 @@
+# Temporary, credential-free security audit. Do not merge into production.
+PINNED = {
+  "3bot": "7a269836eea590197901248f5428284aa4a58553",
+  "rafeqi": "5cd259adf0c46e3a2252be93205e1e1290f88cc4",
+  "3bot-blog": "7f99ea58dc2ae28a0397fb713878c0781d1abd94",
+  "3bot-notes": "928ac3dcbd1841f85acd113aeba33b9c9c18ae5b",
+  "hafizati": "b0f356f6e10ab5d6fa302a53795ff5f40edd2cd7",
+  "3bot-salary": "9e41e725175bb48f1d1600bcd69d4e0351ea7a13",
+  "3bot-player": "a7fff70e8772337d5221c73b1415d63e010c5b69",
+  "3bot-card": "c1687b080228f5c391e61ef3ab197a8fa612f5ce",
+  "3bot-family": "ffd2c2b441d41fb568a69dab9bed699411c42126",
+  "3bot-goals": "2023a88b1aee0b0d5dc6a0df4dbf1a177265e266",
+  "3bot-vehicles": "9b7a47a2181ae24125fb01a45d6050c5c6d6f26c"
+}
+
+import collections
+import hashlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.request
+import time
+import shutil
+
+def emit(kind, **fields):
+    print("SECURITY_AUDIT " + json.dumps({"kind": kind, **fields}, sort_keys=True), flush=True)
+
+def run(args, cwd=None, timeout=600, ok=(0,)):
+    result = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT":"0"})
+    if result.returncode not in ok:
+        # Never print arbitrary subprocess output; may contain a credential.
+        raise RuntimeError(f"{args[0]} returned {result.returncode}")
+    return result
+
+def checkout(name, root, full=False):
+    path = root / name
+    args=["git","clone","--quiet","--no-checkout"]
+    if not full: args+=["--depth","1","--branch","main"]
+    args += ["https://github.com/lla8ll/"+name+".git", str(path)]
+    run(args,timeout=180)
+    run(["git","checkout","--quiet","--detach",PINNED[name]],path)
+    assert run(["git","rev-parse","HEAD"],path).stdout.strip() == PINNED[name]
+    return path
+
+def npm_audit(path, name, kind="npm", historical_lock=True):
+    package=json.loads((path/"package.json").read_text())
+    lock=path/"package-lock.json"
+    deps=sum(len(package.get(k,{})) for k in ["dependencies","devDependencies","optionalDependencies","peerDependencies"])
+    if not lock.exists():
+        assert deps == 0, "missing reproducible npm lockfile"
+        emit(kind,repo=name,path=str(path.name),status="not-applicable-no-dependencies")
+        return
+    inventory=json.loads(lock.read_text())
+    assert inventory.get("lockfileVersion",0)>=2
+    count=len([k for k in inventory.get("packages",{}) if k])
+    result=run(["npm","audit","--package-lock-only","--ignore-scripts","--json"],path,timeout=180,ok=(0,1))
+    report=json.loads(result.stdout)
+    assert not report.get("error") and "metadata" in report and "vulnerabilities" in report, "npm audit did not return a result"
+    counts=report["metadata"]["vulnerabilities"]
+    assert "total" in counts
+    issues=[]
+    for package,v in report["vulnerabilities"].items():
+        direct=[{"id":str(a.get("source","")),"severity":a.get("severity",""),"range":a.get("range","")} for a in v.get("via",[]) if isinstance(a,dict)]
+        fix=v.get("fixAvailable")
+        issues.append({"package":package,"severity":v.get("severity"),"direct":v.get("isDirect"),"via":direct,"fix":fix if isinstance(fix,bool) else {k:fix[k] for k in ("name","version","isSemVerMajor") if k in fix} if isinstance(fix,dict) else None})
+    emit(kind,repo=name,status="findings" if counts["total"] else "clean",packages=count,counts=counts,issues=issues,historical_lock=historical_lock)
+
+def gitleaks_install(root):
+    url="https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+    blob=urllib.request.urlopen(url,timeout=60).read()
+    assert hashlib.sha256(blob).hexdigest()=="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    archive=root/"gitleaks.tar.gz"
+    archive.write_bytes(blob)
+    with tarfile.open(archive) as t:
+        entry=next(x for x in t.getmembers() if pathlib.PurePosixPath(x.name).name=="gitleaks" and x.isfile())
+        binary=root/"gitleaks"
+        binary.write_bytes(t.extractfile(entry).read())
+    binary.chmod(0o700)
+    return binary
+
+def scan_secrets(path,name,binary,root):
+    for mode in ("git","dir"):
+        report=root/(name+"-"+mode+".json")
+        args=[str(binary),mode,str(path),"--redact=100","--no-banner","--no-color","--log-level","error","--exit-code","13","--report-format","json","--report-path",str(report)]
+        if mode=="git": args+=["--log-opts=--all"]
+        result=run(args,timeout=240,ok=(0,13))
+        if report.exists():
+            data=json.loads(report.read_text())
+            assert isinstance(data,list)
+            assert bool(data)==(result.returncode==13)
+        else:
+            assert result.returncode==0
+            data=[]
+        # Only counts and rule identifiers. No matches, files, lines, or raw report artifacts.
+        rules=collections.Counter(x.get("RuleID","unknown") for x in data)
+        emit("secrets",repo=name,scope=mode,status="review-required" if data else "clean",count=len(data),rules=dict(rules))
+        if report.exists(): report.unlink()
+
+def actions_inventory(path,name):
+    findings=[]
+    versions=[]
+    for f in sorted((path/".github/workflows").glob("*")):
+        if f.suffix not in (".yml",".yaml"): continue
+        content=f.read_text()
+        for no,line in enumerate(content.splitlines(),1):
+            m=re.match(r"\s*(?:-\s*)?uses:\s*['\"]?([^'\"\s#]+)",line)
+            if m:
+                val=m.group(1)
+                if not val.startswith("./") and not re.search(r"@[0-9a-f]{40}$",val):
+                    findings.append({"workflow":f.name,"line":no,"action":val})
+            versions+=re.findall(r"@bubblewrap/cli@([0-9]+\.[0-9]+\.[0-9]+)",line)
+    emit("actions",repo=name,status="review-required" if findings else "pinned",mutable= findings,bubblewrap=sorted(set(versions)))
+
+def query_osv(coords, name, scope):
+    coords=sorted(set(coords))
+    assert coords, "empty resolved Maven graph"
+    matches=[]
+    def post(queries):
+        payload=json.dumps({"queries":queries}).encode()
+        req=urllib.request.Request("https://api.osv.dev/v1/querybatch",data=payload,headers={"Content-Type":"application/json"})
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req,timeout=45) as response:
+                    rows=json.load(response)["results"]
+                assert len(rows)==len(queries)
+                return rows
+            except Exception:
+                if attempt==2: raise
+                time.sleep(2**attempt)
+    for start in range(0,len(coords),100):
+        group=coords[start:start+100]
+        queries=[{"package":{"ecosystem":"Maven","name":g+":"+a},"version":v} for g,a,v in group]
+        rows=post(queries)
+        for c,q,r in zip(group,queries,rows):
+            vulns=r.get("vulns",[])
+            while r.get("next_page_token"):
+                r=post([{**q,"page_token":r["next_page_token"]}])[0]
+                vulns+=r.get("vulns",[])
+            ids=sorted(set(x["id"] for x in vulns))
+            if ids: matches.append({"coordinate":":".join(c),"advisories":ids})
+    emit("maven-osv",repo=name,scope=scope,status="findings" if matches else "clean",coordinates=len(coords),issues=matches)
+
+INIT = r"""
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+gradle.projectsEvaluated {
+    rootProject.tasks.register('securityResolvedGraph') {
+        doLast {
+            def count = 0
+            def scan = { cfg ->
+                def result = cfg.incoming.resolutionResult
+                def bad = result.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
+                if (!bad.isEmpty()) throw new GradleException("Unresolved security inventory configuration " + cfg.name)
+                result.allComponents.each { c ->
+                    if (c.id instanceof ModuleComponentIdentifier) {
+                        println("SECURITY_MAVEN " + c.id.group + ":" + c.id.module + ":" + c.id.version)
+                        count++
+                    }
+                }
+            }
+            allprojects.each { p ->
+                def cp = p.buildscript.configurations.findByName('classpath')
+                if(cp != null && cp.canBeResolved) scan(cp)
+                p.configurations.findAll { c ->
+                    c.canBeResolved && (c.name ==~ /(?i).*(runtimeclasspath|compileclasspath|annotationprocessorclasspath|ksp.*classpath)$/)
+                }.each { scan(it) }
+            }
+            if (count == 0) throw new GradleException("No Maven dependencies resolved")
+        }
+    }
+}
+"""
+def gradle_scan(path,name,root,scope):
+    init=root/"security.init.gradle"
+    init.write_text(INIT)
+    wrapper=path/"gradlew"
+    cmd=["bash",str(wrapper)] if wrapper.exists() else ["gradle"]
+    result=run(cmd+["--no-daemon","--console=plain","-I",str(init),"securityResolvedGraph"],path,timeout=600)
+    coords=[]
+    for line in result.stdout.splitlines():
+        if line.startswith("SECURITY_MAVEN "):
+            p=line[15:].strip().split(":")
+            assert len(p)==3 and all(p), "invalid Maven coordinate"
+            coords.append(tuple(p))
+    query_osv(coords,name,scope)
+
+def scan_public(root):
+    binary=gitleaks_install(root)
+    failures=[]
+    cli_versions=set()
+    for name in PINNED:
+        try:
+            path=checkout(name,root,full=True)
+            actions_inventory(path,name)
+            for f in (path/".github/workflows").glob("*.yml"):
+                cli_versions.update(re.findall(r"@bubblewrap/cli@([0-9]+\.[0-9]+\.[0-9]+)",f.read_text()))
+            for f in sorted(path.rglob("package.json")):
+                if ".git" in f.parts or "node_modules" in f.parts: continue
+                if f.parent == path or (f.parent/"package-lock.json").exists() or f.parent==path/"hq":
+                    npm_audit(f.parent,name)
+            if not (path/"package.json").exists(): emit("npm",repo=name,status="not-applicable-no-root-package")
+            scan_secrets(path,name,binary,root)
+        except Exception as e:
+            failures.append(name)
+            emit("error",repo=name,stage="public",error=type(e).__name__,message=str(e)[:150] if isinstance(e,RuntimeError) else "see failed stage")
+    assert cli_versions, "no TWA tooling found"
+    for version in sorted(cli_versions):
+        p=root/("bubblewrap-"+version);p.mkdir()
+        (p/"package.json").write_text(json.dumps({"name":"isolated-bubblewrap-audit","private":True,"dependencies":{"@bubblewrap/cli":version}}))
+        run(["npm","install","--package-lock-only","--ignore-scripts","--no-audit","--no-fund"],p,timeout=240)
+        npm_audit(p,"@bubblewrap/cli@"+version,kind="build-tool-npm",historical_lock=False)
+    if failures: raise RuntimeError("Incomplete public scans: "+",".join(failures))
+
+def scan_twa(name,root):
+    path=checkout(name,root)
+    versions=set()
+    for f in (path/".github/workflows").glob("*.yml"):
+        versions.update(re.findall(r"@bubblewrap/cli@([0-9]+\.[0-9]+\.[0-9]+)",f.read_text()))
+    assert len(versions)==1, "unknown Bubblewrap pin"
+    version=next(iter(versions))
+    tool=root/"bubblewrap"
+    tool.mkdir()
+    (tool/"package.json").write_text(json.dumps({"name":"twa-audit-fixture","private":True,"dependencies":{"@bubblewrap/cli":version}}))
+    run(["npm","install","--ignore-scripts","--no-audit","--no-fund"],tool,timeout=300)
+    config=pathlib.Path.home()/".bubblewrap"
+    config.mkdir(exist_ok=True)
+    (config/"config.json").write_text(json.dumps({"jdkPath":os.environ["JAVA_HOME"],"androidSdkPath":os.environ["ANDROID_HOME"]}))
+    # Generate only in a disposable checkout, with no release key or publishing.
+    run([str(tool/"node_modules/.bin/bubblewrap"),"update","--skipVersionUpgrade","--fetchEngine=node-fetch"],path,timeout=240)
+    if (path/"scripts/install-private-share.py").exists():
+        run(["python3","scripts/install-private-share.py"],path)
+    for f in [path/"build.gradle",path/"app/build.gradle"]:
+        if f.exists(): f.write_text(f.read_text().replace("jcenter()","mavenCentral()"))
+    gradle_scan(path,name,root,"fresh-generated-twa")
+    
+with tempfile.TemporaryDirectory(prefix="threebot-security-") as tmp:
+    root=pathlib.Path(tmp)
+    mode=sys.argv[1]
+    if mode=="public": scan_public(root)
+    elif mode=="player": gradle_scan(checkout("3bot-player",root),"3bot-player",root,"resolved-native")
+    elif mode=="twa": scan_twa(sys.argv[2],root)
+    else: raise RuntimeError("unknown audit mode")
