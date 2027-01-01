@@ -300,7 +300,7 @@ def scan_twa(name,root):
         gradle_path=shutil.which("gradle")
         assert gradle_path and re.fullmatch(r"/[A-Za-z0-9_./-]+",gradle_path)
         gradlew=path/"gradlew"
-        gradlew.write_text("#!/bin/sh\\nexec '"+gradle_path+"' \"$@\"\\n")
+        gradlew.write_text("#!/bin/sh\nexec '"+gradle_path+"' \"$@\"\n")
         gradlew.chmod(0o700)
         denied=run(["node",str(tool/"guarded-bubblewrap.cjs"),"build"],path,ok=(1,))
         assert "unsigned build only" in denied.stderr
