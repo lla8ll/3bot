@@ -313,6 +313,14 @@ def scan_twa(name,root):
         check=run([str(apksigner),"verify",str(apk)],path,ok=(1,))
         assert "not signed" in (check.stdout+check.stderr).lower() or "no signatures" in (check.stdout+check.stderr).lower() or "does not verify" in (check.stdout+check.stderr).lower()
         emit("guarded-cli-unsigned-build",repo=name,status="actual-build-succeeded",apk_unsigned=True,aab_present=True)
+        if os.environ.get("SYNTHETIC_SIGNING_FIXTURE")=="1":
+            out=pathlib.Path(os.environ["RUNNER_TEMP"])/"unsigned-fixture"
+            out.mkdir()
+            shutil.copyfile(apk,out/"preview.apk")
+            shutil.copyfile(aab,out/"preview.aab")
+            (out/"SHA256SUMS").write_text("".join(hashlib.sha256((out/n).read_bytes()).hexdigest()+"  "+n+"\n" for n in ("preview.apk","preview.aab")))
+            emit("unsigned-fixture",repo=name,status="prepared-for-isolated-synthetic-signing")
+
 
     
 
