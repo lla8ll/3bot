@@ -1,12 +1,12 @@
 # Temporary, credential-free security audit. Do not merge into production.
 PINNED = {
   "3bot": "7a269836eea590197901248f5428284aa4a58553",
-  "rafeqi": "56762a3ca858384bde0a69bf9e36fb2d9cec5900",
+  "rafeqi": "aa9890e1196a23970fb7adf9b7b73ffe2011a8ba",
   "3bot-blog": "7f99ea58dc2ae28a0397fb713878c0781d1abd94",
   "3bot-notes": "928ac3dcbd1841f85acd113aeba33b9c9c18ae5b",
   "hafizati": "b0f356f6e10ab5d6fa302a53795ff5f40edd2cd7",
-  "3bot-salary": "9e41e725175bb48f1d1600bcd69d4e0351ea7a13",
-  "3bot-player": "a7fff70e8772337d5221c73b1415d63e010c5b69",
+  "3bot-salary": "dae6a55e4f8e94bfa32dada45ee968eed853e636",
+  "3bot-player": "2c36e40d6b9c42e08bcaf3d2b7cbecaec2fac132",
   "3bot-card": "c1687b080228f5c391e61ef3ab197a8fa612f5ce",
   "3bot-family": "ffd2c2b441d41fb568a69dab9bed699411c42126",
   "3bot-goals": "2023a88b1aee0b0d5dc6a0df4dbf1a177265e266",
@@ -156,23 +156,23 @@ gradle.projectsEvaluated {
     rootProject.tasks.register('securityResolvedGraph') {
         doLast {
             def count = 0
-            def scan = { cfg ->
+            def scan = { cfg, scope ->
                 def result = cfg.incoming.resolutionResult
                 def bad = result.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
                 if (!bad.isEmpty()) throw new GradleException("Unresolved security inventory configuration " + cfg.name)
                 result.allComponents.each { c ->
                     if (c.id instanceof ModuleComponentIdentifier) {
-                        println("SECURITY_MAVEN " + c.id.group + ":" + c.id.module + ":" + c.id.version)
+                        println("SECURITY_MAVEN " + scope + " " + c.id.group + ":" + c.id.module + ":" + c.id.version)
                         count++
                     }
                 }
             }
             rootProject.allprojects.each { p ->
                 def cp = p.buildscript.configurations.findByName('classpath')
-                if(cp != null && cp.canBeResolved) scan(cp)
+                if(cp != null && cp.canBeResolved) scan(cp, 'build-classpath')
                 p.configurations.findAll { c ->
                     c.canBeResolved && (c.name ==~ /(?i).*(runtimeclasspath|compileclasspath|annotationprocessorclasspath|ksp.*classpath)$/)
-                }.each { scan(it) }
+                }.each { c -> scan(c, c.name.equalsIgnoreCase('releaseRuntimeClasspath') ? 'release-runtime' : 'other-configurations') }
             }
             if (count == 0) throw new GradleException("No Maven dependencies resolved")
         }
@@ -185,13 +185,16 @@ def gradle_scan(path,name,root,scope):
     wrapper=path/"gradlew"
     cmd=["gradle"]
     result=run(cmd+["--no-daemon","--console=plain","-I",str(init),"securityResolvedGraph"],path,timeout=600)
-    coords=[]
+    groups=collections.defaultdict(list)
     for line in result.stdout.splitlines():
         if line.startswith("SECURITY_MAVEN "):
-            p=line[15:].strip().split(":")
+            group, coordinate=line[15:].strip().split(" ",1)
+            p=coordinate.split(":")
             assert len(p)==3 and all(p), "invalid Maven coordinate"
-            coords.append(tuple(p))
-    query_osv(coords,name,scope)
+            groups[group].append(tuple(p))
+    assert groups.get("release-runtime"), "release-runtime inventory missing"
+    for group,coords in sorted(groups.items()):
+        query_osv(coords,name,scope+":"+group)
 
 def scan_public(root):
     binary=gitleaks_install(root)
