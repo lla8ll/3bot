@@ -38,7 +38,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
-          gradle-version: '8.7'
+          gradle-version: ${{ matrix.target == '3bot-player' && '8.7' || '8.11.1' }}
           cache-disabled: true
       - name: Prepare isolated SDK
         run: |
@@ -57,15 +57,3 @@ jobs:
             python3 scripts/isolated-security-audit.py twa "$TARGET"
           fi
 
-  candidate:
-    if: github.head_ref == 'audit/security-dependencies-20270101'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 22
-      - run: python3 scripts/isolated-security-audit.py candidate
