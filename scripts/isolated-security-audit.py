@@ -293,6 +293,13 @@ def scan_twa(name,root):
     for f in [path/"build.gradle",path/"app/build.gradle"]:
         if f.exists(): f.write_text(f.read_text().replace("jcenter()","mavenCentral()"))
     if os.environ.get("GUARDED_BUBBLEWRAP")=="1": emit("guarded-generation",repo=name,status="actual-update-succeeded")
+    if os.environ.get("AGP_813_CANDIDATE")=="1":
+        gradle=path/"build.gradle"
+        old=gradle.read_text()
+        assert old.count("com.android.tools.build:gradle:8.9.1")==1
+        gradle.write_text(old.replace("com.android.tools.build:gradle:8.9.1","com.android.tools.build:gradle:8.13.2"))
+        assert "Gradle 8.13" in run(["gradle","--version"]).stdout
+        emit("agp-candidate",repo=name,agp="8.13.2",gradle="8.13",unsigned=True)
     gradle_scan(path,name,root,"fresh-generated-twa")
     if os.environ.get("GUARDED_BUBBLEWRAP")=="1":
         # The isolated runner has an explicitly installed Gradle version;

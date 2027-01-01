@@ -26,7 +26,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
-          gradle-version: ${{ matrix.target == '3bot-player' && '8.7' || '8.11.1' }}
+          gradle-version: '8.13'
           cache-disabled: true
       - name: Prepare isolated SDK
         run: |
@@ -40,7 +40,7 @@ jobs:
           TARGET: ${{ matrix.target }}
           SECURITY_GUAVA_CANDIDATE: '1'
           GUARDED_BUBBLEWRAP: '1'
-          SYNTHETIC_SIGNING_FIXTURE: '1'
+          AGP_813_CANDIDATE: '1'
         run: |
           if [ "$TARGET" = 3bot-player ]; then
             python3 scripts/isolated-security-audit.py player
@@ -49,53 +49,3 @@ jobs:
           fi
 
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: unsigned-salary-fixture
-          path: ${{ runner.temp }}/unsigned-fixture
-          retention-days: 1
-          if-no-files-found: error
-  synthetic-signing:
-    needs: android
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      # No repository checkout, no npm/Gradle, no official secrets.
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
-        with:
-          name: unsigned-salary-fixture
-          path: ${{ runner.temp }}/unsigned-fixture
-      - name: Verify and sign with synthetic ephemeral key
-        run: |
-          set -euo pipefail
-          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$sdk" --licenses >/dev/null || true
-          "$sdk" "build-tools;36.1.0"
-          tools="$ANDROID_HOME/build-tools/36.1.0"
-          cd "$RUNNER_TEMP/unsigned-fixture"
-          test "$(find . -maxdepth 1 -type f | wc -l)" = 3
-          sha256sum --strict -c SHA256SUMS
-          "$tools/aapt" dump badging preview.apk | grep -F "package: name='com.threebot.salary' versionCode='2' versionName='1.1.1'"
-          if "$tools/apksigner" verify preview.apk; then echo "unexpected signed input"; exit 1; fi
-          if unzip -Z1 preview.aab | grep -Ei '^META-INF/[^/]+\.(RSA|DSA|EC)$'; then echo "unexpected signed bundle"; exit 1; fi
-          tmp="$(mktemp -d)"
-          trap 'rm -rf "$tmp"' EXIT
-          # This password and key are synthetic; never a 3BOT release key.
-          keytool -genkeypair -storetype PKCS12 -keystore "$tmp/fixture.p12" -alias synthetic -keyalg RSA -keysize 2048 -validity 1 -storepass fixture123 -keypass fixture123 -dname 'CN=Synthetic Test Only'
-          digest="$(keytool -exportcert -keystore "$tmp/fixture.p12" -storepass fixture123 -alias synthetic | sha256sum | cut -d ' ' -f1)"
-          "$tools/zipalign" -f 4 preview.apk "$tmp/aligned.apk"
-          "$tools/apksigner" sign --ks "$tmp/fixture.p12" --ks-key-alias synthetic --ks-pass pass:fixture123 --key-pass pass:fixture123 --out "$tmp/signed.apk" "$tmp/aligned.apk"
-          "$tools/apksigner" verify --verbose --print-certs "$tmp/signed.apk" | tee "$tmp/apk-verify"
-          grep -F "certificate SHA-256 digest: $digest" "$tmp/apk-verify"
-          "$tools/aapt" dump badging "$tmp/signed.apk" | grep -F "package: name='com.threebot.salary' versionCode='2' versionName='1.1.1'"
-          jarsigner -keystore "$tmp/fixture.p12" -storepass fixture123 -keypass fixture123 -signedjar "$tmp/signed.aab" preview.aab synthetic
-          jarsigner -verify "$tmp/signed.aab" | grep -F 'jar verified'
-          cert="$(keytool -printcert -jarfile "$tmp/signed.aab" | awk '/SHA256:/{print $2; exit}' | tr -d ':' | tr 'A-F' 'a-f')"
-          test "$cert" = "$digest"
-          echo "SYNTHETIC_SIGNING verified separated unsigned inputs, package identity and APK/AAB certificate; no official key or signed artifact upload"
