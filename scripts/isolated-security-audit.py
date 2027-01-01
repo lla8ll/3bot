@@ -244,11 +244,7 @@ def scan_twa(name,root):
         # approved PNG input used by Bubblewrap.
         run(["node","scripts/build.mjs"],path)
         run(["python3","-m","pip","install","--quiet","Pillow==11.3.0"],path)
-        from PIL import Image
-        for icon_name in ("icon-512", "icon-maskable-512"):
-            src=path/"dist"/"icons"/(icon_name+".webp")
-            with Image.open(src) as image:
-                image.save(src.with_suffix(".png"))
+        run(["python3","-c", "from PIL import Image; from pathlib import Path; [(Image.open(p).save(p.with_suffix(\".png\"))) for p in (Path(\"dist/icons/icon-512.webp\"), Path(\"dist/icons/icon-maskable-512.webp\"))]"],path)
         manifest=path/"twa-manifest.json"
         data=json.loads(manifest.read_text())
         for field,file in [("iconUrl","icon-512.png"),("maskableIconUrl","icon-maskable-512.png")]:
