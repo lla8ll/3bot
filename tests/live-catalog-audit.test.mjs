@@ -7,7 +7,7 @@ const origin='https://3bot.dev';
 const catalog=JSON.parse(readFileSync('src/data/apps.json','utf8'));
 const pages=['/','/android/','/about/','/privacy/',...catalog.apps.filter(a=>a.published).map(a=>'/apps/'+a.slug+'/')];
 const owned=new Set(['3bot.dev','blog.3bot.dev','notes.3bot.dev','hafizati.3bot.dev','salary.3bot.dev','rafeqi.3bot.dev','hq.3bot.dev']);
-const allowed=new Set([...owned,'github.com','aftv.news','www.instagram.com','instagram.com']);
+const allowed=new Set([...owned,'github.com','aftv.news','go.aftvnews.com','www.instagram.com','instagram.com']);
 const knownApks=new Set(catalog.apps.map(a=>a.android?.apk).filter(Boolean));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const entries=new Map();
