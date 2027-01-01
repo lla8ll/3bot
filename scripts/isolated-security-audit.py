@@ -243,6 +243,12 @@ def scan_twa(name,root):
         # Match the actual release generator: WebP catalog art is not the
         # approved PNG input used by Bubblewrap.
         run(["node","scripts/build.mjs"],path)
+        run(["python3","-m","pip","install","--quiet","Pillow==11.3.0"],path)
+        from PIL import Image
+        for icon_name in ("icon-512", "icon-maskable-512"):
+            src=path/"dist"/"icons"/(icon_name+".webp")
+            with Image.open(src) as image:
+                image.save(src.with_suffix(".png"))
         manifest=path/"twa-manifest.json"
         data=json.loads(manifest.read_text())
         for field,file in [("iconUrl","icon-512.png"),("maskableIconUrl","icon-maskable-512.png")]:
