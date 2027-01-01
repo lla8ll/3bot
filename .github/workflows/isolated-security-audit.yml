@@ -26,7 +26,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
-          gradle-version: '8.13'
+          gradle-version: ${{ matrix.target == '3bot-player' && '8.7' || '8.11.1' }}
           cache-disabled: true
       - name: Prepare isolated SDK
         run: |
@@ -40,7 +40,7 @@ jobs:
           TARGET: ${{ matrix.target }}
           SECURITY_GUAVA_CANDIDATE: '1'
           GUARDED_BUBBLEWRAP: '1'
-          AGP_813_CANDIDATE: '1'
+          SYNTHETIC_SIGNING_FIXTURE: '1'
         run: |
           if [ "$TARGET" = 3bot-player ]; then
             python3 scripts/isolated-security-audit.py player
@@ -49,3 +49,78 @@ jobs:
           fi
 
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-salary-fixture
+          path: ${{ runner.temp }}/unsigned-fixture
+          retention-days: 1
+          if-no-files-found: error
+  synthetic-signing:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # No repository checkout, no npm/Gradle, no official secrets.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: unsigned-salary-fixture
+          path: ${{ runner.temp }}/unsigned-fixture
+      - name: Verify and sign with synthetic ephemeral key
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdk" --licenses >/dev/null || true
+          "$sdk" "build-tools;35.0.0"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          cd "$RUNNER_TEMP/unsigned-fixture"
+          test "$(find . -maxdepth 1 -type f | wc -l)" = 3
+          sha256sum --strict -c SHA256SUMS
+          "$tools/aapt" dump badging preview.apk | grep -F "package: name='com.threebot.salary' versionCode='2' versionName='1.1.1'"
+          if "$tools/apksigner" verify preview.apk; then echo "unexpected signed input"; exit 1; fi
+          if unzip -Z1 preview.aab | grep -Ei '^META-INF/[^/]+\.(RSA|DSA|EC)$'; then echo "unexpected signed bundle"; exit 1; fi
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          # Generate a synthetic input in the same format as the production secret.
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$tmp/source.pem" 2>/dev/null
+          openssl req -new -x509 -key "$tmp/source.pem" -out "$tmp/cert.pem" -days 1 -subj '/CN=Synthetic PKCS8 Fixture'
+          openssl pkcs8 -topk8 -nocrypt -in "$tmp/source.pem" -outform DER -out "$tmp/source.der"
+          PRIVATE_KEY_B64="$(base64 -w0 "$tmp/source.der")"
+          rm -f "$tmp/source.pem" "$tmp/source.der"
+          bundletool="$RUNNER_TEMP/bundletool-all-1.18.3.jar"
+          curl -fsSL --retry 2 https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar -o "$bundletool"
+          printf '%s  %s\n' 'a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29' "$bundletool" | sha256sum -c -
+          java -jar "$bundletool" validate --bundle=preview.aab
+          test "$(java -jar "$bundletool" dump manifest --bundle=preview.aab --xpath=/manifest/@package)" = com.threebot.salary
+          test "$(java -jar "$bundletool" dump manifest --bundle=preview.aab --xpath=/manifest/@android:versionCode)" = 2
+          test "$(java -jar "$bundletool" dump manifest --bundle=preview.aab --xpath=/manifest/@android:versionName)" = 1.1.1
+          umask 077
+          printf '%s' "$PRIVATE_KEY_B64" | base64 -d > "$tmp/key.der"
+          unset PRIVATE_KEY_B64
+          openssl pkcs8 -inform DER -nocrypt -in "$tmp/key.der" -out "$tmp/key.pem"
+          openssl pkey -in "$tmp/key.pem" -pubout > "$tmp/public.pem"
+          openssl x509 -in "$tmp/cert.pem" -pubkey -noout | cmp "$tmp/public.pem" -
+          fingerprint="$(openssl x509 -in "$tmp/cert.pem" -noout -fingerprint -sha256 | cut -d= -f2)"
+          digest="$(printf '%s' "$fingerprint" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          export KEYSTORE_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$KEYSTORE_PASSWORD"
+          openssl pkcs12 -export -inkey "$tmp/key.pem" -in "$tmp/cert.pem" -name salary -out "$tmp/android.keystore" -passout env:KEYSTORE_PASSWORD
+          keytool -list -keystore "$tmp/android.keystore" -alias salary -storepass:env KEYSTORE_PASSWORD >/dev/null
+          "$tools/zipalign" -f 4 preview.apk "$tmp/aligned.apk"
+          "$tools/apksigner" sign --ks "$tmp/android.keystore" --ks-key-alias salary --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out "$tmp/signed.apk" "$tmp/aligned.apk"
+          jarsigner -keystore "$tmp/android.keystore" -storepass:env KEYSTORE_PASSWORD -keypass:env KEYSTORE_PASSWORD -signedjar "$tmp/signed.aab" preview.aab salary
+          unset KEYSTORE_PASSWORD
+          rm -f "$tmp/key.der" "$tmp/key.pem" "$tmp/android.keystore"
+          "$tools/apksigner" verify --verbose --print-certs "$tmp/signed.apk" | tee "$tmp/apk-verify"
+          grep -F "certificate SHA-256 digest: $digest" "$tmp/apk-verify"
+          "$tools/aapt" dump badging "$tmp/signed.apk" | grep -F "package: name='com.threebot.salary' versionCode='2' versionName='1.1.1'"
+          jarsigner -verify "$tmp/signed.aab" | grep -F 'jar verified'
+          keytool -printcert -jarfile "$tmp/signed.aab" | grep -F "$fingerprint"
+          java -jar "$bundletool" validate --bundle="$tmp/signed.aab"
+          echo "SYNTHETIC_PKCS8_RESTORE verified exact restore path and env-based signing with no real secret"
+          echo "SYNTHETIC_SIGNING verified separated unsigned inputs, package identity and APK/AAB certificate; no official key or signed artifact upload"
