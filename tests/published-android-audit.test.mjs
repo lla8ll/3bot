@@ -200,7 +200,7 @@ const pinned = [
     "tag": "v1.0.0",
     "id": "dev.threebot.vehicles",
     "code": 1,
-    "cert": "ac755a6e927e4cbe147d42517dc0d692f041960cfd9413f4e8d76b4345885329",
+    "cert": "ac755a6e927e4cbe14d542517dc0d692f041960cfd9413f4e8d76b4345885329",
     "hosts": [
       "3bot.dev"
     ],
