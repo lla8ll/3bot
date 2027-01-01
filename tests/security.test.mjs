@@ -41,7 +41,10 @@ test('deployment CSP forbids inline scripts/styles and framing; CI token read-on
     {source:'/apps/pocket-notes/',destination:'/apps/notes/',permanent:true},
     {source:'/icons/pocket-notes.webp',destination:'/icons/notes.webp',permanent:true},
     {source:'/screenshots/pocket-notes-desktop.webp',destination:'/screenshots/notes-desktop.webp',permanent:true},
-    {source:'/screenshots/pocket-notes-mobile.webp',destination:'/screenshots/notes-mobile.webp',permanent:true}
+    {source:'/screenshots/pocket-notes-mobile.webp',destination:'/screenshots/notes-mobile.webp',permanent:true},
+    {source:'/goals',destination:'/objectives/',permanent:false},
+    {source:'/goals/',destination:'/objectives/',permanent:false},
+    {source:'/markabati',destination:'/markabati/',permanent:false}
   ]);
   assert.deepEqual(config.rewrites,[{source:'/player',destination:'/api/player'}]);
   const ci=readFileSync(new URL('../.github/workflows/ci.yml',import.meta.url),'utf8');
@@ -70,4 +73,26 @@ test('myid app gets scoped headers for local QR images', () => {
   const headers = Object.fromEntries(rule.headers.map(h => [h.key, h.value]));
   assert.doesNotMatch(headers['Content-Security-Policy'], /qrserver/);
   assert.equal(headers['X-Frame-Options'], 'DENY');
+});
+
+test('legacy goals and slashless GPS route resolve to the canonical app scope', () => {
+  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+  for (const source of ['/goals','/goals/']) {
+    assert.deepEqual(config.redirects.find(x=>x.source===source), {source,destination:'/objectives/',permanent:false});
+  }
+  assert.deepEqual(config.redirects.find(x=>x.source==='/markabati'), {source:'/markabati',destination:'/markabati/',permanent:false});
+  assert.ok(!config.redirects.some(x=>x.source==='/objectives/'||x.source==='/markabati/'));
+});
+
+test('slashless MyID has the same local photo policy as the canonical page', () => {
+  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+  const exact=config.headers.find(h=>h.source==='/MyID');
+  const scoped=config.headers.find(h=>h.source==='/MyID/(.*)');
+  assert.ok(exact && scoped);
+  assert.ok(config.headers.indexOf(exact)>config.headers.findIndex(h=>h.source==='/(.*)'));
+  assert.deepEqual(exact.headers,scoped.headers);
+  const headers=Object.fromEntries(exact.headers.map(h=>[h.key,h.value]));
+  assert.match(headers['Content-Security-Policy'], /img-src 'self' data: blob:/);
+  assert.doesNotMatch(headers['Content-Security-Policy'], /unsafe-inline|unsafe-eval/);
+  assert.equal(headers['Permissions-Policy'], 'geolocation=(), microphone=(), camera=()');
 });
