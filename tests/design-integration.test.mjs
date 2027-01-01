@@ -47,3 +47,11 @@ test('redesigned text and action palettes retain WCAG AA contrast',()=>{
  function contrast(a,b){return (Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05)}
  for(const palette of palettes)for(const fg of ['ink','sub','blue','dim'])for(const bg of ['bg','paper'])assert.ok(contrast(palette[fg],palette[bg])>=4.5,`${fg}/${bg} ${contrast(palette[fg],palette[bg])}`);
 });
+
+test('catalog and Android list use short Arabic app names, retaining 3BOT Player',()=>{
+  for(const html of [home,android]){
+    const headings=[...html.matchAll(/<article class="(?:app-card|download-row)[^"]*"[^>]*>[\s\S]*?<h3>(.*?)<\/h3>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').trim());
+    assert.deepEqual(headings,catalog.filter(a=>html===home||a.android?.available).map(a=>a.nameAr));
+    assert.match(html,/<h2><bdi>3BOT Player<\/bdi><\/h2>/);
+  }
+});
