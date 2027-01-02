@@ -16,7 +16,7 @@
       "nameEn": "3bot Card",
       "releasesUrl": "https://github.com/lla8ll/3bot-card/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-card",
-      "siteUrl": "https://3bot.dev/MyID",
+      "siteUrl": "https://mycard.3bot.dev",
       "slug": "card",
       "tagline": "كل حساباتك وطرق التواصل معك في صفحة واحدة أنيقة",
       "tags": [
@@ -451,7 +451,7 @@
       "privacyUrl": "https://3bot.dev/privacy/",
       "releasesUrl": "https://github.com/lla8ll/3bot-family/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-family",
-      "siteUrl": "https://3bot.dev/family",
+      "siteUrl": "https://family.3bot.dev",
       "slug": "family",
       "tagline": "بيتنا — كل العائلة في مكان واحد",
       "tags": [
@@ -532,7 +532,7 @@
       "privacyUrl": "https://3bot.dev/privacy/",
       "releasesUrl": "https://github.com/lla8ll/3bot-goals/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-goals",
-      "siteUrl": "https://3bot.dev/objectives",
+      "siteUrl": "https://objectives.3bot.dev",
       "slug": "goals",
       "tagline": "رحلتي — يوم جديد، خطوة جديدة",
       "tags": [
@@ -614,7 +614,7 @@
       "nameEn": "3bot Vehicles",
       "releasesUrl": "https://github.com/lla8ll/3bot-vehicles/releases",
       "repoUrl": "https://github.com/lla8ll/3bot-vehicles",
-      "siteUrl": "https://3bot.dev/markabati/",
+      "siteUrl": "https://markabati.3bot.dev/",
       "slug": "vehicles",
       "tagline": "عدّاد سرعة GPS وتتبّع رحلات ومركبات",
       "tags": [

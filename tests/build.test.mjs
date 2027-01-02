@@ -102,7 +102,7 @@ for (const [id, route] of [['family','family'], ['goals','objectives']]) {
   test(id + ' runs locally with an independent installation and offline assets', () => {
     const base = '/' + route + '/'
     const app = apps.find(a=>a.id === id)
-    assert.equal(app.siteUrl, 'https://3bot.dev/' + route)
+    assert.equal(app.siteUrl, 'https://' + route + '.3bot.dev')
     assert.equal(app.previewUrl, base)
     const manifest = JSON.parse(read('dist'+base+'manifest.webmanifest'))
     for (const field of ['id','scope','start_url']) assert.equal(manifest[field],base)
