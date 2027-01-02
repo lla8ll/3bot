@@ -46,7 +46,7 @@ const projects={
   "markabati": {
     "name": "مركبات",
     "repo": "3bot-vehicles",
-    "url": "https://3bot.dev/markabati/",
+    "url": "https://markabati.3bot.dev/",
     "source": "3bot"
   },
   "hq": {
@@ -58,19 +58,19 @@ const projects={
   "3bot-card": {
     "name": "بطاقة",
     "repo": "3bot-card",
-    "url": "https://3bot.dev/MyID/",
+    "url": "https://mycard.3bot.dev/",
     "source": "3bot"
   },
   "3bot-family": {
     "name": "عائلة",
     "repo": "3bot-family",
-    "url": "https://3bot.dev/family/",
+    "url": "https://family.3bot.dev/",
     "source": "3bot"
   },
   "3bot-goals": {
     "name": "أهداف",
     "repo": "3bot-goals",
-    "url": "https://3bot.dev/objectives/",
+    "url": "https://objectives.3bot.dev/",
     "source": "3bot"
   }
 }
