@@ -68,6 +68,17 @@
       ]
     },
     {
+      "source": "/MyID/",
+      "destination": "https://mycard.3bot.dev/",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "3bot.dev"
+        }
+      ]
+    },
+    {
       "source": "/MyID/:path*",
       "destination": "https://mycard.3bot.dev/:path*",
       "permanent": true,
@@ -80,6 +91,17 @@
     },
     {
       "source": "/family",
+      "destination": "https://family.3bot.dev/",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "3bot.dev"
+        }
+      ]
+    },
+    {
+      "source": "/family/",
       "destination": "https://family.3bot.dev/",
       "permanent": true,
       "has": [
@@ -112,6 +134,17 @@
       ]
     },
     {
+      "source": "/objectives/",
+      "destination": "https://objectives.3bot.dev/",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "3bot.dev"
+        }
+      ]
+    },
+    {
       "source": "/objectives/:path*",
       "destination": "https://objectives.3bot.dev/:path*",
       "permanent": true,
@@ -124,6 +157,17 @@
     },
     {
       "source": "/markabati",
+      "destination": "https://markabati.3bot.dev/",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "3bot.dev"
+        }
+      ]
+    },
+    {
+      "source": "/markabati/",
       "destination": "https://markabati.3bot.dev/",
       "permanent": true,
       "has": [

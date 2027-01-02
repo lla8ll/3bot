@@ -45,12 +45,16 @@ test('deployment CSP forbids inline scripts/styles and framing; CI token read-on
     {source:'/goals',destination:'https://objectives.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/goals/',destination:'https://objectives.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/MyID',destination:'https://mycard.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
+    {source:'/MyID/',destination:'https://mycard.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/MyID/:path*',destination:'https://mycard.3bot.dev/:path*',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/family',destination:'https://family.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
+    {source:'/family/',destination:'https://family.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/family/:path*',destination:'https://family.3bot.dev/:path*',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/objectives',destination:'https://objectives.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
+    {source:'/objectives/',destination:'https://objectives.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/objectives/:path*',destination:'https://objectives.3bot.dev/:path*',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/markabati',destination:'https://markabati.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
+    {source:'/markabati/',destination:'https://markabati.3bot.dev/',permanent:true,has:[{type:'host',value:'3bot.dev'}]},
     {source:'/markabati/:path*',destination:'https://markabati.3bot.dev/:path*',permanent:true,has:[{type:'host',value:'3bot.dev'}]}
   ]);
   assert.deepEqual(config.rewrites,[{source:'/player',destination:'/api/player'}]);
@@ -89,12 +93,16 @@ test('app paths permanently redirect to their subdomains on the main host only',
     ['/goals','https://objectives.3bot.dev/'],
     ['/goals/','https://objectives.3bot.dev/'],
     ['/MyID','https://mycard.3bot.dev/'],
+    ['/MyID/','https://mycard.3bot.dev/'],
     ['/MyID/:path*','https://mycard.3bot.dev/:path*'],
     ['/family','https://family.3bot.dev/'],
+    ['/family/','https://family.3bot.dev/'],
     ['/family/:path*','https://family.3bot.dev/:path*'],
     ['/objectives','https://objectives.3bot.dev/'],
+    ['/objectives/','https://objectives.3bot.dev/'],
     ['/objectives/:path*','https://objectives.3bot.dev/:path*'],
     ['/markabati','https://markabati.3bot.dev/'],
+    ['/markabati/','https://markabati.3bot.dev/'],
     ['/markabati/:path*','https://markabati.3bot.dev/:path*']
   ];
   for (const [source,destination] of moves) {
