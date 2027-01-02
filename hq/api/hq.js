@@ -1,32 +1,117 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
-const sites={'3bot':'3bot.dev',rafeqi:'rafeqi.3bot.dev','3bot-blog':'blog.3bot.dev','3bot-notes':'notes.3bot.dev',hafizati:'hafizati.3bot.dev','3bot-salary':'salary.3bot.dev'}
+const projects={
+  "3bot": {
+    "name": "الموقع الأم",
+    "repo": "3bot",
+    "url": "https://3bot.dev",
+    "source": "3bot"
+  },
+  "rafeqi": {
+    "name": "رفيقي",
+    "repo": "rafeqi",
+    "url": "https://rafeqi.3bot.dev",
+    "source": "rafeqi",
+    "hidden": true
+  },
+  "3bot-blog": {
+    "name": "مدونة",
+    "repo": "3bot-blog",
+    "url": "https://blog.3bot.dev",
+    "source": "3bot-blog"
+  },
+  "3bot-notes": {
+    "name": "ملاحظة",
+    "repo": "3bot-notes",
+    "url": "https://notes.3bot.dev",
+    "source": "3bot-notes"
+  },
+  "hafizati": {
+    "name": "حافظة",
+    "repo": "hafizati",
+    "url": "https://hafizati.3bot.dev",
+    "source": "hafizati"
+  },
+  "3bot-salary": {
+    "name": "ميزانية",
+    "repo": "3bot-salary",
+    "url": "https://salary.3bot.dev",
+    "source": "3bot-salary"
+  },
+  "3bot-player": {
+    "name": "مشغّل التلفزيون",
+    "repo": "3bot-player",
+    "url": "https://3bot.dev/player",
+    "tv": true
+  },
+  "markabati": {
+    "name": "مركبات",
+    "repo": "3bot-vehicles",
+    "url": "https://3bot.dev/markabati/",
+    "source": "3bot"
+  },
+  "hq": {
+    "name": "لوحة HQ",
+    "repo": "3bot",
+    "url": "https://hq.3bot.dev",
+    "source": "3bot"
+  },
+  "3bot-card": {
+    "name": "بطاقة",
+    "repo": "3bot-card",
+    "url": "https://3bot.dev/MyID/",
+    "source": "3bot"
+  },
+  "3bot-family": {
+    "name": "عائلة",
+    "repo": "3bot-family",
+    "url": "https://3bot.dev/family/",
+    "source": "3bot"
+  },
+  "3bot-goals": {
+    "name": "أهداف",
+    "repo": "3bot-goals",
+    "url": "https://3bot.dev/objectives/",
+    "source": "3bot"
+  }
+}
 const env=process.env
 const digest=s=>createHash('sha256').update(s).digest()
 async function get(url,format='json'){
  try{
- const r=await fetch(url,{signal:AbortSignal.timeout(9500),headers:{'User-Agent':'3BOT-HQ/1.0'}})
+ const r=await fetch(url,{signal:AbortSignal.timeout(9500),redirect:format==='redirect'?'manual':'follow',headers:{'User-Agent':'3BOT-HQ/1.0'}})
+ if(format==='redirect')return [301,302,303,307,308].includes(r.status)?r.headers.get('location'):null
  if(!r.ok)return null
  if(format==='ok'){await r.body?.cancel();return new URL(r.url).hostname===new URL(url).hostname}
  return await r[format]()
  }catch{return null}
 }
-async function scan(){
+export async function scan(){
  const raw='https://raw.githubusercontent.com/lla8ll/3bot/main/src/data/apps.json'
- const [catalog,page]=await Promise.all([get(raw),get('https://3bot.dev/android/','text')])
- const rows=await Promise.all(Object.entries(sites).map(async([repo,host])=>{
- const api='https://api.github.com/repos/lla8ll/'+repo
- const [home,commit,release]=await Promise.all([get('https://'+host,'ok'),get(api+'/commits/main'),repo==='3bot'?null:get(api+'/releases/latest')])
- const card=catalog?.apps?.find(a=>a.slug===repo),a=card?.android
- const apks=release?.assets?.filter(x=>x.name.endsWith('.apk'))||[]
- const apk=apks.find(x=>x.browser_download_url===a?.apk)||apks[0]
- const match=apk&&a&&page?release.tag_name.replace(/^v/,'')===a.version?.replace(/^v/,'')&&a.apk===apk.browser_download_url&&a.apkBytes===apk.size&&page.includes(a.apk):null
- return [repo,{host,home,head:commit?.sha||null,version:release?.tag_name||null,apk:apk?.name||null,bytes:apk?.size||null,match,web:card?.version||null}]
+ const [catalog,live]=await Promise.all([get(raw),get('https://3bot.dev/api/android')])
+ const rows=await Promise.all(Object.entries(projects).map(async([id,p])=>{
+ const api='https://api.github.com/repos/lla8ll/'+p.repo
+ const app=id!=='3bot'&&id!=='hq'
+ const [home,commit,release]=await Promise.all([p.tv?get(p.url,'redirect'):get(p.url,'ok'),get(api+'/commits/main'),app?get(api+'/releases/latest'):null])
+ const card=catalog?.apps?.find(a=>a.repoUrl==='https://github.com/lla8ll/'+p.repo),a=card?.android
+ const apks=release?.assets?.filter(x=>x.name.endsWith('.apk')&&x.state==='uploaded'&&!/debug|unsigned/i.test(x.name))||[]
+ const apk=apks.find(x=>x.browser_download_url===a?.apk)||apks.find(x=>x.browser_download_url===live?.[p.repo]?.url)||apks[0]
+ const item=live?.[p.repo]
+ const match=app&&!p.tv&&!p.hidden&&apk&&item&&a?item.tag?.replace(/^v/,'')===release.tag_name.replace(/^v/,'')&&item.url===apk.browser_download_url&&item.bytes===apk.size&&a.version?.replace(/^v/,'')===release.tag_name.replace(/^v/,'')&&a.apk===apk.browser_download_url&&a.apkBytes===apk.size:null
+ const tvMatch=p.tv&&apk&&typeof home==='string'?home===apk.browser_download_url:null
+ return [id,{host:new URL(p.url).hostname,home:p.tv?(typeof home==='string'?tvMatch:null):home,head:commit?.sha||null,version:release?.tag_name||null,apk:apk?.name||null,bytes:apk?.size||null,match:p.tv?tvMatch:match,web:card?.version||null}]
  }))
  return Object.fromEntries(rows)
 }
 import {createPublicKey,verify} from 'node:crypto'
 const issuer='https://token.actions.githubusercontent.com'
-const names=['3bot','rafeqi','3bot-blog','3bot-notes','hafizati','3bot-salary','3bot-player','markabati','hq']
+const names=["3bot","rafeqi","3bot-blog","3bot-notes","hafizati","3bot-salary","3bot-player","markabati","hq","3bot-card","3bot-family","3bot-goals"]
+const legacy=["3bot","rafeqi","3bot-blog","3bot-notes","hafizati","3bot-salary","3bot-player","markabati","hq"]
+export function validProjects(data){
+ if(!data||typeof data!=='object'||Array.isArray(data))return false
+ const keys=Object.keys(data)
+ const expected=keys.length===names.length?names:keys.length===legacy.length?legacy:null
+ return !!expected&&expected.every(n=>Object.hasOwn(data,n)&&data[n]&&Object.keys(data[n]).length===2&&Object.hasOwn(data[n],'revision')&&Object.hasOwn(data[n],'holder')&&Number.isSafeInteger(data[n].revision)&&data[n].revision>=0&&data[n].revision<1e12&&[null,'Muse','ChatGPT'].includes(data[n].holder))
+}
 async function authorized(jwt,data){
  if(!jwt||jwt.length>16000)return false
  const [h,p,s,...rest]=jwt.split('.')
@@ -58,16 +143,14 @@ async function memory(data=null){
 }
 async function receive(req,res){
  const data=req.body?.projects
- if(!data||Object.keys(data).length!==names.length||!names.every(n=>{
- const x=data[n];return x&&Object.keys(x).length===2&&Number.isSafeInteger(x.revision)&&x.revision>=0&&x.revision<1e12&&[null,'Muse','ChatGPT'].includes(x.holder)
- }))return res.status(400).end()
+ if(!validProjects(data))return res.status(400).end()
  let valid=false
  try{valid=await authorized(req.headers.authorization?.match(/^Bearer (.+)$/)?.[1],data)}catch{}
  if(!valid)return res.status(401).end()
  try{
  await memory(data)
  const read=await memory()
- if(!names.every(n=>read.projects[n].revision===data[n].revision&&read.projects[n].holder===data[n].holder))return res.status(409).end()
+ if(!Object.keys(data).every(n=>read?.projects?.[n]?.revision===data[n].revision&&read.projects[n].holder===data[n].holder))return res.status(409).end()
  return res.status(200).json({verified:true})
  }catch{return res.status(503).end()}
 }
@@ -83,7 +166,7 @@ export default async function handler(req,res){
  let data={}
  if(action==='note'){
  const {repo,done,next}=req.body
- if(!Object.hasOwn(sites,repo)||![done,next].every(x=>typeof x==='string'&&x.trim()&&x.length<=1500))return res.status(400).end()
+ if(!Object.hasOwn(projects,repo)||![done,next].every(x=>typeof x==='string'&&x.trim()&&x.length<=1500))return res.status(400).end()
  data={repo,done,next}
  }else if(action==='scan')data=await scan()
  else if(action!=='read')return res.status(400).end()
